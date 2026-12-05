@@ -247,7 +247,7 @@
       <button class="snd-btn" type="button" aria-label="Turn sound on" aria-pressed="false">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6h2.5L8.5 3v10L5 10H2.5z" fill="currentColor"/><path class="ic-on" d="M11 5.5a3.5 3.5 0 0 1 0 5M13 3.5a6.5 6.5 0 0 1 0 9"/><path class="ic-off" d="M11 6l4 4M15 6l-4 4"/></svg>
       </button>
-      <input class="snd-vol" type="range" min="0" max="1" step="0.05" value="${sound.vol}" aria-label="Volume">
+      <span class="snd-track"><input class="snd-vol" type="range" min="0" max="1" step="0.05" value="${sound.vol}" aria-label="Volume" aria-orientation="vertical"></span>
     </div>`;
   function setSound(on, vol) {
     if (vol !== undefined) sound.vol = vol;

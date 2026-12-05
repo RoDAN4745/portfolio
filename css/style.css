@@ -605,28 +605,34 @@ video.lb-img { background: var(--ink); }
 .lb-count { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .lb.single .lb-prev, .lb.single .lb-next, .lb.single .lb-count { display: none; }
 
-/* sound controls: mute button + volume slider, on videos that have sound */
+/* sound controls: a small upright bar on the right of videos that have sound,
+   volume slider on top (drag up for louder), mute button underneath */
 .snd {
-  display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 5px;
+  display: inline-flex; flex-direction: column-reverse; align-items: center; gap: 6px; padding: 10px 3px 3px;
   border-radius: 999px; background: var(--panel); color: var(--ink); cursor: default;
   box-shadow: 0 6px 18px -10px rgba(38,28,22,.35);
 }
 .snd[hidden] { display: none; }
-.snd-btn { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; transition: background .2s; }
+.snd-btn { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; transition: background .2s; }
+.snd-btn svg { width: 14px; height: 14px; }
 .snd-btn:hover { background: var(--soft); }
 .snd-btn:focus-visible, .snd-vol:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .snd .ic-on, .snd.on .ic-off { display: none; }
 .snd.on .ic-on { display: inline; }
+/* the slider is a normal sideways one turned upright, which works in every browser */
+.snd-track { position: relative; width: 12px; height: 56px; }
 .snd-vol {
   --fill: 0%;
-  -webkit-appearance: none; appearance: none; width: 88px; height: 4px; margin: 0; border-radius: 4px; cursor: pointer;
+  position: absolute; left: 50%; top: 50%; width: 56px; height: 3px; margin: 0;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  -webkit-appearance: none; appearance: none; border-radius: 3px; cursor: pointer;
   background: linear-gradient(90deg, var(--ink) var(--fill), var(--select) var(--fill));
 }
-.snd-vol::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); border: 0; }
-.snd-vol::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--ink); border: 0; }
+.snd-vol::-webkit-slider-thumb { -webkit-appearance: none; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); border: 0; }
+.snd-vol::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: var(--ink); border: 0; }
 .vs-item { position: relative; }
-.vs-item .snd { position: absolute; left: 12px; bottom: 12px; }
-.lb .snd { position: absolute; left: 20px; bottom: 16px; }
+.vs-item .snd { position: absolute; right: 10px; bottom: 10px; }
+.lb .snd { position: absolute; right: 20px; bottom: 16px; }
 
 /* ==========================================================================
    Responsive
