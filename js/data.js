@@ -179,13 +179,6 @@ window.PROJECTS = [
         ],
       },
       {
-        title: 'The challenge',
-        text: [
-          'ELUNO’s customers have upgraded how they dress, work and live, but their glasses haven’t caught up. The enemy isn’t expensive eyewear. It is the compromise in ordinary eyewear buying: frames that all look the same, rushed eye tests and prices that only pay for a logo.',
-          'The work had to show care and precision through the process, never through loud claims.',
-        ],
-      },
-      {
         title: 'The idea',
         text: [
           '“The one thing left.” You have upgraded your wardrobe, your workspace, your coffee and your travel. Your glasses are the one thing that hasn’t caught up.',
