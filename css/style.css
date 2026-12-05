@@ -500,8 +500,8 @@ body[data-page="visuals"] main { height: calc(100vh - var(--top)); height: calc(
    ========================================================================== */
 .game {
   position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px;
-  background: rgba(38, 28, 22, .42);
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  background: rgba(249, 249, 249, .72); /* white wash over the page, like the full-screen image viewer */
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s .25s;
 }
 .game.open { opacity: 1; visibility: visible; transition: opacity .25s; }
