@@ -252,7 +252,7 @@ window.PROJECTS = [
     heading: 'Primod.ai brand identity project',
     size: 'm',
     cover: primod(1),
-    thumb: 'assets/work/primod-ai/primod_thumbnail.webp',  // square image for the homepage card (smaller copy of primod_thumbnail.png)
+    thumb: 'assets/work/primod-ai/primod_thumbnail.webp',  // smaller copy of primod slide 1, for the homepage card
     intro: 'A brand for an AI agent you can see through: it plans the steps, works across your apps and shows you everything it did.',
     link: '',
     sections: [
