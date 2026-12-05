@@ -60,8 +60,8 @@
       if (game.isOpen) { e.stopImmediatePropagation(); game.key(e); return; }
       if (lb.isOpen) { e.stopImmediatePropagation(); lb.key(e); return; }
       const k = e.key.toLowerCase();
-      if (k === 'p') goHome();
-      else if (k === 'v') location.hash = '#/visuals';
+      if (k === 'p') go('/');
+      else if (k === 'v') go('/visuals');
     });
   }
 
@@ -110,7 +110,9 @@
      Router
      ------------------------------------------------------------------------ */
   function route() {
-    const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    const parts = path().split('/').filter(Boolean);
+    const known = !parts.length || (parts.length === 1 && parts[0] === 'visuals') || (parts.length === 2 && parts[0] === 'work');
+    if (!known) { go('/', true); return; } // any other address shows the homepage
     if (teardown) { teardown(); teardown = null; }
     lb.close();
     game.close();
@@ -143,7 +145,7 @@
         <h1 class="sr-only">Product and Brand Design</h1>
         <div class="work-grid">
           ${P.map((p, i) => `
-            <a class="card size-${esc(p.size || 's')}" href="#/work/${esc(p.slug)}" style="--i:${i}">
+            <a class="card size-${esc(p.size || 's')}" href="/work/${esc(p.slug)}" style="--i:${i}">
               <div class="card-media">
                 <img src="${esc(p.thumb || p.cover)}" alt="${esc(p.brand)}, ${esc(p.title)}" ${i > 2 ? 'loading="lazy"' : ''}>
               </div>
@@ -164,7 +166,7 @@
 
   function renderProject(slug) {
     const i = P.findIndex((p) => p.slug === slug);
-    if (i < 0) { goHome(true); return; }
+    if (i < 0) { go('/', true); return; }
     const p = P[i];
     setCrumb([p.brand, p.title]);
 
@@ -201,7 +203,7 @@
 
     view.innerHTML = `
       <article class="project">
-        <a class="back" href="./" aria-label="Back to all work">
+        <a class="back" href="/" aria-label="Back to all work">
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3L4.5 7l4 4"/></svg>
           <span>Back</span>
         </a>
@@ -814,31 +816,36 @@
     return api;
   })();
 
-  /* The homepage's address is just the domain (no "#/" on the end); other pages use #/work/…
-     and #/visuals. Links to the homepage are written href="./" and handled here without a reload. */
-  function goHome(replace) {
-    const clean = location.pathname + location.search;
-    if (location.hash) history[replace ? 'replaceState' : 'pushState'](null, '', clean);
+  /* Addresses: / (Product & Brand), /visuals and /work/<slug>. Clicking a link changes the address
+     without reloading the page. So that reloading or opening a shared link works too, GitHub Pages
+     needs a real page at each address: tools/make-pages.js makes them (visuals.html, work/<slug>.html),
+     and 404.html, a copy of index.html, catches any address that doesn't have one yet. */
+  const path = () => location.pathname.replace(/(\/index)?\.html$/, '').replace(/\/+$/, '') || '/';
+  function go(url, replace) {
+    if (url !== path() || location.search || location.hash) history[replace ? 'replaceState' : 'pushState'](null, '', url);
     navigate();
   }
   document.addEventListener('click', (e) => {
-    const a = e.target.closest('a[href="./"]');
-    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a[href^="/"]');
+    if (!a || a.target || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    goHome();
+    go(a.getAttribute('href'));
   });
-  // back/forward fire both popstate and hashchange, so only re-render when the page really changed
+  // only re-render when the page really changed
   let shown = null;
   function navigate() {
-    const key = location.hash.replace(/^#\/?/, '');
+    const key = path();
     if (key === shown) return;
     shown = key;
     route();
   }
-  if (/^#\/?$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); // old "#/" links
+  // links from the old addresses (adityakaushik.xyz/#/work/sp3nd) still open the right page
+  const fromHash = () => { if (/^#\//.test(location.hash)) history.replaceState(null, '', location.hash.slice(1).replace(/\/+$/, '') || '/'); };
+  fromHash();
+  if (location.pathname !== path()) history.replaceState(null, '', path() + location.search); // tidy /visuals.html or a trailing /
 
   initChrome();
-  window.addEventListener('hashchange', navigate);
+  window.addEventListener('hashchange', () => { fromHash(); navigate(); });
   window.addEventListener('popstate', navigate);
   navigate();
 })();

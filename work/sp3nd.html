@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!-- Made by tools/make-pages.js from index.html. Edit index.html instead, then run: node tools/make-pages.js -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- every file path below starts from the site's root, so pages like /work/sp3nd find them too -->
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aditya Kaushik</title>
+  <meta name="description" content="Product, brand and visual design portfolio.">
+  <!-- link preview: the card that shows when this site's address is shared (LinkedIn, X, WhatsApp, iMessage...).
+       Apps need the image's full web address, so these use the domain. -->
+  <link rel="canonical" href="https://adityakaushik.xyz/work/sp3nd">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://adityakaushik.xyz/work/sp3nd">
+  <meta property="og:site_name" content="Aditya Kaushik">
+  <meta property="og:title" content="Aditya Kaushik, Designer">
+  <meta property="og:description" content="Making pretty things even prettier">
+  <meta property="og:image" content="https://adityakaushik.xyz/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The ak logo beside the name Aditya Kaushik, Designer: Making pretty things even prettier">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=82">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=82">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=82">
+</head>
+<body data-page="work">
+
+  <header class="topbar">
+    <div class="tb-left">
+      <button class="icon-btn" id="sidebarToggle" aria-label="Toggle sidebar">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path d="M6 2.5v11"/></svg>
+      </button>
+      <a href="/" class="brand" aria-label="Aditya Kaushik, home"><span aria-hidden="true">a</span><span aria-hidden="true">k</span></a>
+      <span class="crumb" id="crumb"></span>
+    </div>
+    <nav class="tb-nav">
+      <a href="/" data-nav="work">Product &amp; Brand</a>
+      <a href="/visuals" data-nav="visuals">Visuals</a>
+    </nav>
+    <a class="tb-contact" id="contact" href="mailto:aadityakaushik.biz@gmail.com" aria-label="Contact by email">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="1.7" y="3.2" width="12.6" height="9.6" rx="1.6"/><path d="M2.2 4l5.8 4.6L13.8 4"/></svg>
+      <span>Contact</span>
+    </a>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sb-inner">
+        <div class="me">
+          <a href="/" class="me-name" id="meName"></a>
+          <div class="me-role" id="meRole"></div>
+          <p class="me-note" id="meNote"></p>
+        </div>
+
+        <nav class="social" id="links" aria-label="Links"></nav>
+
+        <div class="side-foot">
+          <div class="board pixel" aria-label="Clocks">
+            <div class="b-lap"><span>Lap</span><span id="lap">--/---</span></div>
+            <div class="b-row b-mine">
+              <span class="b-bar"></span>
+              <b class="b-who">My time</b>
+              <span class="b-clock" id="myTime">--:--:--</span>
+            </div>
+            <div class="b-row b-yours">
+              <span class="b-bar"></span>
+              <b class="b-who">Your time</b>
+              <span class="b-clock" id="yourTime">--:--:--</span>
+            </div>
+          </div>
+          <div class="track" aria-hidden="true">
+            <div class="speed"><i></i><i></i><i></i><i></i></div>
+            <div class="car-wrap">
+              <div class="car">
+                <img src="assets/car.webp?v=82" alt="" width="150" height="34">
+                <i class="wheel"></i><i class="wheel wheel-front"></i>
+              </div>
+            </div>
+            <div class="kerb"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main id="view"></main>
+  </div>
+
+  <div class="scrim" id="scrim"></div>
+
+  <div class="lb" id="lb" aria-hidden="true">
+    <button class="lb-btn lb-close" aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5"><path d="M3 3l12 12M15 3L3 15"/></svg>
+    </button>
+    <button class="lb-btn lb-prev" aria-label="Previous">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 3L5 9l6 6"/></svg>
+    </button>
+    <img class="lb-img" alt="">
+    <video class="lb-img" muted loop playsinline controls hidden></video>
+    <button class="lb-btn lb-next" aria-label="Next">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 3l6 6-6 6"/></svg>
+    </button>
+    <div class="lb-count mono"></div>
+  </div>
+
+  <!-- Easter egg: click the billboard / car area 5 times in a row. The game itself isn't built yet. -->
+  <div class="tip pixel" id="tip" role="tooltip" aria-hidden="true">Spam click me!!</div>
+  <div class="game" id="game" role="dialog" aria-modal="true" aria-labelledby="gameTitle" aria-hidden="true">
+    <div class="g-win pixel" tabindex="-1">
+      <div class="g-bar">
+        <span class="g-title" id="gameTitle">Mini GP</span>
+        <button class="g-close" aria-label="Close">
+          <svg width="12" height="12" viewBox="0 0 6 6" shape-rendering="crispEdges" fill="currentColor"><path d="M0 0h1v1H0zM5 0h1v1H5zM1 1h1v1H1zM4 1h1v1H4zM2 2h2v2H2zM1 4h1v1H1zM4 4h1v1H4zM0 5h1v1H0zM5 5h1v1H5z"/></svg>
+        </button>
+      </div>
+      <div class="g-screen">
+        <div class="g-tape"></div>
+        <div class="g-msg">
+          <b>Under construction</b>
+          <span>Check back soon.</span>
+        </div>
+        <div class="g-road"></div>
+        <div class="g-tape"></div>
+      </div>
+      <div class="g-foot">
+        <div class="g-keys" aria-hidden="true">
+          <kbd data-k="w">W</kbd><kbd data-k="a">A</kbd><kbd data-k="s">S</kbd><kbd data-k="d">D</kbd>
+        </div>
+        <ul class="g-legend">
+          <li><b>W</b> Throttle</li>
+          <li><b>S</b> Brake</li>
+          <li><b>A D</b> Steer</li>
+        </ul>
+        <span class="g-esc">Esc to close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js?v=82"></script>
+  <script src="js/app.js?v=82"></script>
+</body>
+</html>
