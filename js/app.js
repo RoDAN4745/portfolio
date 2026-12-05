@@ -238,10 +238,15 @@
     : `<img src="${esc(src)}" alt="" decoding="async">`;
 
   /* Sound: videos marked "sound: true" in data.js get a mute button and a volume slider, on the video
-     in the scrolling column and in the full-screen viewer. Videos always start muted (browsers only
-     allow sound after a click); once the visitor turns sound on it stays on until they mute it or
-     leave the page. Only the videos on screen play, so only those are heard. */
-  const sound = { on: false, vol: 0.8, hook: null };
+     in the scrolling column and in the full-screen viewer.
+     - Videos always start muted: browsers only allow sound after a click.
+     - The volume starts at 15% on a first visit; after that the browser remembers the visitor's level.
+     - Sound on/off is the visitor's choice for this visit. A video is only heard while it's the piece
+       in the middle of the column (the one highlighted in the minimap) or the one in the full-screen
+       viewer: scrolling past it goes quiet, scrolling back brings the sound back at the same level. */
+  const DEFAULT_VOLUME = 0.15;
+  const readVolume = () => { try { const v = parseFloat(localStorage.getItem('visualsVolume')); return v > 0 && v <= 1 ? v : DEFAULT_VOLUME; } catch { return DEFAULT_VOLUME; } };
+  const sound = { on: false, vol: readVolume(), hook: null };
   const hasSound = (src) => V.some((v) => v.src === src && v.sound && isVideo(src));
   const soundUI = () => `<div class="snd" data-snd>
       <button class="snd-btn" type="button" aria-label="Turn sound on" aria-pressed="false">
@@ -250,9 +255,8 @@
       <span class="snd-track"><input class="snd-vol" type="range" min="0" max="1" step="0.05" value="${sound.vol}" aria-label="Volume" aria-orientation="vertical"></span>
     </div>`;
   function setSound(on, vol) {
-    if (vol !== undefined) sound.vol = vol;
-    sound.on = on && sound.vol > 0;
-    if (sound.on && sound.vol === 0) sound.vol = 0.8;
+    if (vol > 0) { sound.vol = vol; try { localStorage.setItem('visualsVolume', vol); } catch { /* storage blocked */ } }
+    sound.on = on;
     $$('[data-snd]').forEach((el) => {
       el.classList.toggle('on', sound.on);
       const b = $('.snd-btn', el);
@@ -370,7 +374,8 @@
       if (inStack && mode === 'scroll' && vd.preload === 'none') vd.preload = 'auto';
       const go = seen.has(vd) && (!inStack || mode === 'scroll') && !lb.isOpen;
       const fig = vd.closest('.vs-item');
-      const audible = !!fig && sound.on && hasSound(V[+fig.dataset.i].src); // thumbnails stay silent
+      // heard only while it's the piece in the middle (highlighted in the minimap); thumbnails stay silent
+      const audible = !!fig && sound.on && mode === 'scroll' && +fig.dataset.i === active && hasSound(V[+fig.dataset.i].src);
       if (go) { vd.muted = !audible; vd.volume = sound.vol; vd.play().catch(() => {}); } else vd.pause();
     });
     wireSound(stack);
@@ -578,7 +583,6 @@
       sec.dataset.mode = m;
       backBtn.tabIndex = m === 'scroll' ? 0 : -1;
       hint.style.opacity = m === 'index' ? '1' : '0';
-      if (m === 'index' && sound.on) setSound(false); // back to all visuals: sound off
       syncVideos();
     }
 
@@ -590,8 +594,7 @@
     function setActive(i) {
       if (i === active && mode === 'scroll' && thumbs[i].classList.contains('is-active')) return;
       active = i;
-      // scrolled on to a piece without sound: mute (the visitor turns it on again with the button)
-      if (sound.on && !hasSound(V[i].src)) setSound(false);
+      syncVideos(); // scrolling past a video quiets it; scrolling back brings its sound back
       counter.textContent = `${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
       if (mode === 'scroll') apply();
     }
