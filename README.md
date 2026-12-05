@@ -34,4 +34,4 @@ python serve.py
 ```
 Then open http://localhost:5178. `serve.py` works like `python -m http.server`, but it tells the browser to check for newer files on every load, so a normal refresh always shows your latest changes.
 
-The CSS and JS links in `index.html` end in `?v=78`. When you put the site online, raise that number after changing those files, so visitors' browsers fetch the new versions instead of using old copies.
+The CSS and JS links in `index.html` end in `?v=79`. When you put the site online, raise that number after changing those files, so visitors' browsers fetch the new versions instead of using old copies.

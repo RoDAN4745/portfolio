@@ -60,7 +60,7 @@
       if (game.isOpen) { e.stopImmediatePropagation(); game.key(e); return; }
       if (lb.isOpen) { e.stopImmediatePropagation(); lb.key(e); return; }
       const k = e.key.toLowerCase();
-      if (k === 'p') location.hash = '#/';
+      if (k === 'p') goHome();
       else if (k === 'v') location.hash = '#/visuals';
     });
   }
@@ -146,7 +146,7 @@
 
   function renderProject(slug) {
     const i = P.findIndex((p) => p.slug === slug);
-    if (i < 0) { location.replace('#/'); return; }
+    if (i < 0) { goHome(true); return; }
     const p = P[i];
     setCrumb([p.brand, p.title]);
 
@@ -183,7 +183,7 @@
 
     view.innerHTML = `
       <article class="project">
-        <a class="back" href="#/" aria-label="Back to all work">
+        <a class="back" href="./" aria-label="Back to all work">
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3L4.5 7l4 4"/></svg>
           <span>Back</span>
         </a>
@@ -796,7 +796,31 @@
     return api;
   })();
 
+  /* The homepage's address is just the domain (no "#/" on the end); other pages use #/work/…
+     and #/visuals. Links to the homepage are written href="./" and handled here without a reload. */
+  function goHome(replace) {
+    const clean = location.pathname + location.search;
+    if (location.hash) history[replace ? 'replaceState' : 'pushState'](null, '', clean);
+    navigate();
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href="./"]');
+    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    goHome();
+  });
+  // back/forward fire both popstate and hashchange, so only re-render when the page really changed
+  let shown = null;
+  function navigate() {
+    const key = location.hash.replace(/^#\/?/, '');
+    if (key === shown) return;
+    shown = key;
+    route();
+  }
+  if (/^#\/?$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); // old "#/" links
+
   initChrome();
-  window.addEventListener('hashchange', route);
-  route();
+  window.addEventListener('hashchange', navigate);
+  window.addEventListener('popstate', navigate);
+  navigate();
 })();
