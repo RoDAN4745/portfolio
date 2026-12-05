@@ -374,6 +374,9 @@
       if (go) { vd.muted = !audible; vd.volume = sound.vol; vd.play().catch(() => {}); } else vd.pause();
     });
     wireSound(stack);
+    // turning sound on for a video that isn't the one in the middle brings it to the middle first,
+    // so it doesn't get muted again by the next scroll
+    figs.forEach((f, i) => { const b = $('.snd-btn', f); if (b) b.addEventListener('click', () => { if (sound.on && i !== active) scrollToItem(i, false); }); });
     setSound(sound.on);
     sound.hook = syncVideos;
     const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => {
@@ -575,6 +578,7 @@
       sec.dataset.mode = m;
       backBtn.tabIndex = m === 'scroll' ? 0 : -1;
       hint.style.opacity = m === 'index' ? '1' : '0';
+      if (m === 'index' && sound.on) setSound(false); // back to all visuals: sound off
       syncVideos();
     }
 
@@ -586,6 +590,8 @@
     function setActive(i) {
       if (i === active && mode === 'scroll' && thumbs[i].classList.contains('is-active')) return;
       active = i;
+      // scrolled on to a piece without sound: mute (the visitor turns it on again with the button)
+      if (sound.on && !hasSound(V[i].src)) setSound(false);
       counter.textContent = `${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
       if (mode === 'scroll') apply();
     }
