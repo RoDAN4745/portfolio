@@ -1,0 +1,12 @@
+# Kept on this computer, not uploaded.
+# Original full-size video:
+originals/
+# Claude app settings for the local preview:
+.claude/
+# Not used on the site (the Primod card uses the smaller .webp copy):
+assets/visuals/visual-001.png
+assets/work/primod-ai/primod_thumbnail.png
+# System files:
+Thumbs.db
+desktop.ini
+.DS_Store
