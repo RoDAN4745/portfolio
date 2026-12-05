@@ -431,6 +431,7 @@ window.PROJECTS = [
    videos play silently on a loop. The order here is the order on the page.
    ratio: width / height of the piece, e.g. 1 (square), 9 / 16 (tall), 16 / 9 (wide).
      Not required, but with it the page lays out at once instead of waiting for the file.
+   sound: true   the video has sound: it gets a mute button and volume slider (it still starts muted).
    Optional tweaks (wide-screen layout only):
      slot: 'right'          put it in a named spot of the layout, video or image (see COMPOSITION in js/app.js:
                             videos 'top left' / 'bottom middle' / 'right',
@@ -443,7 +444,7 @@ window.PROJECTS = [
      { src: 'assets/visuals/video-004.mp4' }
    -------------------------------------------------------------------------- */
 window.VISUALS = [
-  { src: 'assets/visuals/video-001.mp4', ratio: 1, first: true, top: true }, // first: lights up first (biggest file); top: sits at the top on phones
+  { src: 'assets/visuals/video-001.mp4', ratio: 1, sound: true, first: true, top: true }, // first: lights up first (biggest file); top: sits at the top on phones
   { src: 'assets/visuals/visual-002.png', ratio: 9 / 16, slot: 'right', sameAs: 'visual-003', size: 1.08, up: -.06 },
   { src: 'assets/visuals/visual-003.png', ratio: 9 / 16 },
   { src: 'assets/visuals/video-002.mp4', ratio: 16 / 9 },

@@ -245,14 +245,8 @@ body.sb-collapsed .shell { grid-template-columns: 0 minmax(0, 1fr); }
 .b-yours .b-bar { background: var(--green); }
 .b-who { font-size: 10px; font-weight: 400; color: var(--ink-2); white-space: nowrap; }
 /* "Set your time": an invisible time zone list sits over the label, so clicking it opens the list */
-/* "Your time": shows "Set your time" until the visitor picks a time zone, then their clock.
-   An invisible time zone list sits over it, so clicking it opens the list (again, to change it). */
-.b-set { position: relative; margin-left: auto; cursor: pointer; }
-.b-set .b-clock { display: block; transition: color .2s; }
-.b-set.unset .b-clock { font-size: 10px; line-height: 15px; color: var(--ink-2); text-decoration: underline dotted rgba(38, 28, 22, .45); text-underline-offset: 3px; }
-.b-set:hover .b-clock, .b-set:focus-within .b-clock { color: var(--ink); text-decoration-color: currentColor; }
-.b-set:not(.unset):hover .b-clock { color: var(--green); }
-.b-set select { position: absolute; inset: -4px; width: calc(100% + 8px); opacity: 0; cursor: pointer; font-size: 14px; }
+/* "Your time": the visitor's Mini GP lap time will show here; until the game exists it says "Set your time" */
+.b-clock.b-empty { font-size: 10px; line-height: 15px; color: var(--ink-2); }
 .b-clock { margin-left: auto; font-size: 15px; line-height: 1; color: var(--ink); }
 
 /* ==========================================================================
@@ -610,6 +604,29 @@ video.lb-img { background: var(--ink); }
 .lb-next { right: 20px; top: calc(50% - 23px); }
 .lb-count { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .lb.single .lb-prev, .lb.single .lb-next, .lb.single .lb-count { display: none; }
+
+/* sound controls: mute button + volume slider, on videos that have sound */
+.snd {
+  display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 5px;
+  border-radius: 999px; background: var(--panel); color: var(--ink); cursor: default;
+  box-shadow: 0 6px 18px -10px rgba(38,28,22,.35);
+}
+.snd[hidden] { display: none; }
+.snd-btn { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; transition: background .2s; }
+.snd-btn:hover { background: var(--soft); }
+.snd-btn:focus-visible, .snd-vol:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.snd .ic-on, .snd.on .ic-off { display: none; }
+.snd.on .ic-on { display: inline; }
+.snd-vol {
+  --fill: 0%;
+  -webkit-appearance: none; appearance: none; width: 88px; height: 4px; margin: 0; border-radius: 4px; cursor: pointer;
+  background: linear-gradient(90deg, var(--ink) var(--fill), var(--select) var(--fill));
+}
+.snd-vol::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); border: 0; }
+.snd-vol::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--ink); border: 0; }
+.vs-item { position: relative; }
+.vs-item .snd { position: absolute; left: 12px; bottom: 12px; }
+.lb .snd { position: absolute; left: 20px; bottom: 16px; }
 
 /* ==========================================================================
    Responsive

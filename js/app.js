@@ -66,43 +66,17 @@
   }
 
   /* ------------------------------------------------------------------------
-     Timing board: my time vs the visitor's local time
+     Timing board: my time, and later the visitor's Mini GP lap time
      ------------------------------------------------------------------------ */
   function initTimingBoard() {
     const clock = (zone) => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23', timeZone: zone });
     const myClock = clock(S.timezone);
-    // "Your time" says "Set your time" until the visitor picks their time zone from the list that opens
-    // when they click it; then it shows their clock. The choice is remembered in that browser.
-    let yourClock = null;
-    const picker = $('#yourZone'), setBox = picker.closest('.b-set');
-    const setZone = (tz) => {
-      yourClock = null;
-      if (tz) { try { yourClock = clock(tz === 'device' ? undefined : tz); } catch { tz = ''; } } // ignore anything that isn't a real time zone
-      picker.value = tz;
-      setBox.classList.toggle('unset', !yourClock);
-      setBox.title = !yourClock ? 'Pick your time zone' : `Showing ${tz === 'device' ? 'this device’s' : tz.split('/').pop().replace(/_/g, ' ')} time. Click to change.`;
-      return tz;
-    };
-    const zones = typeof Intl.supportedValuesOf === 'function' ? Intl.supportedValuesOf('timeZone') : [];
-    const groups = {};
-    zones.forEach((z) => { const [region, ...rest] = z.split('/'); if (rest.length) (groups[region] = groups[region] || []).push(z); });
-    picker.innerHTML = '<option value="" disabled>Pick your time zone</option><option value="device">This device’s time</option>'
-      + Object.keys(groups).map((g) => `<optgroup label="${esc(g)}">${groups[g].map((z) => `<option value="${esc(z)}">${esc(z.split('/').slice(1).join(', ').replace(/_/g, ' '))}</option>`).join('')}</optgroup>`).join('');
-    let saved = '';
-    try { saved = localStorage.getItem('yourZone') || ''; } catch { /* storage blocked */ }
-    setZone(saved);
-    picker.addEventListener('change', () => {
-      const tz = setZone(picker.value);
-      try { if (tz) localStorage.setItem('yourZone', tz); else localStorage.removeItem('yourZone'); } catch { /* storage blocked */ }
-      tick();
-    });
-    // picking a time zone shouldn't count towards the Mini GP clicks
-    setBox.addEventListener('click', (e) => e.stopPropagation());
+    // "Your time" is for the visitor's lap time in the Mini GP game. The game isn't built yet, so the
+    // board says "Set your time" (written in index.html) and only "My time" ticks.
     const myDate = new Intl.DateTimeFormat('en-US', { timeZone: S.timezone, year: 'numeric', month: 'numeric', day: 'numeric' });
     const tick = () => {
       const now = new Date();
       $('#myTime').textContent = myClock.format(now);
-      $('#yourTime').textContent = yourClock ? yourClock.format(now) : 'Set your time';
 
       // lap = day of the year so far, in my time zone
       const p = Object.fromEntries(myDate.formatToParts(now).map((x) => [x.type, +x.value]));
@@ -263,6 +237,41 @@
     ? `<video src="${esc(src)}" muted loop playsinline preload="${lazy ? 'none' : 'auto'}" aria-hidden="true"></video>`
     : `<img src="${esc(src)}" alt="" decoding="async">`;
 
+  /* Sound: videos marked "sound: true" in data.js get a mute button and a volume slider, on the video
+     in the scrolling column and in the full-screen viewer. Videos always start muted (browsers only
+     allow sound after a click); once the visitor turns sound on it stays on until they mute it or
+     leave the page. Only the videos on screen play, so only those are heard. */
+  const sound = { on: false, vol: 0.8, hook: null };
+  const hasSound = (src) => V.some((v) => v.src === src && v.sound && isVideo(src));
+  const soundUI = () => `<div class="snd" data-snd>
+      <button class="snd-btn" type="button" aria-label="Turn sound on" aria-pressed="false">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6h2.5L8.5 3v10L5 10H2.5z" fill="currentColor"/><path class="ic-on" d="M11 5.5a3.5 3.5 0 0 1 0 5M13 3.5a6.5 6.5 0 0 1 0 9"/><path class="ic-off" d="M11 6l4 4M15 6l-4 4"/></svg>
+      </button>
+      <input class="snd-vol" type="range" min="0" max="1" step="0.05" value="${sound.vol}" aria-label="Volume">
+    </div>`;
+  function setSound(on, vol) {
+    if (vol !== undefined) sound.vol = vol;
+    sound.on = on && sound.vol > 0;
+    if (sound.on && sound.vol === 0) sound.vol = 0.8;
+    $$('[data-snd]').forEach((el) => {
+      el.classList.toggle('on', sound.on);
+      const b = $('.snd-btn', el);
+      b.setAttribute('aria-pressed', sound.on); b.setAttribute('aria-label', sound.on ? 'Mute' : 'Turn sound on');
+      const r = $('.snd-vol', el);
+      r.value = sound.on ? sound.vol : 0;
+      r.style.setProperty('--fill', `${(sound.on ? sound.vol : 0) * 100}%`);
+    });
+    if (sound.hook) sound.hook();
+    lb.syncSound();
+  }
+  function wireSound(root) {
+    $$('[data-snd]', root).forEach((el) => {
+      el.addEventListener('click', (e) => e.stopPropagation()); // don't open or close anything underneath
+      $('.snd-btn', el).addEventListener('click', () => setSound(!sound.on));
+      $('.snd-vol', el).addEventListener('input', (e) => setSound(+e.target.value > 0, +e.target.value));
+    });
+  }
+
   /* ------------------------------------------------------------------------
      Visuals: scattered index  <->  scroll stack with minimap
      ------------------------------------------------------------------------ */
@@ -273,7 +282,7 @@
     view.innerHTML = `
       <section class="vis" data-mode="index">
         <div class="vis-stack">
-          ${V.map((v, i) => `<figure class="vs-item" data-i="${i}">${media(v.src, true)}</figure>`).join('')}
+          ${V.map((v, i) => `<figure class="vs-item" data-i="${i}">${media(v.src, true)}${hasSound(v.src) ? soundUI() : ''}</figure>`).join('')}
         </div>
         <div class="vis-stage">
           ${V.map((v, i) => `<button class="vt" data-i="${i}" aria-label="Open visual ${i + 1}">${media(v.src)}</button>`).join('')}
@@ -360,8 +369,13 @@
       const inStack = !!vd.closest('.vs-item');
       if (inStack && mode === 'scroll' && vd.preload === 'none') vd.preload = 'auto';
       const go = seen.has(vd) && (!inStack || mode === 'scroll') && !lb.isOpen;
-      if (go) { vd.muted = true; vd.play().catch(() => {}); } else vd.pause();
+      const fig = vd.closest('.vs-item');
+      const audible = !!fig && sound.on && hasSound(V[+fig.dataset.i].src); // thumbnails stay silent
+      if (go) { vd.muted = !audible; vd.volume = sound.vol; vd.play().catch(() => {}); } else vd.pause();
     });
+    wireSound(stack);
+    setSound(sound.on);
+    sound.hook = syncVideos;
     const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => {
       es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
       syncVideos();
@@ -671,6 +685,7 @@
     ro.observe(stage);
 
     teardown = () => {
+      sound.hook = null;
       alive = false;
       ro.disconnect();
       io && io.disconnect();
@@ -685,6 +700,7 @@
      ------------------------------------------------------------------------ */
   const lb = (() => {
     const el = $('#lb'), img = $('img.lb-img', el), vid = $('video.lb-img', el), count = $('.lb-count', el);
+    let snd = $('.snd', el);
     let list = [], idx = 0, onChange = null, onClose = null;
     const api = {
       isOpen: false,
@@ -694,6 +710,7 @@
         show();
         el.classList.add('open'); el.setAttribute('aria-hidden', 'false');
         api.isOpen = true;
+        api.syncSound();
       },
       close() {
         if (!api.isOpen) return;
@@ -701,6 +718,11 @@
         api.isOpen = false;
         vid.pause();
         onClose && onClose();
+      },
+      // sound on/off and volume for the video showing (only videos marked "sound: true")
+      syncSound() {
+        const on = api.isOpen && !vid.hidden && sound.on && hasSound(list[idx]);
+        vid.muted = !on; vid.volume = sound.vol;
       },
       key(e) {
         if (e.key === 'Escape') api.close();
@@ -711,7 +733,8 @@
     function show() {
       const v = isVideo(list[idx]);
       img.hidden = v; vid.hidden = !v;
-      if (v) { vid.src = list[idx]; vid.muted = true; vid.play().catch(() => {}); }
+      snd.hidden = !(v && hasSound(list[idx]));
+      if (v) { vid.src = list[idx]; vid.muted = true; api.syncSound(); vid.play().catch(() => {}); }
       else { vid.pause(); vid.removeAttribute('src'); img.src = list[idx]; }
       count.textContent = `${idx + 1} / ${list.length}`;
     }
@@ -725,6 +748,10 @@
     $('.lb-prev', el).addEventListener('click', (e) => { e.stopPropagation(); go(-1); });
     $('.lb-next', el).addEventListener('click', (e) => { e.stopPropagation(); go(1); });
     el.addEventListener('click', (e) => { if (e.target === el) api.close(); });
+    snd.outerHTML = soundUI();
+    snd = $('.snd', el);
+    snd.hidden = true;
+    wireSound(el);
     return api;
   })();
 
