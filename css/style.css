@@ -246,7 +246,9 @@ body.sb-collapsed .shell { grid-template-columns: 0 minmax(0, 1fr); }
 .b-who { font-size: 10px; font-weight: 400; color: var(--ink-2); white-space: nowrap; }
 /* "Set your time": an invisible time zone list sits over the label, so clicking it opens the list */
 /* "Your time": the visitor's Mini GP lap time will show here; until the game exists it says "Set your time" */
-.b-clock.b-empty { font-size: 10px; line-height: 15px; color: var(--ink-2); }
+.b-clock.b-empty { font-family: inherit; font-size: 10px; line-height: 15px; color: var(--ink-2); text-decoration: underline dotted rgba(38, 28, 22, .45); text-underline-offset: 3px; transition: color .2s; }
+.b-clock.b-empty:hover, .b-clock.b-empty:focus-visible { color: var(--ink); text-decoration-color: currentColor; }
+.b-clock.b-empty:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .b-clock { margin-left: auto; font-size: 15px; line-height: 1; color: var(--ink); }
 
 /* ==========================================================================

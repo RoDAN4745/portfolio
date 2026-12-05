@@ -829,6 +829,8 @@
       car.classList.remove('rev'); void car.offsetWidth; car.classList.add('rev');
       if (clicks >= CLICKS_TO_OPEN) { clicks = 0; hideTip(); api.open(); }
     });
+    // clicking "Set your time" on the timing board opens the game straight away (one click, no spamming)
+    $('#yourTime').addEventListener('click', (e) => { e.stopPropagation(); clicks = 0; hideTip(); api.open(); });
     car.addEventListener('animationend', (e) => { if (e.animationName === 'rev') car.classList.remove('rev'); });
 
     // pit-lane speed: hovering the track speeds up the wheels, kerb and speed lines.

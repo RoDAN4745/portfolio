@@ -5,7 +5,7 @@ A static site with no build step: open it with any static server, or upload the 
 ## Pages
 - **Product & Brand** (`/`): a grid of project cards, with a page for each project (`/work/<slug>`).
 - **Visuals** (`/visuals`): a scattered index of your graphic design. Clicking a piece makes it fly into a scrolling column with a mini-map on the left. Clicking the big image opens it full screen, and "‹ All visuals" (or `Esc`) brings back the scattered view. There are no titles or descriptions, only the work.
-- Easter egg: click anywhere around the timing billboard and F1 car 5 times in a row (each click within 2 seconds of the last) to open the **Mini GP** window. A "Spam click me!!" box follows the mouse over that area. Extra spam clicks right after it opens don't close it. To change the number of clicks, edit `CLICKS_TO_OPEN` in `js/app.js`. The game isn't built yet, so it shows an "Under construction" screen with the WASD controls (W throttle, S brake, A/D steer); the keycaps light up as you press them. The markup is the `#game` block in `index.html`, the styles are under "Mini GP" in `css/style.css`, and the logic is the `game` module in `js/app.js`.
+- Easter egg: click anywhere around the timing billboard and F1 car 5 times in a row (each click within 2 seconds of the last) to open the **Mini GP** window. A "Spam click me!!" box follows the mouse over that area. Extra spam clicks right after it opens don't close it. Clicking "Set your time" on the timing board opens it in one click. To change the number of clicks, edit `CLICKS_TO_OPEN` in `js/app.js`. The game isn't built yet, so it shows an "Under construction" screen with the WASD controls (W throttle, S brake, A/D steer); the keycaps light up as you press them. The markup is the `#game` block in `index.html`, the styles are under "Mini GP" in `css/style.css`, and the logic is the `game` module in `js/app.js`.
 - Keyboard shortcuts: `P` and `V` switch pages. On Visuals, `Esc` goes back to the index and `↑`/`↓` step through the pieces.
 
 ## Editing
@@ -41,4 +41,4 @@ python serve.py
 ```
 Then open http://localhost:5178. `serve.py` works like `python -m http.server`, but it tells the browser to check for newer files on every load, so a normal refresh always shows your latest changes. Like GitHub Pages, it serves `/work/sp3nd` from `work/sp3nd.html` and `404.html` for missing addresses.
 
-The CSS and JS links in `index.html` end in `?v=90`. When you put the site online, raise that number after changing those files, so visitors' browsers fetch the new versions instead of using old copies.
+The CSS and JS links in `index.html` end in `?v=91`. When you put the site online, raise that number after changing those files, so visitors' browsers fetch the new versions instead of using old copies.
