@@ -239,15 +239,20 @@
 
   /* Sound: videos marked "sound: true" in data.js get a mute button and a volume slider, on the video
      in the scrolling column and in the full-screen viewer.
-     - Videos always start muted: browsers only allow sound after a click.
-     - The volume starts at 15% on a first visit; after that the browser remembers the visitor's level.
-     - Sound on/off is the visitor's choice for this visit. A video is only heard while it's the piece
+     - Sound is on by default, at 15% on a first visit; after that the browser remembers the visitor's
+       level. If the browser won't play sound yet (it blocks sound until the visitor has clicked
+       something on the site), the video plays muted and the button shows muted.
+     - Muting with the button lasts for this visit. A video is only heard while it's the piece
        in the middle of the column (the one highlighted in the minimap) or the one in the full-screen
        viewer: scrolling past it goes quiet, scrolling back brings the sound back at the same level. */
   const DEFAULT_VOLUME = 0.15;
   const readVolume = () => { try { const v = parseFloat(localStorage.getItem('visualsVolume')); return v > 0 && v <= 1 ? v : DEFAULT_VOLUME; } catch { return DEFAULT_VOLUME; } };
-  const sound = { on: false, vol: readVolume(), hook: null };
+  const sound = { on: true, vol: readVolume(), hook: null };
   const hasSound = (src) => V.some((v) => v.src === src && v.sound && isVideo(src));
+  // play a video; if the browser refuses because it has sound, play it muted and show sound as off
+  const playVideo = (vd) => vd.play().catch((err) => {
+    if (err && err.name === 'NotAllowedError' && !vd.muted) { vd.muted = true; vd.play().catch(() => {}); setSound(false); }
+  });
   const soundUI = () => `<div class="snd" data-snd>
       <button class="snd-btn" type="button" aria-label="Turn sound on" aria-pressed="false">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6h2.5L8.5 3v10L5 10H2.5z" fill="currentColor"/><path class="ic-on" d="M11 5.5a3.5 3.5 0 0 1 0 5M13 3.5a6.5 6.5 0 0 1 0 9"/><path class="ic-off" d="M11 6l4 4M15 6l-4 4"/></svg>
@@ -268,6 +273,12 @@
     if (sound.hook) sound.hook();
     lb.syncSound();
   }
+  // Dragging the volume slider and letting go outside it makes the browser send a click to whatever
+  // is underneath (the video, or the viewer's background), which would open or close the viewer.
+  // Remember where the press started, and ignore that click.
+  let pressedOnSound = false;
+  document.addEventListener('pointerdown', (e) => { pressedOnSound = !!e.target.closest('[data-snd]'); }, true);
+  const fromSoundControls = () => { const was = pressedOnSound; pressedOnSound = false; return was; };
   function wireSound(root) {
     $$('[data-snd]', root).forEach((el) => {
       el.addEventListener('click', (e) => e.stopPropagation()); // don't open or close anything underneath
@@ -376,7 +387,7 @@
       const fig = vd.closest('.vs-item');
       // heard only while it's the piece in the middle (highlighted in the minimap); thumbnails stay silent
       const audible = !!fig && sound.on && mode === 'scroll' && +fig.dataset.i === active && hasSound(V[+fig.dataset.i].src);
-      if (go) { vd.muted = !audible; vd.volume = sound.vol; vd.play().catch(() => {}); } else vd.pause();
+      if (go) { vd.muted = !audible; vd.volume = sound.vol; playVideo(vd); } else vd.pause();
     });
     wireSound(stack);
     // turning sound on for a video that isn't the one in the middle brings it to the middle first,
@@ -670,6 +681,7 @@
 
     thumbs.forEach((t, i) => t.addEventListener('click', () => openAt(i)));
     figs.forEach((f, i) => f.addEventListener('click', () => {
+      if (fromSoundControls()) return;
       lb.open(V.map((v) => v.src), i, (j) => scrollToItem(j, false), syncVideos);
       syncVideos(); // pause the page's videos while the lightbox is up
     }));
@@ -743,7 +755,7 @@
       const v = isVideo(list[idx]);
       img.hidden = v; vid.hidden = !v;
       snd.hidden = !(v && hasSound(list[idx]));
-      if (v) { vid.src = list[idx]; vid.muted = true; api.syncSound(); vid.play().catch(() => {}); }
+      if (v) { vid.src = list[idx]; vid.muted = true; api.syncSound(); playVideo(vid); }
       else { vid.pause(); vid.removeAttribute('src'); img.src = list[idx]; }
       count.textContent = `${idx + 1} / ${list.length}`;
     }
@@ -756,7 +768,7 @@
     $('.lb-close', el).addEventListener('click', api.close);
     $('.lb-prev', el).addEventListener('click', (e) => { e.stopPropagation(); go(-1); });
     $('.lb-next', el).addEventListener('click', (e) => { e.stopPropagation(); go(1); });
-    el.addEventListener('click', (e) => { if (e.target === el) api.close(); });
+    el.addEventListener('click', (e) => { if (e.target === el && !fromSoundControls()) api.close(); });
     snd.outerHTML = soundUI();
     snd = $('.snd', el);
     snd.hidden = true;
@@ -843,9 +855,12 @@
     track.addEventListener('mouseenter', () => setSpeed(HOVER_SPEED));
     track.addEventListener('mouseleave', () => setSpeed(1));
 
-    // "Spam click me!!" hover box, mouse only (touch screens have no hover)
+    // "Spam click me!!" hover box (it says "Do not click this" over "Set your time"), mouse only:
+    // touch screens have no hover
     let tipTimer = 0;
     const placeTip = (e) => {
+      const text = e.target.closest && e.target.closest('#yourTime') ? 'Do not click this' : 'Spam click me!!';
+      if (tip.textContent !== text) tip.textContent = text;
       const w = tip.offsetWidth, h = tip.offsetHeight;
       const x = Math.min(e.clientX + 12, innerWidth - w - 8);
       const y = Math.max(e.clientY - h - 12, 8);
