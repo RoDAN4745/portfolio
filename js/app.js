@@ -71,25 +71,31 @@
   function initTimingBoard() {
     const clock = (zone) => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23', timeZone: zone });
     const myClock = clock(S.timezone);
-    // "Your time" starts on the time zone set on the visitor's device, then switches to the time zone
-    // of where their internet connection is (so it follows a VPN too), looked up from their IP address
-    // by ipwho.is (ipinfo.io if that fails). Looked up once per visit; if both fail it keeps the device time.
+    // "Your time" shows the time zone set on the visitor's device. Clicking "Set your time" opens a list
+    // of time zones to pick a different one; the choice is remembered on that browser.
     let yourClock = clock(undefined);
-    const useZone = (tz) => {
-      try { yourClock = clock(tz); } catch { return false; } // ignore anything that is not a real time zone
-      try { sessionStorage.setItem('visitorTz', tz); } catch { /* storage blocked */ }
-      return true;
+    const picker = $('#yourZone');
+    const setZone = (tz) => {
+      try { yourClock = clock(tz || undefined); } catch { yourClock = clock(undefined); tz = ''; } // not a real time zone: use the device's
+      picker.value = tz;
+      picker.closest('.b-set').title = tz ? `Showing ${tz.split('/').pop().replace(/_/g, ' ')} time. Click to change.` : 'Showing this device’s time. Click to change.';
+      return tz;
     };
-    const lookup = (url, pick) => fetch(url, { signal: AbortSignal.timeout ? AbortSignal.timeout(4000) : undefined })
-      .then((r) => (r.ok ? (pick ? r.json().then(pick) : r.text()) : Promise.reject()))
-      .then((tz) => (tz && useZone(String(tz).trim()) ? true : Promise.reject()));
-    let saved = null;
-    try { saved = sessionStorage.getItem('visitorTz'); } catch { /* storage blocked */ }
-    if (!(saved && useZone(saved))) {
-      lookup('https://ipwho.is/?fields=timezone', (j) => j.timezone && j.timezone.id)
-        .catch(() => lookup('https://ipinfo.io/timezone'))
-        .then(() => tick(), () => {});
-    }
+    const zones = typeof Intl.supportedValuesOf === 'function' ? Intl.supportedValuesOf('timeZone') : [];
+    const groups = {};
+    zones.forEach((z) => { const [region, ...rest] = z.split('/'); if (rest.length) (groups[region] = groups[region] || []).push(z); });
+    picker.innerHTML = '<option value="">This device’s time</option>'
+      + Object.keys(groups).map((g) => `<optgroup label="${esc(g)}">${groups[g].map((z) => `<option value="${esc(z)}">${esc(z.split('/').slice(1).join(', ').replace(/_/g, ' '))}</option>`).join('')}</optgroup>`).join('');
+    let saved = '';
+    try { saved = localStorage.getItem('yourZone') || ''; } catch { /* storage blocked */ }
+    setZone(saved);
+    picker.addEventListener('change', () => {
+      const tz = setZone(picker.value);
+      try { if (tz) localStorage.setItem('yourZone', tz); else localStorage.removeItem('yourZone'); } catch { /* storage blocked */ }
+      tick();
+    });
+    // picking a time zone shouldn't count towards the Mini GP clicks
+    picker.closest('.b-set').addEventListener('click', (e) => e.stopPropagation());
     const myDate = new Intl.DateTimeFormat('en-US', { timeZone: S.timezone, year: 'numeric', month: 'numeric', day: 'numeric' });
     const tick = () => {
       const now = new Date();
