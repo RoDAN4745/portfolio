@@ -143,12 +143,13 @@ body.sb-collapsed .shell { grid-template-columns: 0 minmax(0, 1fr); }
 .social { display: flex; flex-direction: column; gap: 2px; padding: 0 6px; }
 .sb-btn {
   display: flex; align-items: center; gap: 11px;
-  padding: 7px 0; font-size: 14.5px; font-weight: 500; color: var(--ink);
+  padding: 7px 0; font-size: 14.5px; font-weight: 500; color: var(--ink-2);
   transition: color .25s;
 }
-.sb-btn .ic { width: 16px; height: 16px; display: grid; place-items: center; flex: none; color: var(--ink-2); transition: color .25s; }
+.sb-btn .ic { width: 16px; height: 16px; display: grid; place-items: center; flex: none; color: var(--muted); transition: color .25s; }
 .sb-btn .ic svg { width: 16px; height: 16px; }
-.sb-btn:hover, .sb-btn:hover .ic { color: var(--ink); }
+/* lighter grey at rest, full colour on hover so the link reads as highlighted */
+.sb-btn:hover, .sb-btn:hover .ic, .sb-btn:focus-visible, .sb-btn:focus-visible .ic { color: var(--ink); }
 
 /* ---- pit lane: pixel F1 car + timing board ---- */
 /* the whole pit-lane area (billboard + car) is one click zone for the Mini GP easter egg.
