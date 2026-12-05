@@ -267,10 +267,18 @@
     let mode = 'index', active = 0, ratios = V.map(() => 1), scatter = [], mini = [], ready = false, alive = true;
     const timers = [];
 
+    // each thumbnail's picture fades in when it has loaded (the tile shows grey until then)
+    thumbs.forEach((t) => {
+      const m = t.firstElementChild, on = () => m.classList.add('loaded');
+      if (m.tagName === 'VIDEO') { if (m.readyState >= 2) on(); else { m.addEventListener('loadeddata', on, { once: true }); m.addEventListener('error', on, { once: true }); } }
+      else if (m.complete) on(); else { m.addEventListener('load', on, { once: true }); m.addEventListener('error', on, { once: true }); }
+    });
+
     // measure every image and video so layout respects real aspect ratios.
     // Images report their size as soon as the first bytes arrive, so we don't wait for the
     // whole file; sizes are remembered, so coming back to Visuals lays out instantly.
     Promise.all(V.map((v) => new Promise((res) => {
+      if (v.ratio) return res(v.ratio); // given in data.js: no need to wait for the file
       if (shapeCache[v.src]) return res(shapeCache[v.src]);
       const done = (w, h) => res(shapeCache[v.src] = w && h ? w / h : 1);
       if (isVideo(v.src)) {
