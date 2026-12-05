@@ -66,12 +66,30 @@
   }
 
   /* ------------------------------------------------------------------------
-     Timing board: my time vs the visitor's own local time
+     Timing board: my time vs the visitor's local time
      ------------------------------------------------------------------------ */
   function initTimingBoard() {
     const clock = (zone) => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23', timeZone: zone });
     const myClock = clock(S.timezone);
-    const yourClock = clock(undefined); // the visitor's own time zone
+    // "Your time" starts on the time zone set on the visitor's device, then switches to the time zone
+    // of where their internet connection is (so it follows a VPN too), looked up from their IP address
+    // by ipwho.is (ipinfo.io if that fails). Looked up once per visit; if both fail it keeps the device time.
+    let yourClock = clock(undefined);
+    const useZone = (tz) => {
+      try { yourClock = clock(tz); } catch { return false; } // ignore anything that is not a real time zone
+      try { sessionStorage.setItem('visitorTz', tz); } catch { /* storage blocked */ }
+      return true;
+    };
+    const lookup = (url, pick) => fetch(url, { signal: AbortSignal.timeout ? AbortSignal.timeout(4000) : undefined })
+      .then((r) => (r.ok ? (pick ? r.json().then(pick) : r.text()) : Promise.reject()))
+      .then((tz) => (tz && useZone(String(tz).trim()) ? true : Promise.reject()));
+    let saved = null;
+    try { saved = sessionStorage.getItem('visitorTz'); } catch { /* storage blocked */ }
+    if (!(saved && useZone(saved))) {
+      lookup('https://ipwho.is/?fields=timezone', (j) => j.timezone && j.timezone.id)
+        .catch(() => lookup('https://ipinfo.io/timezone'))
+        .then(() => tick(), () => {});
+    }
     const myDate = new Intl.DateTimeFormat('en-US', { timeZone: S.timezone, year: 'numeric', month: 'numeric', day: 'numeric' });
     const tick = () => {
       const now = new Date();
