@@ -10,7 +10,7 @@ A static site with no build step: open it with any static server, or upload the 
 
 ## Editing
 Everything you need to change is in **`js/data.js`**:
-- `SITE`: your name, role, the short line under your name, the sidebar links (Résumé, LinkedIn, Instagram, X), `email` (the Contact button at the top right opens the visitor's email app with a new message to it), and the time zone used for "My time" on the F1 timing board. "Your time" shows the time zone set on the visitor's device; clicking "Set your time" lets them pick another, which their browser remembers.
+- `SITE`: your name, role, the short line under your name, the sidebar links (Résumé, LinkedIn, Instagram, X), `email` (the Contact button at the top right opens the visitor's email app with a new message to it), and the time zone used for "My time" on the F1 timing board. "Your time" says "Set your time" until the visitor clicks it and picks their time zone; then it shows their clock, and their browser remembers the choice.
 - `PROJECTS`: Product & Brand work. `size` sets the card width (`l`=7, `m`=5, `s`=4, `half`=6, `xl`=12 out of 12 per row). Each project page is a case study built from `intro` and `sections`. A section can hold text, a numbered list, a quote, result numbers and images. To add a project, copy an existing entry and change it, then run `node tools/make-pages.js` (see Addresses below).
 - `VISUALS`: a list of `{ src: 'assets/visuals/your-file.jpg' }`.
 
@@ -41,4 +41,4 @@ python serve.py
 ```
 Then open http://localhost:5178. `serve.py` works like `python -m http.server`, but it tells the browser to check for newer files on every load, so a normal refresh always shows your latest changes. Like GitHub Pages, it serves `/work/sp3nd` from `work/sp3nd.html` and `404.html` for missing addresses.
 
-The CSS and JS links in `index.html` end in `?v=84`. When you put the site online, raise that number after changing those files, so visitors' browsers fetch the new versions instead of using old copies.
+The CSS and JS links in `index.html` end in `?v=85`. When you put the site online, raise that number after changing those files, so visitors' browsers fetch the new versions instead of using old copies.

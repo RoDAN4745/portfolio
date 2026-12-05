@@ -71,20 +71,22 @@
   function initTimingBoard() {
     const clock = (zone) => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23', timeZone: zone });
     const myClock = clock(S.timezone);
-    // "Your time" shows the time zone set on the visitor's device. Clicking "Set your time" opens a list
-    // of time zones to pick a different one; the choice is remembered on that browser.
-    let yourClock = clock(undefined);
-    const picker = $('#yourZone');
+    // "Your time" says "Set your time" until the visitor picks their time zone from the list that opens
+    // when they click it; then it shows their clock. The choice is remembered in that browser.
+    let yourClock = null;
+    const picker = $('#yourZone'), setBox = picker.closest('.b-set');
     const setZone = (tz) => {
-      try { yourClock = clock(tz || undefined); } catch { yourClock = clock(undefined); tz = ''; } // not a real time zone: use the device's
+      yourClock = null;
+      if (tz) { try { yourClock = clock(tz === 'device' ? undefined : tz); } catch { tz = ''; } } // ignore anything that isn't a real time zone
       picker.value = tz;
-      picker.closest('.b-set').title = tz ? `Showing ${tz.split('/').pop().replace(/_/g, ' ')} time. Click to change.` : 'Showing this device’s time. Click to change.';
+      setBox.classList.toggle('unset', !yourClock);
+      setBox.title = !yourClock ? 'Pick your time zone' : `Showing ${tz === 'device' ? 'this device’s' : tz.split('/').pop().replace(/_/g, ' ')} time. Click to change.`;
       return tz;
     };
     const zones = typeof Intl.supportedValuesOf === 'function' ? Intl.supportedValuesOf('timeZone') : [];
     const groups = {};
     zones.forEach((z) => { const [region, ...rest] = z.split('/'); if (rest.length) (groups[region] = groups[region] || []).push(z); });
-    picker.innerHTML = '<option value="">This device’s time</option>'
+    picker.innerHTML = '<option value="" disabled>Pick your time zone</option><option value="device">This device’s time</option>'
       + Object.keys(groups).map((g) => `<optgroup label="${esc(g)}">${groups[g].map((z) => `<option value="${esc(z)}">${esc(z.split('/').slice(1).join(', ').replace(/_/g, ' '))}</option>`).join('')}</optgroup>`).join('');
     let saved = '';
     try { saved = localStorage.getItem('yourZone') || ''; } catch { /* storage blocked */ }
@@ -95,12 +97,12 @@
       tick();
     });
     // picking a time zone shouldn't count towards the Mini GP clicks
-    picker.closest('.b-set').addEventListener('click', (e) => e.stopPropagation());
+    setBox.addEventListener('click', (e) => e.stopPropagation());
     const myDate = new Intl.DateTimeFormat('en-US', { timeZone: S.timezone, year: 'numeric', month: 'numeric', day: 'numeric' });
     const tick = () => {
       const now = new Date();
       $('#myTime').textContent = myClock.format(now);
-      $('#yourTime').textContent = yourClock.format(now);
+      $('#yourTime').textContent = yourClock ? yourClock.format(now) : 'Set your time';
 
       // lap = day of the year so far, in my time zone
       const p = Object.fromEntries(myDate.formatToParts(now).map((x) => [x.type, +x.value]));

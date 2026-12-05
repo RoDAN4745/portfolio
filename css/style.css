@@ -245,9 +245,13 @@ body.sb-collapsed .shell { grid-template-columns: 0 minmax(0, 1fr); }
 .b-yours .b-bar { background: var(--green); }
 .b-who { font-size: 10px; font-weight: 400; color: var(--ink-2); white-space: nowrap; }
 /* "Set your time": an invisible time zone list sits over the label, so clicking it opens the list */
-.b-set { position: relative; cursor: pointer; }
-.b-set span { text-decoration: underline dotted rgba(38, 28, 22, .45); text-underline-offset: 3px; transition: color .2s; }
-.b-set:hover span, .b-set:focus-within span { color: var(--ink); text-decoration-color: currentColor; }
+/* "Your time": shows "Set your time" until the visitor picks a time zone, then their clock.
+   An invisible time zone list sits over it, so clicking it opens the list (again, to change it). */
+.b-set { position: relative; margin-left: auto; cursor: pointer; }
+.b-set .b-clock { display: block; transition: color .2s; }
+.b-set.unset .b-clock { font-size: 10px; line-height: 15px; color: var(--ink-2); text-decoration: underline dotted rgba(38, 28, 22, .45); text-underline-offset: 3px; }
+.b-set:hover .b-clock, .b-set:focus-within .b-clock { color: var(--ink); text-decoration-color: currentColor; }
+.b-set:not(.unset):hover .b-clock { color: var(--green); }
 .b-set select { position: absolute; inset: -4px; width: calc(100% + 8px); opacity: 0; cursor: pointer; font-size: 14px; }
 .b-clock { margin-left: auto; font-size: 15px; line-height: 1; color: var(--ink); }
 
