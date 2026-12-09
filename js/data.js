@@ -444,4 +444,5 @@ window.VISUALS = [
   { src: 'assets/visuals/visual-004.png', ratio: 9 / 16 },
   { src: 'assets/visuals/video-003.mp4', ratio: 9 / 16, slot: 'top right', sameAs: 'visual-003', size: 1.15 },
   { src: 'assets/visuals/visual-005.png', ratio: 9 / 16 },
+  { src: 'assets/visuals/video-004.mp4', ratio: 9 / 16 },
 ];

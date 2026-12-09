@@ -414,6 +414,7 @@
         { name: 'top left',      x: .016, y: .123, w: .175, h: .181 },
         { name: 'bottom middle', x: .407, y: .671, w: .237, h: .191 },
         { name: 'right',         x: .780, y: .420, w: .180, h: .360 }, // sits lower than the top row
+        { name: 'middle',        x: .405, y: .140, w: .110, h: .330 }, // between the two tall images at the top
       ],
       image: [
         { name: 'tall',        x: .248, y: .039, w: .129, h: .442 }, // top, left of centre
