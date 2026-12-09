@@ -427,7 +427,7 @@ window.PROJECTS = [
    sound: true   the video has sound: it gets a mute button and volume slider (it still starts muted).
    Optional tweaks (wide-screen layout only):
      slot: 'right'          put it in a named spot of the layout, video or image (see COMPOSITION in js/app.js:
-                            videos 'top left' / 'bottom middle' / 'right',
+                            videos 'top left' / 'bottom middle' / 'right' / 'bottom right',
                             images 'tall' / 'top' / 'bottom left' / 'top right')
      sameAs: 'visual-003'   make it the same size as that piece
      size: 1.3              30% bigger (or 0.9 = 10% smaller); applied after sameAs
@@ -444,5 +444,5 @@ window.VISUALS = [
   { src: 'assets/visuals/visual-004.png', ratio: 9 / 16 },
   { src: 'assets/visuals/video-003.mp4', ratio: 9 / 16, slot: 'top right', sameAs: 'visual-003', size: 1.15 },
   { src: 'assets/visuals/visual-005.png', ratio: 9 / 16 },
-  { src: 'assets/visuals/video-004.mp4', ratio: 9 / 16 },
+  { src: 'assets/visuals/video-004.mp4', ratio: 9 / 16, slot: 'bottom right' },
 ];
