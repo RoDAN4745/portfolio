@@ -641,6 +641,23 @@ video.lb-img { background: var(--ink); }
    ========================================================================== */
 .scrim { display: none; }
 
+/* big screens (1600px and up) */
+@media (min-width: 1600px) {
+  /* card images: as tall as a 16:9 picture in a big (7-column) card, so the SP3ND and Superteam
+     thumbnails show whole instead of cropped; the 5-column card next to it matches the height.
+     (14px = the gap between columns, 16px = the card's inner padding on both sides) */
+  .work-grid { container-type: inline-size; }
+  .size-l .card-media, .size-m .card-media, .size-half .card-media { height: calc(((100cqw - 11 * 14px) * 7 / 12 + 6 * 14px - 16px) * 9 / 16); }
+  /* case studies sit in the middle, with equal space on both sides */
+  .project { margin-inline: auto; }
+}
+
+/* touch screens: just the mute button (the phone's own volume buttons set the loudness) */
+@media (pointer: coarse) {
+  .snd { padding: 3px; }
+  .snd-track { display: none; }
+}
+
 @media (max-width: 1100px) {
   .card.size-l, .card.size-m, .card.size-s, .card.size-half { grid-column: span 6; }
   .p-head { grid-template-columns: 1fr; gap: 20px; }
@@ -693,6 +710,8 @@ video.lb-img { background: var(--ink); }
   .project { padding: 18px 14px 40px; }
   .shot.half { grid-column: span 2; }
   .lb-prev, .lb-next { top: auto; bottom: 14px; }
+  /* the mute button moves to the top left, clear of the arrow buttons at the bottom */
+  .lb .snd { top: 16px; left: 18px; right: auto; bottom: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {

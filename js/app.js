@@ -175,7 +175,7 @@
         <header><div><span class="cs-num">${String(k + 1).padStart(2, '0')}</span><h2>${esc(s.title)}</h2></div></header>
         <div class="cs-body">
           ${[].concat(s.text || []).map((t) => `<p>${esc(t)}</p>`).join('')}
-          ${s.list ? `<ol class="cs-list">${s.list.map((li) => `<li><span>${typeof li === 'string' ? esc(li) : `<b>${esc(li.title)}</b> — ${esc(li.text)}`}</span></li>`).join('')}</ol>` : ''}
+          ${s.list ? `<ol class="cs-list">${s.list.map((li) => `<li><span>${typeof li === 'string' ? esc(li) : `<b>${esc(li.title)}</b>: ${esc(li.text)}`}</span></li>`).join('')}</ol>` : ''}
           ${s.quote ? `<blockquote class="cs-quote">“${esc(s.quote.text)}”${s.quote.by ? `<cite>${esc(s.quote.by)}</cite>` : ''}</blockquote>` : ''}
           ${s.results ? `<div class="cs-results">${s.results.map((r) => `<div><strong>${esc(r.value)}</strong><span>${esc(r.label)}</span></div>`).join('')}</div>` : ''}
           ${s.images && s.images.length ? `<div class="shots">${s.images.map(fig).join('')}</div>` : ''}
@@ -248,6 +248,10 @@
   const DEFAULT_VOLUME = 0.15;
   const readVolume = () => { try { const v = parseFloat(localStorage.getItem('visualsVolume')); return v > 0 && v <= 1 ? v : DEFAULT_VOLUME; } catch { return DEFAULT_VOLUME; } };
   const sound = { on: true, vol: readVolume(), hook: null };
+  // touch screens (phones, tablets) get only the mute button: the device's own volume buttons set the
+  // loudness, so the video plays at full volume and follows them
+  const touchScreen = matchMedia('(pointer: coarse)');
+  const outVolume = () => (touchScreen.matches ? 1 : sound.vol);
   const hasSound = (src) => V.some((v) => v.src === src && v.sound && isVideo(src));
   // play a video; if the browser refuses because it has sound, play it muted and show sound as off
   const playVideo = (vd) => vd.play().catch((err) => {
@@ -387,7 +391,7 @@
       const fig = vd.closest('.vs-item');
       // heard only while it's the piece in the middle (highlighted in the minimap); thumbnails stay silent
       const audible = !!fig && sound.on && mode === 'scroll' && +fig.dataset.i === active && hasSound(V[+fig.dataset.i].src);
-      if (go) { vd.muted = !audible; vd.volume = sound.vol; playVideo(vd); } else vd.pause();
+      if (go) { vd.muted = !audible; vd.volume = outVolume(); playVideo(vd); } else vd.pause();
     });
     wireSound(stack);
     // turning sound on for a video that isn't the one in the middle brings it to the middle first,
@@ -744,7 +748,7 @@
       // sound on/off and volume for the video showing (only videos marked "sound: true")
       syncSound() {
         const on = api.isOpen && !vid.hidden && sound.on && hasSound(list[idx]);
-        vid.muted = !on; vid.volume = sound.vol;
+        vid.muted = !on; vid.volume = outVolume();
       },
       key(e) {
         if (e.key === 'Escape') api.close();

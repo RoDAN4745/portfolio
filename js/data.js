@@ -1,5 +1,5 @@
 /* ==========================================================================
-   YOUR CONTENT — edit everything in this file.
+   YOUR CONTENT: edit everything in this file.
 
    Images: put files in /assets and reference them like 'assets/visuals/01.jpg'.
    ========================================================================== */
@@ -34,9 +34,7 @@ window.SITE = {
    intro: one or two lines next to the title on the case study
    sections: the case study, in order. Each section can have any of:
      text:    ['paragraph', 'paragraph']
-     list:    ['point', ...]  or  [{ title, text }, ...]
      quote:   { text, by }
-     results: [{ value, label }, ...]
      images:  ['path', { src, caption, half: true }, ...]
               videos work too: { src: 'clip.mp4', poster: 'cover.jpg', caption }
    To add a project: make a folder in assets/work/, then copy one of the
@@ -71,24 +69,15 @@ window.PROJECTS = [
         text: [
           'SP3ND lets people buy from Amazon, eBay and other stores and pay with crypto (USDC, USDT or SOL) from a Solana wallet. SP3ND buys the item and ships it.',
           'I redesigned four of its pages in Figma: Shop, Travel, Collect and Extension. This is a concept: it isn’t shipped, it hasn’t been tested with users, and it uses sample data.',
-        ],
-        list: [
-          { title: 'Role', text: 'research and audit, visual direction, page design, interaction and motion, copywriting.' },
-          { title: 'Deliverables', text: 'designs for all four pages and a showcase video.' },
-          { title: 'Tool', text: 'Figma.' },
+          'My role covered the research and audit, the visual direction, page design, interaction and motion, and the copywriting. I delivered designs for all four pages and a showcase video, all made in Figma.',
         ],
       },
       {
         title: 'The problem',
         text: [
           'I audited the live site page by page on desktop and phone, including an automated accessibility scan. The same pattern kept coming up: the things people most need to know were hidden.',
-        ],
-        list: [
-          { title: 'Fees were two clicks away', text: 'fees and refund rules only lived on the FAQ and About pages.' },
-          { title: 'A fee cliff', text: 'under SP3ND’s published tiers, a $999 order costs $24.98 in fees, while a $1,000 order costs $15.00.' },
-          { title: 'Travel’s limits were invisible', text: 'booking and payments aren’t available yet, but the page never said so, and people could hand over their name, email and wallet without knowing.' },
-          { title: 'Collect was cluttered', text: 'a “Seller photo” label sat on every listing, titles were cut to one line, and locations showed as “WW”.' },
-          { title: 'Privacy was buried', text: 'the extension’s privacy promise was small grey text at the very end of the page.' },
+          'Fees and refund rules only lived on the FAQ and About pages, two clicks away from shopping. The published tiers also hid a fee cliff, where a $999 order costs $24.98 in fees while a $1,000 order costs $15.00.',
+          'Travel never said that booking and payments aren’t available yet, so people could hand over their name, email and wallet without knowing. Collect was cluttered, with a “Seller photo” label on every listing, titles cut to one line and locations shown as “WW”. And the extension’s privacy promise sat in small grey text at the very end of its page.',
         ],
       },
       {
@@ -97,12 +86,7 @@ window.PROJECTS = [
           'The page structure borrows from Phantom’s website: a floating pill navigation, a large rounded hero with objects around the headline, oversized headlines, and stacks of cards that fan out as you scroll.',
           'The colour came from a dark teal-to-aqua reference image, turned into flat blocks with no gradients anywhere. Headlines are set in Cal Sans, with emphasis shown through colour rather than weight, and body text in Figtree. A tilted white sticker that gets pressed on, like “SP3ND” or “Early access”, became the signature detail.',
           'The motion idea: things get placed, pressed on or handed over, like a parcel being packed. Each animation is short and plays once.',
-        ],
-        list: [
-          { title: 'Ink #02211E', text: 'page background, dark text and outlines' },
-          { title: 'Teal #00625B', text: 'hero panels and cards' },
-          { title: 'Aqua #2EC4B6', text: 'brand accent and main buttons' },
-          { title: 'Mist #DCF3EF', text: 'light sections and cards' },
+          'The palette has four colours. Ink (#02211E) is the page background and the colour of dark text and outlines, Teal (#00625B) fills the hero panels and cards, Aqua (#2EC4B6) is the brand accent and the main buttons, and Mist (#DCF3EF) is for light sections and cards.',
         ],
       },
       {
@@ -146,9 +130,9 @@ window.PROJECTS = [
       },
       {
         title: 'Details',
-        list: [
-          { title: 'Motion that settles once', text: 'sections settle in as you scroll and never replay or reverse on the way back up. For people who turn on reduced motion, it’s designed to switch off.' },
-          { title: 'Small touches', text: 'buttons press in, footer links underline, and the phone menu opens as a circle.' },
+        text: [
+          'Sections settle in as you scroll and never replay or reverse on the way back up, and for people who turn on reduced motion, the motion is designed to switch off.',
+          'Small touches fill in the rest: buttons press in, footer links underline, and the phone menu opens as a circle.',
         ],
       },
       {
@@ -202,11 +186,7 @@ window.PROJECTS = [
         text: [
           'Edition 01, “Kora”, is a sleeve-and-tray box for a limited drop of 500, holding a glasses case. The pattern comes from Kasuti, the counted-stitch hand embroidery of Karnataka, to root the edition in Bengaluru. Every stitch is counted and placed one at a time, the way ELUNO fits every frame.',
           'Hidden in the pattern on top of the sleeve is exactly one pair of glasses, a nod to El Uno, The One.',
-        ],
-        list: [
-          { title: 'Outside', text: 'a cream sleeve with the stitch pattern on top, the edition story and number on the back.' },
-          { title: 'Slide it out', text: 'the brick-red tray reads “Now, this.” on its back wall.' },
-          { title: 'Lift the case', text: 'the base points you back to the sleeve to find the hidden pair of glasses.' },
+          'From the outside it is a cream sleeve, with the stitch pattern on top and the edition story and number on the back. Slide the tray out and its brick-red back wall reads “Now, this.” Lift the case, and the base points you back to the sleeve to find the hidden pair of glasses.',
         ],
         images: [
           { src: eluno('Part B — Packaging', 'ELUNO_sleeve_artwork 2.png'), caption: 'Outer sleeve dieline, 251 × 166 mm flat, 350 gsm textured cream board' },
@@ -271,12 +251,7 @@ window.PROJECTS = [
         title: 'The idea',
         text: [
           'The name is primitive plus mode, or module: advanced behaviour built from basic, understandable parts. It also nods to the primordial, the beginning of intelligence. That became the brand idea, basic primitives, advanced work.',
-          'The wordmark isn’t typed in a font. Every letter is drawn from the same three parts.',
-        ],
-        list: [
-          { title: 'A stroke', text: 'one line weight, 14 units thick, for every stem.' },
-          { title: 'A ring', text: 'one circle, radius 21, for every bowl.' },
-          { title: 'A dot', text: 'the dot over the i, the only colour in the logo. It stands for the agent: a single point of action.' },
+          'The wordmark isn’t typed in a font. Every letter is drawn from the same three parts. Every stem is one stroke, 14 units thick, and every bowl is the same ring, a circle with a radius of 21. The third part is the dot over the i, the only colour in the logo, which stands for the agent: a single point of action.',
         ],
         images: [
           { src: primod(10), caption: 'The aperture mark and the wordmark in three colourways' },
@@ -315,12 +290,7 @@ window.PROJECTS = [
       },
       {
         title: 'Outcome',
-        text: ['A complete identity system, from a single dot to a billboard.'],
-        results: [
-          { value: '3', label: 'Pantone colours, and nothing else' },
-          { value: '3', label: 'typefaces, all free Google Fonts' },
-          { value: '1', label: 'stroke, ring and dot behind every letter' },
-        ],
+        text: ['A complete identity system, from a single dot to a billboard. It runs on three Pantone colours and nothing else, three typefaces that are all free Google Fonts, and one stroke, ring and dot behind every letter.'],
         images: [
           { src: primod(9), caption: 'Letterhead and business cards' },
         ],
@@ -342,11 +312,8 @@ window.PROJECTS = [
         text: [
           'Superteam is a global community of builders, founders and creatives in the Solana ecosystem, organised into regional chapters. Its Ukrainian chapter, previously known as Kumeka Team, was rebranding to Superteam Ukraine and posted an open bounty on Superteam Earn for its new landing page: dark mode first, in line with the global Superteam brand, with Ukrainian elements kept subtle rather than clichéd.',
           'I entered with a design made in Figma. There were 72 submissions, and mine didn’t place. Afterwards I came back to it and refined the visual design for my portfolio.',
-        ],
-        list: [
-          { title: 'The submission', text: 'desktop landing page designed in Figma.' },
-          { title: 'The refinement', text: 'a later visual pass, built as a responsive web page with the help of Claude Code, an AI coding assistant. I set the rules, directed the changes and made the decisions. The hero, sections and copy stayed the same.' },
-          { title: 'Copy', text: 'the headings, stats and FAQ questions were supplied by Superteam Ukraine in the brief. The writing isn’t mine.' },
+          'The submission was a desktop landing page designed in Figma. The refinement came later, as a visual pass built into a responsive web page with the help of Claude Code, an AI coding assistant. I set the rules, directed the changes and made the decisions, and the hero, sections and copy stayed the same.',
+          'The headings, stats and FAQ questions were supplied by Superteam Ukraine in the brief, so the writing isn’t mine.',
         ],
       },
       {
@@ -419,7 +386,7 @@ window.PROJECTS = [
 ];
 
 /* --------------------------------------------------------------------------
-   VISUALS — graphic design only. No titles, no descriptions: just the work.
+   VISUALS: graphic design only. No titles, no descriptions: just the work.
    Add as many as you like; the layout adapts. Images and videos (.mp4) both work;
    videos play silently on a loop. The order here is the order on the page.
    ratio: width / height of the piece, e.g. 1 (square), 9 / 16 (tall), 16 / 9 (wide).
