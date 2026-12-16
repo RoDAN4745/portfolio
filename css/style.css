@@ -80,7 +80,9 @@ img { display: block; max-width: 100%; }
   38% { transform: translateY(-6px) rotate(var(--tilt)); }
   68% { transform: translateY(1px) rotate(0deg); }
 }
-.crumb { color: var(--muted); font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 6px; }
+.crumb { color: var(--muted); font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 6px;
+  /* stops short of the centred tabs (half the screen, less the logo and half the tabs); a long name ends in … */
+  max-width: calc(50vw - 240px); }
 .crumb .sep { margin: 0 7px; opacity: .6; }
 
 .tb-nav {
@@ -332,7 +334,7 @@ main { min-width: 0; position: relative; }
 .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .shot { grid-column: span 2; margin: 0; background: var(--panel); border-radius: var(--r-card); padding: 8px; cursor: zoom-in; }
 .shot.half { grid-column: span 1; }
-.shot img { width: 100%; border-radius: var(--r-img); }
+.shot img { width: 100%; height: auto; border-radius: var(--r-img); }
 /* videos in a project: same frame as images, with a play/pause button when motion is reduced */
 .shot.is-video { position: relative; }
 .shot video { display: block; width: 100%; height: auto; border-radius: var(--r-img); background: var(--soft); }
@@ -650,6 +652,8 @@ video.lb-img { background: var(--ink); }
   .size-l .card-media, .size-m .card-media, .size-half .card-media { height: calc(((100cqw - 11 * 14px) * 7 / 12 + 6 * 14px - 16px) * 9 / 16); }
   /* case studies sit in the middle, with equal space on both sides */
   .project { margin-inline: auto; }
+  /* ultrawide monitors: the project cards stay in a centred column instead of growing huge */
+  .work { max-width: 2400px; margin-inline: auto; }
 }
 
 /* touch screens: just the mute button (the phone's own volume buttons set the loudness) */

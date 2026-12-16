@@ -4,6 +4,17 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const src = (x) => (typeof x === 'string' ? { src: x } : x);
+  // light copies of the pictures and videos, made by tools/make-media.py and listed in js/media.js;
+  // a file that has no copy yet is shown from the original
+  const MEDIA = window.MEDIA || {};
+  const copy = (s) => MEDIA[String(s).split('?')[0]] || {};
+  const light = (s) => copy(s).src || s;
+  // a picture that lets the browser fetch the smaller copy on phones (sizes: how wide it shows)
+  const pic = (s, sizes, attrs) => {
+    const m = copy(s);
+    const set = m.sm && m.sw ? ` srcset="${esc(m.sm)} ${m.sw}w, ${esc(m.src)} ${m.w}w" sizes="${sizes}"` : '';
+    return `<img src="${esc(light(s))}"${set}${m.w ? ` width="${m.w}" height="${m.h}"` : ''} ${attrs}>`;
+  };
   const isMobile = () => matchMedia('(max-width: 900px)').matches;
   const view = $('#view');
   let teardown = null;
@@ -129,7 +140,7 @@
           ${P.map((p, i) => `
             <a class="card size-${esc(p.size || 's')}" href="/work/${esc(p.slug)}" style="--i:${i}">
               <div class="card-media">
-                <img src="${esc(p.thumb || p.cover)}" alt="${esc(p.brand)}, ${esc(p.title)}" ${i > 2 ? 'loading="lazy"' : ''}>
+                ${pic(p.thumb || p.cover, '(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 60vw', `alt="${esc(p.brand)}, ${esc(p.title)}" decoding="async" ${i === 0 ? 'fetchpriority="high"' : i > 1 ? 'loading="lazy"' : ''}`)}
               </div>
               <div class="card-cap"><!-- brand name in bold on the left, what the project is on the right -->
                 <span class="cap-t">${esc(p.brand)}</span>
@@ -154,15 +165,18 @@
 
     // every image and video on the page, in order, so the lightbox can step through them
     const all = [];
+    let first = true; // the big picture at the top loads straight away; the rest as you scroll to them
     const fig = (x) => {
       const s = src(x);
       const n = all.push(s.src) - 1;
       const v = isVideo(s.src);
       // videos: silent, looping, inline, with a cover image (poster) until they play
       const body = v
-        ? `<video src="${esc(s.src)}"${s.poster ? ` poster="${esc(s.poster)}"` : ''} muted loop playsinline preload="metadata"${s.caption ? ` aria-label="${esc(s.caption)}"` : ''}></video>
+        ? `<video src="${esc(light(s.src))}"${s.poster ? ` poster="${esc(light(s.poster))}"` : ''} muted loop playsinline preload="metadata"${s.caption ? ` aria-label="${esc(s.caption)}"` : ''}></video>
            <button class="shot-play" type="button" aria-label="Play video" hidden><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path class="i-play" d="M5 3.5v11l9-5.5z" fill="currentColor"/><g class="i-pause" fill="currentColor"><rect x="4" y="3.5" width="3.4" height="11" rx="1"/><rect x="10.6" y="3.5" width="3.4" height="11" rx="1"/></g></svg></button>`
-        : `<img src="${esc(s.src)}" alt="" loading="lazy">`;
+        : pic(s.src, s.half ? '(max-width: 420px) 100vw, (max-width: 900px) 50vw, 33vw' : first ? '(max-width: 1300px) 100vw, 1240px' : '(max-width: 900px) 100vw, 66vw',
+          `alt="" decoding="async" ${first ? 'fetchpriority="high"' : 'loading="lazy"'}`);
+      first = false;
       return `<figure class="shot${s.half ? ' half' : ''}${v ? ' is-video' : ''}" data-n="${n}">
         ${body}
         ${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ''}
@@ -233,9 +247,10 @@
 
   // Visuals can be images or videos (.mp4 / .webm / .mov); videos play silently on a loop
   const isVideo = (src) => /\.(mp4|webm|mov)(\?|#|$)/i.test(src);
+  // (the small tiles play a small copy of each video; the big column and the viewer play the full one)
   const media = (src, lazy) => isVideo(src)
-    ? `<video src="${esc(src)}" muted loop playsinline preload="${lazy ? 'none' : 'auto'}" aria-hidden="true"></video>`
-    : `<img src="${esc(src)}" alt="" decoding="async">`;
+    ? `<video src="${esc(lazy ? light(src) : copy(src).sm || light(src))}" muted loop playsinline preload="${lazy ? 'none' : 'auto'}" aria-hidden="true"></video>`
+    : pic(src, '(max-width: 900px) 100vw, 50vw', 'alt="" decoding="async"');
 
   /* Sound: videos marked "sound: true" in data.js get a mute button and a volume slider, on the video
      in the scrolling column and in the full-screen viewer.
@@ -342,7 +357,7 @@
         vd.preload = 'metadata'; vd.muted = true;
         vd.onloadedmetadata = () => done(vd.videoWidth, vd.videoHeight);
         vd.onerror = () => res(1);
-        vd.src = v.src;
+        vd.src = light(v.src);
         return;
       }
       const im = new Image();
@@ -350,7 +365,7 @@
       const finish = () => { if (!settled) { settled = true; done(im.naturalWidth, im.naturalHeight); } };
       im.onload = finish;
       im.onerror = () => { settled = true; res(1); };
-      im.src = v.src;
+      im.src = light(v.src);
       const peek = () => { if (settled) return; if (im.naturalWidth) finish(); else requestAnimationFrame(peek); };
       peek();
     }))).then((rs) => {
@@ -512,7 +527,10 @@
     }
 
     function layout() {
-      const W = stage.clientWidth, H = stage.clientHeight;
+      const fullW = stage.clientWidth, H = stage.clientHeight;
+      // ultrawide monitors: the pieces are arranged in a centred frame at most twice as wide as it
+      // is tall, so they don't drift far apart (phones in landscape keep the whole width)
+      const W = fullW >= 1600 ? Math.min(fullW, H * 2) : fullW, ox = (fullW - W) / 2;
       const r = rand(11);
       // scattered index: pieces laid out loosely and unevenly, like prints spread on a table,
       // but never touching: every piece keeps at least GAP of clear space around it.
@@ -565,6 +583,7 @@
           scatter[i] = best;
         });
       }
+      if (ox) scatter = scatter.map((p) => p && { ...p, x: p.x + ox });
       // minimap: one tidy column on the left
       const gap = 6, avail = H - 150;
       const mh = Math.max(10, Math.min(40, (avail - gap * (n - 1)) / n));
@@ -760,8 +779,8 @@
       const v = isVideo(list[idx]);
       img.hidden = v; vid.hidden = !v;
       snd.hidden = !(v && hasSound(list[idx]));
-      if (v) { vid.src = list[idx]; vid.muted = true; api.syncSound(); playVideo(vid); }
-      else { vid.pause(); vid.removeAttribute('src'); img.src = list[idx]; }
+      if (v) { vid.src = light(list[idx]); vid.muted = true; api.syncSound(); playVideo(vid); }
+      else { vid.pause(); vid.removeAttribute('src'); img.src = light(list[idx]); }
       count.textContent = `${idx + 1} / ${list.length}`;
     }
     function go(d) {
