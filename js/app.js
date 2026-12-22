@@ -15,7 +15,7 @@
     const set = m.sm && m.sw ? ` srcset="${esc(m.sm)} ${m.sw}w, ${esc(m.src)} ${m.w}w" sizes="${sizes}"` : '';
     return `<img src="${esc(light(s))}"${set}${m.w ? ` width="${m.w}" height="${m.h}"` : ''} ${attrs}>`;
   };
-  const isMobile = () => matchMedia('(max-width: 900px)').matches;
+  const isMobile = () => matchMedia('(max-width: 1200px)').matches; // the sidebar is a drawer (same width as in style.css)
   const view = $('#view');
   let teardown = null;
 
@@ -118,6 +118,7 @@
     document.body.dataset.page = page;
     $$('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === page));
 
+    window.scrollTo(0, 0); // every page opens at its top
     if (page === 'visuals') renderVisuals();
     else if (slug) renderProject(slug);
     else renderWork(page);
@@ -157,8 +158,8 @@
               </a>
             </div>
             <div class="proj-pics"><div class="proj-grid">
-              ${box(p.card.logo, ' wide', '(max-width: 900px) 100vw, 60vw', i > 0)}
-              ${p.card.photos.map((x) => box(x, '', '(max-width: 900px) 50vw, 30vw', i > 0)).join('')}
+              ${box(p.card.logo, ' wide', '(max-width: 1200px) 100vw, 60vw', i > 0)}
+              ${p.card.photos.map((x) => box(x, '', '(max-width: 1200px) 50vw, 30vw', i > 0)).join('')}
             </div></div>
           </article>`).join('')}
         <footer class="foot">
@@ -172,15 +173,15 @@
   }
 
   /* One scroll moves one project, and the dots on the right show which one you're on. Only where
-     every project fits the screen (computers and tablets on their side); phones scroll as usual. */
+     every project fits the screen (computers and most tablets); phones scroll as usual. */
   function pager(projs, dots) {
     const root = document.documentElement, off = new AbortController();
     const on = (el, type, fn, opts) => el.addEventListener(type, fn, { ...opts, signal: off.signal });
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
-    const roomy = matchMedia('(min-width: 901px), (min-width: 641px) and (orientation: landscape)');
+    const roomy = matchMedia('(min-width: 641px)');
     const top = () => $('.topbar').offsetHeight;
     const stop = (i) => Math.round(projs[i].getBoundingClientRect().top + scrollY - top());
-    let paged = false, at = 0, busyUntil = 0, deltas = [], lastWheel = 0;
+    let paged = false, at = 0, busyUntil = 0, deltas = [], lastWheel = 0, settle;
 
     const mark = () => dots.forEach((d, i) => (i === at ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
     const nearest = () => projs.reduce((best, _, i) => (Math.abs(stop(i) - scrollY) < Math.abs(stop(best) - scrollY) ? i : best), 0);
@@ -198,7 +199,7 @@
     // turn this on or off to suit the window
     const fit = () => {
       const was = paged ? at : nearest();
-      root.classList.remove('paged');
+      root.classList.add('paged'); // measured the way it will look
       paged = projs.length > 1 && roomy.matches && projs.every((p) => p.offsetHeight <= innerHeight - top() + 2);
       root.classList.toggle('paged', paged);
       if (paged) show(was, true);
@@ -228,17 +229,19 @@
       e.preventDefault();
     });
 
-    // touch, the scrollbar and tabbing through links move the page themselves; the dots follow
+    // The dots always end up on the project you can see, whatever moved the page: this code, touch,
+    // the scrollbar, tabbing through links, or the browser going back to an old position on reload.
+    const sync = () => { const i = nearest(); if (paged && i !== at) { at = i; mark(); } };
     on(window, 'scroll', () => {
-      if (!paged || performance.now() < busyUntil) return;
-      const i = nearest();
-      if (i !== at) { at = i; mark(); }
+      clearTimeout(settle);
+      settle = setTimeout(sync, 150);
+      if (performance.now() > busyUntil) sync();
     }, { passive: true });
     dots.forEach((d, i) => on(d, 'click', () => show(i)));
     on(window, 'resize', fit);
     mark();
     fit();
-    return () => { off.abort(); root.classList.remove('paged'); };
+    return () => { off.abort(); clearTimeout(settle); root.classList.remove('paged'); };
   }
 
   // "Halo Pay" + "Brand identity" → "Halo Pay brand identity project" (unless the project sets its own heading)

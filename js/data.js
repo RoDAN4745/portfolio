@@ -488,7 +488,7 @@ window.PROJECTS = [
         { label: 'Scope', value: 'Logo, colour, type, voice, landing page, app' },
       ],
       logo: primod(1),
-      photos: [primod(7), primod(8)],
+      photos: [primod(7), { src: primod(8), at: '80%' }],
     },
     sections: [
       {
