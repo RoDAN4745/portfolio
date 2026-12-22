@@ -630,7 +630,7 @@ body[data-page="visuals"] main { height: calc(100vh - var(--top)); height: calc(
 .g-legend b { font-weight: 400; color: var(--ink); margin-right: 4px; }
 .g-esc { margin-left: auto; font-size: 10px; color: var(--muted); white-space: nowrap; }
 
-@media (max-width: 560px) {
+@media (max-width: 560px), (min-width: 641px) and (max-width: 1200px) and (max-aspect-ratio: 3/5) and (pointer: coarse) {
   .g-foot { flex-wrap: wrap; }
   .g-esc { display: none; }
 }
@@ -703,6 +703,13 @@ video.lb-img { background: var(--ink); }
 @media (min-width: 1600px) {
   /* case studies sit in the middle, with equal space on both sides */
   .project { margin-inline: auto; }
+  /* projects too: the same empty space left and right (the dots sit inside the right one), growing with the screen */
+  .work, .paged .work {
+    --side: clamp(52px, 52px + (100vw - 1600px) * .12, 160px);
+    padding-inline: var(--side); max-width: calc(var(--pics) + var(--text) + var(--gap) + var(--side) * 2);
+  }
+  .proj-text { padding-left: 0; }
+  .paged .foot { right: var(--side); }
 }
 
 /* touch screens: just the mute button (the phone's own volume buttons set the loudness) */
@@ -727,7 +734,7 @@ video.lb-img { background: var(--ink); }
   body.sb-open .scrim { opacity: 1; visibility: visible; transition: opacity .3s; }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 900px), (min-width: 641px) and (max-width: 1200px) and (max-aspect-ratio: 3/5) and (pointer: coarse) {
   .crumb, kbd { display: none; }
   .work-head { flex-direction: column; align-items: start; }
   .work-head p { text-align: left; }
@@ -737,7 +744,7 @@ video.lb-img { background: var(--ink); }
   .p-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (min-width: 641px) and (max-width: 1200px) and (max-aspect-ratio: 3/5) and (pointer: coarse) {
   :root { --top: 58px; }
   /* side padding lines the sidebar icon and the Contact button up with the edges of the cards below */
   .topbar { padding: 0 22px 0 13px; }
@@ -766,6 +773,22 @@ video.lb-img { background: var(--ink); }
   .shots:not(.cols-3) .shot.half { grid-column: span 2; }
   .lb-prev, .lb-next { top: auto; bottom: 14px; }
   /* the mute button moves to the top left, clear of the arrow buttons at the bottom */
+  .lb .snd { top: 16px; left: 18px; right: auto; bottom: auto; }
+}
+
+/* A phone with the browser's "Desktop site" setting on: it pretends to be 980px wide and shrinks the page.
+   The phone layout above is used all the same, scaled back up to its normal size. */
+@media (min-width: 641px) and (max-width: 1200px) and (max-aspect-ratio: 3/5) and (pointer: coarse) {
+  :root { --top: 134px; --phone: 2.3; } /* 58px x 2.3 */
+  .topbar, .sidebar, .work, .project, .vis, .game, .lb { zoom: var(--phone); --top: 58px; }
+  .work { max-width: none; }
+  .proj { min-height: 0; grid-template-rows: none; }
+  .proj-pics { position: static; min-height: 0; max-height: none; }
+  .proj-grid { position: static; height: 100cqw; }
+  .p-title { font-size: 40px; }
+  .g-msg b { font-size: 18px; }
+  .lb-img { max-width: calc(84vw / var(--phone)); max-height: calc(84vh / var(--phone)); }
+  .lb-prev, .lb-next { top: auto; bottom: 14px; }
   .lb .snd { top: 16px; left: 18px; right: auto; bottom: auto; }
 }
 

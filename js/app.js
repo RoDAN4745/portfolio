@@ -15,6 +15,8 @@
     const set = m.sm && m.sw ? ` srcset="${esc(m.sm)} ${m.sw}w, ${esc(m.src)} ${m.w}w" sizes="${sizes}"` : '';
     return `<img src="${esc(light(s))}"${set}${m.w ? ` width="${m.w}" height="${m.h}"` : ''} ${attrs}>`;
   };
+  // phones, including ones with the browser's "Desktop site" setting on (same rule as in style.css)
+  const PHONE = '(max-width: 640px), (min-width: 641px) and (max-width: 1200px) and (max-aspect-ratio: 3/5) and (pointer: coarse)';
   const isMobile = () => matchMedia('(max-width: 1200px)').matches; // the sidebar is a drawer (same width as in style.css)
   const view = $('#view');
   let teardown = null;
@@ -178,7 +180,7 @@
     const root = document.documentElement, off = new AbortController();
     const on = (el, type, fn, opts) => el.addEventListener(type, fn, { ...opts, signal: off.signal });
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
-    const roomy = matchMedia('(min-width: 641px)');
+    const phone = matchMedia(PHONE);
     const top = () => $('.topbar').offsetHeight;
     const stop = (i) => Math.round(projs[i].getBoundingClientRect().top + scrollY - top());
     let paged = false, at = 0, busyUntil = 0, deltas = [], lastWheel = 0, settle;
@@ -200,7 +202,7 @@
     const fit = () => {
       const was = paged ? at : nearest();
       root.classList.add('paged'); // measured the way it will look
-      paged = projs.length > 1 && roomy.matches && projs.every((p) => p.offsetHeight <= innerHeight - top() + 2);
+      paged = projs.length > 1 && !phone.matches && projs.every((p) => p.offsetHeight <= innerHeight - top() + 2);
       root.classList.toggle('paged', paged);
       if (paged) show(was, true);
     };
@@ -768,7 +770,8 @@
       const i = active;
       const from = figs[i].getBoundingClientRect();
       const sr = stage.getBoundingClientRect(), p = scatter[i];
-      const to = { left: sr.left + p.x, top: sr.top + p.y, width: p.w, height: p.h };
+      const z = sr.width / stage.clientWidth; // 1, except where style.css scales the page up (phones in "Desktop site" mode)
+      const to = { left: sr.left + p.x * z, top: sr.top + p.y * z, width: p.w * z, height: p.h * z };
       thumbs[i].classList.add('ghost');
       setMode('index');
       stagger(i); thumbs[i].style.setProperty('--d', '0s');
