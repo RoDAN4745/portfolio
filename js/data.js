@@ -30,11 +30,10 @@ window.SITE = {
    page: 'product' (the homepage) or 'brand' (/brand), in the order they're listed here
    cover: the big image at the top of the case study
    card: the project's place on the Product or Brand page. The text on the left is brand, title,
-         intro and these facts; the pictures on the right are
-         top:    three pictures: behind on the left, in front, behind on the right
-         bottom: two pictures, side by side
-         posters: true when the top pictures are upright posters instead of screens
-         A picture can be { src, at: 'left top' } to choose which part shows when it's cropped
+         intro and these facts; on the right
+         logo:   the brand's logo, in the wide box at the top (about 2400 x 1100, logo in the middle)
+         photos: two pictures for the boxes below it
+         Pictures fill their box edge to edge; { src, at: 'left' } chooses which part stays in view
    intro: one or two lines next to the title on the case study
    facts: optional; a row of short facts under the big image, e.g.
             [{ label: 'Tool', value: 'Figma' }, { label: 'Scope', value: ['Audit', 'Page design'] }]
@@ -90,8 +89,8 @@ window.PROJECTS = [
         { label: 'Scope', value: 'Research, visual direction, page design, motion, copywriting' },
         { label: 'Tool', value: 'Figma' },
       ],
-      top: ['travel/travel_1', 'shop/shop_1', 'shop/shop_2'].map((f) => `assets/work/sp3nd/${f}-poster.jpg`),
-      bottom: [{ src: 'assets/work/sp3nd/collect/collect_1-poster.jpg', at: 'left top' }, 'assets/work/sp3nd/extension/extension_1-poster.jpg'],
+      logo: 'assets/work/sp3nd/card-logo.png',
+      photos: ['assets/work/sp3nd/shop/shop_1-poster.jpg', { src: 'assets/work/sp3nd/collect/collect_1-poster.jpg', at: 'left' }],
     },
     sections: [
       {
@@ -210,8 +209,8 @@ window.PROJECTS = [
         { label: 'Scope', value: 'Landing page design, responsive refinement' },
         { label: 'Tool', value: 'Figma' },
       ],
-      top: [stua('card-mission.png'), stua('card-home.png'), stua('card-events.png')],
-      bottom: [stua('card-review.png'), stua('card-colour.png')],
+      logo: stua('card-logo.png'),
+      photos: [stua('card-home.png'), stua('card-review.png')],
     },
     sections: [
       {
@@ -334,9 +333,8 @@ window.PROJECTS = [
         { label: 'Timeline', value: 'Four days' },
         { label: 'Scope', value: 'Key visual, packaging, store facade, Instagram carousel' },
       ],
-      posters: true,
-      top: [1, 4, 3].map((n) => eluno('Part D — Social Media Carousel', `ELUNO_carousel_0${n}.png`)),
-      bottom: ['assets/work/eluno-kora/kora_thumbnail-square.png', { src: 'assets/work/eluno-kora/card-store.png', at: 'left top' }],
+      logo: 'assets/work/eluno-kora/kora_thumbnail.png',
+      photos: [{ src: eluno('Part D — Social Media Carousel', 'ELUNO_carousel_01.png'), at: 'top' }, { src: 'assets/work/eluno-kora/card-store.png', at: 'left' }],
     },
     sections: [
       {
@@ -422,9 +420,8 @@ window.PROJECTS = [
         { label: 'Made for', value: 'An Instagram design challenge' },
         { label: 'Scope', value: 'Logo, colour and type, labels and tags, bags and shop front, posters' },
       ],
-      posters: true,
-      top: ['bags', 'poster-logo', 'shop-front'].map((f) => `assets/visuals/sod/${f}.png`),
-      bottom: ['assets/visuals/sod/card-square.png', 'assets/visuals/sod/winter-poster.png'],
+      logo: 'assets/visuals/sod/card-logo.png',
+      photos: ['assets/visuals/sod/bags.png', 'assets/visuals/sod/shop-front.png'],
     },
     sections: [
       {
@@ -490,8 +487,8 @@ window.PROJECTS = [
         { label: 'Type', value: 'Concept brand' },
         { label: 'Scope', value: 'Logo, colour, type, voice, landing page, app' },
       ],
-      top: [primod(10), primod(2), primod(3)],
-      bottom: [primod(7), primod(8)],
+      logo: primod(1),
+      photos: [primod(7), primod(8)],
     },
     sections: [
       {

@@ -135,10 +135,10 @@
   const pageOf = (p) => (p && p.page === 'brand' ? 'brand' : 'product');
   function renderWork(page) {
     setCrumb([]);
-    // one picture in its frame; the frames run off the bottom of their box
-    const shot = (x, cls, sizes, lazy) => {
+    // one picture, filling its box edge to edge
+    const box = (x, cls, sizes, lazy) => {
       const s = src(x);
-      return `<span class="pf ${cls}">${pic(s.src, sizes, `alt="" decoding="async"${s.at ? ` style="object-position:${esc(s.at)}"` : ''}${lazy ? ' loading="lazy"' : ''}`)}</span>`;
+      return `<div class="pbox${cls}">${pic(s.src, sizes, `alt="" decoding="async"${s.at ? ` style="object-position:${esc(s.at)}"` : ''}${lazy ? ' loading="lazy"' : ''}`)}</div>`;
     };
     view.innerHTML = `
       <section class="work">
@@ -157,8 +157,8 @@
               </a>
             </div>
             <div class="proj-pics"><div class="proj-grid">
-              <div class="pbox wide${p.card.posters ? ' posters' : ''}">${['l', 'r', 'c'].map((c) => shot(p.card.top[{ l: 0, c: 1, r: 2 }[c]], c, '(max-width: 900px) 65vw, 40vw', i > 0)).join('')}</div>
-              ${p.card.bottom.map((x) => `<div class="pbox">${shot(x, 'one', '(max-width: 900px) 45vw, 28vw', i > 0)}</div>`).join('')}
+              ${box(p.card.logo, ' wide', '(max-width: 900px) 100vw, 60vw', i > 0)}
+              ${p.card.photos.map((x) => box(x, '', '(max-width: 900px) 50vw, 30vw', i > 0)).join('')}
             </div></div>
           </article>`).join('')}
         <footer class="foot">

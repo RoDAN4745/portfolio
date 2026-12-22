@@ -13,13 +13,13 @@ window.MEDIA = {
   "h": 1440,
   "v": "966aee69"
  },
- "assets/visuals/sod/card-square.png": {
-  "src": "assets/optimized/visuals/sod/card-square.webp?v=70d7e1ae",
-  "w": 1600,
-  "h": 1600,
-  "sm": "assets/optimized/visuals/sod/card-square-sm.webp?v=70d7e1ae",
+ "assets/visuals/sod/card-logo.png": {
+  "src": "assets/optimized/visuals/sod/card-logo.webp?v=97759830",
+  "w": 2400,
+  "h": 1100,
+  "sm": "assets/optimized/visuals/sod/card-logo-sm.webp?v=97759830",
   "sw": 1200,
-  "v": "70d7e1ae"
+  "v": "97759830"
  },
  "assets/visuals/sod/cover.png": {
   "src": "assets/optimized/visuals/sod/cover.webp?v=6a169f59",
@@ -188,20 +188,12 @@ window.MEDIA = {
   "v": "467e1979"
  },
  "assets/work/eluno-kora/card-store.png": {
-  "src": "assets/optimized/work/eluno-kora/card-store.webp?v=ef49f4eb",
-  "w": 1700,
+  "src": "assets/optimized/work/eluno-kora/card-store.webp?v=ed6004bd",
+  "w": 1806,
   "h": 1175,
-  "sm": "assets/optimized/work/eluno-kora/card-store-sm.webp?v=ef49f4eb",
+  "sm": "assets/optimized/work/eluno-kora/card-store-sm.webp?v=ed6004bd",
   "sw": 1200,
-  "v": "ef49f4eb"
- },
- "assets/work/eluno-kora/kora_thumbnail-square.png": {
-  "src": "assets/optimized/work/eluno-kora/kora_thumbnail-square.webp?v=4bf6ccc8",
-  "w": 1600,
-  "h": 1600,
-  "sm": "assets/optimized/work/eluno-kora/kora_thumbnail-square-sm.webp?v=4bf6ccc8",
-  "sw": 1200,
-  "v": "4bf6ccc8"
+  "v": "ed6004bd"
  },
  "assets/work/eluno-kora/kora_thumbnail.png": {
   "src": "assets/optimized/work/eluno-kora/kora_thumbnail.webp?v=aa15872b",
@@ -282,6 +274,14 @@ window.MEDIA = {
   "sm": "assets/optimized/work/primod-ai/primod_thumbnail-sm.webp?v=3a38f376",
   "sw": 1200,
   "v": "3a38f376"
+ },
+ "assets/work/sp3nd/card-logo.png": {
+  "src": "assets/optimized/work/sp3nd/card-logo.webp?v=cee76ec8",
+  "w": 2400,
+  "h": 1100,
+  "sm": "assets/optimized/work/sp3nd/card-logo-sm.webp?v=cee76ec8",
+  "sw": 1200,
+  "v": "cee76ec8"
  },
  "assets/work/sp3nd/collect/collect_1-poster.jpg": {
   "src": "assets/optimized/work/sp3nd/collect/collect_1-poster.webp?v=1f9e575b",
@@ -381,35 +381,25 @@ window.MEDIA = {
  "assets/work/superteam-ukraine/09-typography.svg": {
   "v": "0a5da157"
  },
- "assets/work/superteam-ukraine/card-colour.png": {
-  "src": "assets/optimized/work/superteam-ukraine/card-colour.webp?v=c77218af",
-  "w": 1440,
-  "h": 1367,
-  "v": "c77218af"
- },
- "assets/work/superteam-ukraine/card-events.png": {
-  "src": "assets/optimized/work/superteam-ukraine/card-events.webp?v=d0b60cd4",
-  "w": 1440,
-  "h": 1000,
-  "v": "d0b60cd4"
- },
  "assets/work/superteam-ukraine/card-home.png": {
   "src": "assets/optimized/work/superteam-ukraine/card-home.webp?v=f74374ae",
   "w": 1440,
   "h": 1000,
   "v": "f74374ae"
  },
- "assets/work/superteam-ukraine/card-mission.png": {
-  "src": "assets/optimized/work/superteam-ukraine/card-mission.webp?v=d97c3ed5",
-  "w": 1440,
-  "h": 1000,
-  "v": "d97c3ed5"
+ "assets/work/superteam-ukraine/card-logo.png": {
+  "src": "assets/optimized/work/superteam-ukraine/card-logo.webp?v=53a0bac9",
+  "w": 2400,
+  "h": 1100,
+  "sm": "assets/optimized/work/superteam-ukraine/card-logo-sm.webp?v=53a0bac9",
+  "sw": 1200,
+  "v": "53a0bac9"
  },
  "assets/work/superteam-ukraine/card-review.png": {
-  "src": "assets/optimized/work/superteam-ukraine/card-review.webp?v=37fc748c",
+  "src": "assets/optimized/work/superteam-ukraine/card-review.webp?v=ff9cb1b0",
   "w": 1440,
-  "h": 983,
-  "v": "37fc748c"
+  "h": 1243,
+  "v": "ff9cb1b0"
  },
  "assets/work/superteam-ukraine/thumbnail-1920x1080.png": {
   "src": "assets/optimized/work/superteam-ukraine/thumbnail-1920x1080.webp?v=82eff9bc",
