@@ -9,6 +9,7 @@
   const MEDIA = window.MEDIA || {};
   const copy = (s) => MEDIA[String(s).split('?')[0]] || {};
   const light = (s) => copy(s).src || s;
+  const sources = (s) => { const m = copy(s); return m.sm && m.sw ? `${m.sm} ${m.sw}w, ${m.src} ${m.w}w` : light(s); };
   // a picture that lets the browser fetch the smaller copy on phones (sizes: how wide it shows)
   const pic = (s, sizes, attrs) => {
     const m = copy(s);
@@ -133,16 +134,25 @@
      Product and Brand: the same page, each with its own projects
      ------------------------------------------------------------------------ */
   const pageOf = (p) => (p && p.page === 'brand' ? 'brand' : 'product');
+  // where every card is wide instead of square (style.css has the same line)
+  const WIDE_CARDS = '(min-width: 641px) and (max-width: 900px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape)';
   function renderWork(page) {
     setCrumb([]);
+    const list = P.filter((p) => pageOf(p) === page);
+    const card = (p, i) => {
+      const full = list.length % 2 === 1 && i === list.length - 1; // odd one out: fills its row
+      const wide = p.thumb || p.cover;
+      const img = pic(p.square || wide, `(max-width: 640px) 100vw, ${full ? 100 : 50}vw`, `alt="${esc(p.brand)}, ${esc(p.title)}" decoding="async" ${i === 0 ? 'fetchpriority="high"' : i > 1 ? 'loading="lazy"' : ''}`);
+      return p.square ? `<picture><source media="${full ? '(min-width: 641px)' : WIDE_CARDS}" srcset="${esc(sources(wide))}" sizes="100vw">${img}</picture>` : img;
+    };
     view.innerHTML = `
       <section class="work">
         <h1 class="sr-only">${page === 'brand' ? 'Brand' : 'Product'} Design</h1>
         <div class="work-grid">
-          ${P.filter((p) => pageOf(p) === page).map((p, i) => `
+          ${list.map((p, i) => `
             <a class="card" href="/work/${esc(p.slug)}" style="--i:${i}">
               <div class="card-media">
-                ${pic(p.thumb || p.cover, '(max-width: 640px) 100vw, 50vw', `alt="${esc(p.brand)}, ${esc(p.title)}" decoding="async" ${i === 0 ? 'fetchpriority="high"' : i > 1 ? 'loading="lazy"' : ''}`)}
+                ${card(p, i)}
               </div>
               <div class="card-cap"><!-- brand name in bold on the left, what the project is on the right -->
                 <span class="cap-t">${esc(p.brand)}</span>

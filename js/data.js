@@ -27,10 +27,11 @@ window.SITE = {
    title:   what the project is ('Brand identity'), the lighter text on the card
    heading: optional; the big heading on the project page. Leave it out and it
             reads "<brand> <title> project", e.g. "Halo Pay brand identity project"
-   page: 'product' (the homepage) or 'brand' (/brand). Cards are all the same size, two per row,
-         in the order they're listed here
+   page: 'product' (the homepage) or 'brand' (/brand). Cards are square, two per row, in the order
+         they're listed here. With an odd number, the last card runs the full width
    cover: the card image, also the big image at the top of the case study
-   thumb: optional; a different image for the card only (the case study keeps cover)
+   square: the picture on the square card, 1600 x 1600 (without it, the middle of the wide one shows)
+   thumb: optional; a different wide image for the card, used where the card is wide (the case study keeps cover)
    intro: one or two lines next to the title on the case study
    facts: optional; a row of short facts under the big image, e.g.
             [{ label: 'Tool', value: 'Figma' }, { label: 'Scope', value: ['Audit', 'Page design'] }]
@@ -71,6 +72,7 @@ window.PROJECTS = [
     heading: 'Putting SP3ND’s fine print up front',
     page: 'product',
     cover: sp3nd('shop/shop_1', 'Each item in the hero has its own small action: unboxing, a photo, a payment, a beat.'),
+    square: 'assets/work/sp3nd/sp3nd-thumbnail-square.png',
     thumb: 'assets/work/sp3nd/sp3nd-thumbnail.png?v=2',  // bump the ?v number after replacing the file
     intro: 'A redesign concept for SP3ND, a crypto checkout for everyday stores. Four pages, reworked so the fee, the limits and the privacy promise are clear before anyone pays. Unofficial and self-initiated, not affiliated with SP3ND.',
     link: '',
@@ -183,6 +185,7 @@ window.PROJECTS = [
     heading: 'Ukrainian in the details',
     page: 'product',
     cover: stua('thumbnail-1920x1080.png'),
+    square: stua('thumbnail-square.png'),
     thumb: stua('thumbnail-1920x1080.png'),
     intro: 'A landing page concept for Superteam Ukraine, the Ukrainian chapter of the Solana builder community. Designed in Figma for an open design bounty, then refined after the bounty closed. A design challenge entry, not client work.',
     link: '',
@@ -306,6 +309,7 @@ window.PROJECTS = [
     heading: 'ELUNO campaign and packaging project',
     page: 'brand',
     cover: eluno('Part B — Packaging', 'ELUNO_edition01_pattern 1.png'),  // the Edition 01 stitch pattern: big image at the top of the project page
+    square: 'assets/work/eluno-kora/kora_thumbnail-square.png',
     thumb: 'assets/work/eluno-kora/kora_thumbnail.png',  // the card on the Brand page
     intro: 'A four-day brand campaign concept for ELUNO, a premium eyewear brand in Bengaluru: a key visual, limited-edition packaging, store facade art and an Instagram carousel.',
     link: '',
@@ -379,6 +383,7 @@ window.PROJECTS = [
     title: 'Brand identity',
     page: 'brand',
     cover: 'assets/visuals/sod/cover.png',
+    square: 'assets/visuals/sod/card-square.png',
     intro: 'A playful identity for a contemporary fashion label with a lollipop in its name. Made for an Instagram design challenge: a concept, not client work.',
     link: '',
     facts: [

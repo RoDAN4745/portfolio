@@ -13,6 +13,14 @@ window.MEDIA = {
   "h": 1440,
   "v": "966aee69"
  },
+ "assets/visuals/sod/card-square.png": {
+  "src": "assets/optimized/visuals/sod/card-square.webp?v=70d7e1ae",
+  "w": 1600,
+  "h": 1600,
+  "sm": "assets/optimized/visuals/sod/card-square-sm.webp?v=70d7e1ae",
+  "sw": 1200,
+  "v": "70d7e1ae"
+ },
  "assets/visuals/sod/cover.png": {
   "src": "assets/optimized/visuals/sod/cover.webp?v=6a169f59",
   "w": 2400,
@@ -179,6 +187,14 @@ window.MEDIA = {
   "h": 1350,
   "v": "467e1979"
  },
+ "assets/work/eluno-kora/kora_thumbnail-square.png": {
+  "src": "assets/optimized/work/eluno-kora/kora_thumbnail-square.webp?v=4bf6ccc8",
+  "w": 1600,
+  "h": 1600,
+  "sm": "assets/optimized/work/eluno-kora/kora_thumbnail-square-sm.webp?v=4bf6ccc8",
+  "sw": 1200,
+  "v": "4bf6ccc8"
+ },
  "assets/work/eluno-kora/kora_thumbnail.png": {
   "src": "assets/optimized/work/eluno-kora/kora_thumbnail.webp?v=aa15872b",
   "w": 1478,
@@ -304,6 +320,14 @@ window.MEDIA = {
  "assets/work/sp3nd/shop/shop_2.mp4": {
   "v": "62ed4b9c"
  },
+ "assets/work/sp3nd/sp3nd-thumbnail-square.png": {
+  "src": "assets/optimized/work/sp3nd/sp3nd-thumbnail-square.webp?v=5d3efea5",
+  "w": 1600,
+  "h": 1600,
+  "sm": "assets/optimized/work/sp3nd/sp3nd-thumbnail-square-sm.webp?v=5d3efea5",
+  "sw": 1200,
+  "v": "5d3efea5"
+ },
  "assets/work/sp3nd/sp3nd-thumbnail.png": {
   "src": "assets/optimized/work/sp3nd/sp3nd-thumbnail.webp?v=090539d2",
   "w": 1687,
@@ -364,5 +388,13 @@ window.MEDIA = {
   "sm": "assets/optimized/work/superteam-ukraine/thumbnail-1920x1080-sm.webp?v=82eff9bc",
   "sw": 1200,
   "v": "82eff9bc"
+ },
+ "assets/work/superteam-ukraine/thumbnail-square.png": {
+  "src": "assets/optimized/work/superteam-ukraine/thumbnail-square.webp?v=19fe8832",
+  "w": 1600,
+  "h": 1600,
+  "sm": "assets/optimized/work/superteam-ukraine/thumbnail-square-sm.webp?v=19fe8832",
+  "sw": 1200,
+  "v": "19fe8832"
  }
 };
