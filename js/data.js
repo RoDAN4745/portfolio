@@ -32,9 +32,14 @@ window.SITE = {
    cover: the card image, also the big image at the top of the case study
    thumb: optional; a different image for the homepage card only (the case study keeps cover)
    intro: one or two lines next to the title on the case study
+   facts: optional; a row of short facts under the big image, e.g.
+            [{ label: 'Tool', value: 'Figma' }, { label: 'Scope', value: ['Audit', 'Page design'] }]
+            (a list of values shows one per line)
    sections: the case study, in order. Each section can have any of:
+     lead:    'One line that says what the section is about', shown large above the text
      text:    ['paragraph', 'paragraph']
      quote:   { text, by }
+     results: [{ value: '$15.00', label: 'in fees on a $1,000 order' }]   (only real numbers)
      images:  ['path', { src, caption, half: true }, ...]
               videos work too: { src: 'clip.mp4', poster: 'cover.jpg', caption }
    To add a project: make a folder in assets/work/, then copy one of the
@@ -58,42 +63,57 @@ window.PROJECTS = [
     slug: 'sp3nd',
     brand: 'SP3ND',
     title: 'UX redesign',
+    heading: 'Putting SP3ND’s fine print up front',
     size: 'l',
     cover: sp3nd('shop/shop_1', 'Each item in the hero has its own small action: unboxing, a photo, a payment, a beat.'),
     thumb: 'assets/work/sp3nd/sp3nd-thumbnail.png?v=2',  // bump the ?v number after replacing the file
-    intro: 'A redesign concept for SP3ND, a crypto checkout for everyday stores: flatter, friendlier and clearer about fees, safety and what is (and isn’t) available yet. Unofficial and self-initiated, not affiliated with SP3ND.',
+    intro: 'A redesign concept for SP3ND, a crypto checkout for everyday stores. Four pages, reworked so the fee, the limits and the privacy promise are clear before anyone pays. Unofficial and self-initiated, not affiliated with SP3ND.',
     link: '',
+    facts: [
+      { label: 'Type', value: ['Unofficial concept', 'Self-initiated'] },
+      { label: 'Scope', value: ['Research and audit', 'Visual direction', 'Page design', 'Motion', 'Copywriting'] },
+      { label: 'Pages', value: ['Shop', 'Travel', 'Collect', 'Extension'] },
+      { label: 'Tool', value: 'Figma' },
+      { label: 'Status', value: ['Not shipped', 'Not tested with users'] },
+    ],
     sections: [
       {
         title: 'Overview',
         text: [
           'SP3ND lets people buy from Amazon, eBay and other stores and pay with crypto (USDC, USDT or SOL) from a Solana wallet. SP3ND buys the item and ships it.',
-          'I redesigned four of its pages in Figma: Shop, Travel, Collect and Extension. This is a concept: it isn’t shipped, it hasn’t been tested with users, and it uses sample data.',
-          'My role covered the research and audit, the visual direction, page design, interaction and motion, and the copywriting. I delivered designs for all four pages and a showcase video, all made in Figma.',
+          'Paying a middleman in crypto for something from another store asks for a lot of trust, and the website is where that trust is earned or lost. I audited the live site, then redesigned four of its pages in Figma. This is a concept: it isn’t shipped, it hasn’t been tested with users, and it uses sample data.',
         ],
+        quote: { text: 'How might SP3ND show the fee, the limits and the safety net before anyone pays?', by: 'The question behind the redesign' },
       },
       {
         title: 'The problem',
+        lead: 'The answers were there, just in the wrong place.',
         text: [
-          'I audited the live site page by page on desktop and phone, including an automated accessibility scan. The same pattern kept coming up: the things people most need to know were hidden.',
-          'Fees and refund rules only lived on the FAQ and About pages, two clicks away from shopping. The published tiers also hid a fee cliff, where a $999 order costs $24.98 in fees while a $1,000 order costs $15.00.',
-          'Travel never said that booking and payments aren’t available yet, so people could hand over their name, email and wallet without knowing. Collect was cluttered, with a “Seller photo” label on every listing, titles cut to one line and locations shown as “WW”. And the extension’s privacy promise sat in small grey text at the very end of its page.',
+          'I audited the live site page by page on desktop and phone, including an automated accessibility scan. Fees and refund rules lived only on the FAQ and About pages, two clicks away from shopping.',
+          'The same pattern repeated across the site. Travel never said that booking and payments weren’t available yet, so people could hand over their name, email and wallet without knowing. Collect buried each listing under a repeated “Seller photo” label, one-line titles and locations shown as “WW”. And the extension’s privacy promise sat in small grey text at the very end of its page.',
+          'The published fee tiers also hid a cliff: spend one dollar more and the fee drops by almost ten dollars, with nothing on the site to say so.',
+        ],
+        results: [
+          { value: '$24.98', label: 'in fees on a $999 order' },
+          { value: '$15.00', label: 'in fees on a $1,000 order' },
         ],
       },
       {
         title: 'Direction',
+        lead: 'Flatter, friendlier, and upfront about the details.',
         text: [
+          'One rule runs through every page: put what people need to know right before the step it affects. The fee comes before checkout, Travel’s limits before sign-up, the privacy promise before install.',
           'The page structure borrows from Phantom’s website: a floating pill navigation, a large rounded hero with objects around the headline, oversized headlines, and stacks of cards that fan out as you scroll.',
-          'The colour came from a dark teal-to-aqua reference image, turned into flat blocks with no gradients anywhere. Headlines are set in Cal Sans, with emphasis shown through colour rather than weight, and body text in Figtree. A tilted white sticker that gets pressed on, like “SP3ND” or “Early access”, became the signature detail.',
-          'The motion idea: things get placed, pressed on or handed over, like a parcel being packed. Each animation is short and plays once.',
-          'The palette has four colours. Ink (#02211E) is the page background and the colour of dark text and outlines, Teal (#00625B) fills the hero panels and cards, Aqua (#2EC4B6) is the brand accent and the main buttons, and Mist (#DCF3EF) is for light sections and cards.',
+          'The colour came from a dark teal-to-aqua reference image, turned into flat blocks with no gradients anywhere. Ink (#02211E) is the page background and the colour of dark text and outlines, Teal (#00625B) fills the hero panels and cards, Aqua (#2EC4B6) is the brand accent and the main buttons, and Mist (#DCF3EF) is for light sections. Headlines are set in Cal Sans, with emphasis shown through colour rather than weight, and body text in Figtree. A tilted white sticker that gets pressed on, like “SP3ND” or “Early access”, became the signature detail.',
+          'The motion idea: things get placed, pressed on or handed over, like a parcel being packed. Each animation is short, plays once and never replays on the way back up, and it is designed to switch off for people who turn on reduced motion. Small touches fill in the rest: buttons press in, footer links underline, and the phone menu opens as a circle.',
         ],
       },
       {
         title: 'Shop',
+        lead: 'The fee, before checkout.',
         text: [
-          'The homepage explains itself in place instead of opening a seven-step tour. You can paste a link or try a sample product and get a receipt with the fee straight away.',
-          'A fee calculator sits on the homepage, so the bill is visible before checkout. Between $800 and $999 it points out that the rate drops at $1,000. Four safety cards cover what SP3ND holds, when an ID check is needed, and what happens when something goes wrong.',
+          'On the live site, a first visit opened a seven-step tour and the fee rules sat on the FAQ. The redesign explains itself in place: paste a link or try a sample product, and you get a receipt with the fee straight away.',
+          'A fee calculator sits on the homepage, and between $800 and $999 it points out that the rate drops at $1,000. Four safety cards cover what SP3ND holds, when an ID check is needed, and what happens when something goes wrong.',
         ],
         images: [
           sp3nd('shop/shop_2', 'The fee is visible before checkout. The calculator flags when spending a little more lowers the fee rate.'),
@@ -101,9 +121,10 @@ window.PROJECTS = [
       },
       {
         title: 'Travel',
+        lead: 'Honest about what isn’t open yet.',
         text: [
-          'Travel became an honest early-access sign-up. The form looks like a boarding pass: your name appears on the ticket stub as you type, and the stub tears off when you join.',
-          'The wallet requirement is stated before you start, the button says “Connect wallet to join”, and a “What’s open right now” departure board shows what you can and can’t do yet.',
+          'The live Travel page asked for a name, email and wallet without saying that booking and payments weren’t available. The redesign turns it into an honest early-access sign-up.',
+          'The form looks like a boarding pass: your name appears on the ticket stub as you type, and the stub tears off when you join. The wallet requirement is stated before you start, the button says “Connect wallet to join”, and a “What’s open right now” departure board shows what you can and can’t do yet.',
         ],
         images: [
           sp3nd('travel/travel_1', 'Early access with honest limits. Booking isn’t available yet, and the page says so.'),
@@ -111,8 +132,10 @@ window.PROJECTS = [
       },
       {
         title: 'Collect',
+        lead: 'Less label, more card.',
         text: [
-          'Collect is for browsing trading cards with nothing extra. I removed the repeated “Seller photo” label, gave titles two lines, wrote market names and “Worldwide” in full, and let tile colour show the product type, backed up by text. Cards slide to their new places when you sort or filter.',
+          'Every listing on the live page carried a “Seller photo” label, titles were cut to one line, and locations read “WW”.',
+          'The redesign drops the repeated label, gives titles two lines, and writes market names and “Worldwide” in full. Tile colour shows the product type, backed up by text, and cards slide to their new places when you sort or filter.',
         ],
         images: [
           sp3nd('collect/collect_1', 'Browsing without the clutter. Cards slide into place as you sort and filter.'),
@@ -120,26 +143,30 @@ window.PROJECTS = [
       },
       {
         title: 'Extension',
+        lead: 'Try it first, then read the promise.',
         text: [
-          'The old demo played by itself. The new one lets you try it: pick a product, add it to SP3ND, and watch it fly to the toolbar as the cart total updates.',
-          'The install button matches your browser, and phones get “Copy link for your computer” instead, since extensions can’t be installed there. The privacy promise now has its own panel, right before the final install button.',
+          'The old demo played by itself, and the privacy promise was small grey text at the very end of the page.',
+          'The new demo lets you try it: pick a product, add it to SP3ND, and watch it fly to the toolbar as the cart total updates. The install button matches your browser, and phones get “Copy link for your computer” instead, since extensions can’t be installed there. The privacy promise now has its own panel, right before the final install button.',
         ],
         images: [
           sp3nd('extension/extension_1', 'A demo you can actually try, then a clear privacy promise before you install.'),
         ],
       },
       {
-        title: 'Details',
+        title: 'Where it stands',
+        lead: 'Clearer on paper, not proven yet.',
         text: [
-          'Sections settle in as you scroll and never replay or reverse on the way back up, and for people who turn on reduced motion, the motion is designed to switch off.',
-          'Small touches fill in the rest: buttons press in, footer links underline, and the phone menu opens as a circle.',
+          'Nothing here has been tested with users, so there are no results to report. What the redesign would need to prove is that people understand the fee before they reach checkout, and that nobody signs up for Travel expecting to book. The signals to watch would be fee questions sent to support, checkouts dropped once the fee appears, and completed Travel sign-ups.',
+          'Next would be confirming the fee formula with SP3ND (two of its pages show different fees for the same order), testing with real users, designing the Connect Wallet pop-up, and the footer pages.',
+          'Unofficial concept. The SP3ND name and logo belong to their owners. Listings and prices are samples.',
         ],
       },
       {
-        title: 'What’s next',
+        title: 'What I learned',
+        lead: 'Most of the fix was moving words, not adding screens.',
         text: [
-          'Confirming the fee formula with SP3ND (two of its pages show different fees for the same order), testing with real users, designing the Connect Wallet pop-up, and the footer pages.',
-          'Unofficial concept. The SP3ND name and logo belong to their owners. Listings and prices are samples.',
+          'Almost everything people needed was already on the site: the fee rules, the state of Travel, the privacy promise. The redesign rarely adds new information. It moves each piece to the moment someone needs it, and says it plainly.',
+          'Being upfront about limits also gave the design its best ideas. Travel’s “not open yet” became the boarding pass, instead of something to hide.',
         ],
       },
     ],
@@ -301,25 +328,41 @@ window.PROJECTS = [
     slug: 'superteam-ukraine',
     brand: 'Superteam Ukraine',
     title: 'Landing page redesign',
+    heading: 'Ukrainian in the details',
     size: 'l',
     cover: stua('thumbnail-1920x1080.png'),
     thumb: stua('thumbnail-1920x1080.png'),
-    intro: 'A landing page concept for Superteam Ukraine, the Ukrainian chapter of the Solana builder community. I designed it in Figma for an open design bounty, then refined it after the bounty closed. A design challenge entry, not client work.',
+    intro: 'A landing page concept for Superteam Ukraine, the Ukrainian chapter of the Solana builder community. Designed in Figma for an open design bounty, then refined after the bounty closed. A design challenge entry, not client work.',
     link: '',
+    facts: [
+      { label: 'Type', value: ['Open design bounty', 'Not client work'] },
+      { label: 'Scope', value: ['Landing page design', 'Responsive refinement'] },
+      { label: 'Tools', value: ['Figma', 'Claude Code, for the refinement'] },
+      { label: 'Copy', value: 'Supplied by Superteam Ukraine' },
+      { label: 'Result', value: ['72 entries', 'Didn’t place'] },
+    ],
     sections: [
       {
         title: 'Overview',
         text: [
-          'Superteam is a global community of builders, founders and creatives in the Solana ecosystem, organised into regional chapters. Its Ukrainian chapter, previously known as Kumeka Team, was rebranding to Superteam Ukraine and posted an open bounty on Superteam Earn for its new landing page: dark mode first, in line with the global Superteam brand, with Ukrainian elements kept subtle rather than clichéd.',
-          'I entered with a design made in Figma. There were 72 submissions, and mine didn’t place. Afterwards I came back to it and refined the visual design for my portfolio.',
-          'The submission was a desktop landing page designed in Figma. The refinement came later, as a visual pass built into a responsive web page with the help of Claude Code, an AI coding assistant. I set the rules, directed the changes and made the decisions, and the hero, sections and copy stayed the same.',
-          'The headings, stats and FAQ questions were supplied by Superteam Ukraine in the brief, so the writing isn’t mine.',
+          'Superteam is a global community of builders, founders and creatives in the Solana ecosystem, organised into regional chapters. Its Ukrainian chapter, previously known as Kumeka Team, was rebranding to Superteam Ukraine and posted an open bounty on Superteam Earn for its new landing page.',
+          'The brief asked for dark mode first, in line with the global Superteam brand, with Ukrainian elements kept subtle rather than clichéd. The headings, stats and FAQ questions came with the brief, so the writing isn’t mine: the design had to work with words that were already fixed.',
+        ],
+        quote: { text: 'How might a chapter page feel Ukrainian without leaning on clichés?', by: 'The question behind the design' },
+      },
+      {
+        title: 'Two passes',
+        lead: 'A bounty entry, then a second look.',
+        text: [
+          'The submission was a desktop landing page designed in Figma. There were 72 entries, and mine didn’t place.',
+          'The refinement came after the bounty closed: a visual pass, built into a responsive web page with the help of Claude Code, an AI coding assistant. I set the rules, directed the changes and made the decisions. The hero, sections and copy stayed the same. The pages below show the refined version, and point out where it changed.',
         ],
       },
       {
-        title: 'Colour and typography',
+        title: 'Direction',
+        lead: 'National colours as accents, never as the theme.',
         text: [
-          'A midnight base, with Ukrainian yellow and blue used only as accents and warm gold glows standing in for a wheat field. Inter for everything people read, JetBrains Mono for small labels. Both support Cyrillic, so the page can be set in Ukrainian.',
+          'A midnight base, with Ukrainian yellow and blue used only as accents and warm gold glows standing in for a wheat field. Inter carries everything people read, and JetBrains Mono the small labels. Both support Cyrillic, so the page can be set in Ukrainian.',
         ],
         images: [
           { src: stua('08-colour-theme.svg'), caption: 'Colour theme' },
@@ -328,8 +371,9 @@ window.PROJECTS = [
       },
       {
         title: 'Hero',
+        lead: 'The community comes first.',
         text: [
-          'The page opens on the community: event photos beside two stat cards, blue for 15+ countries and yellow for 75+ gatherings, so together they echo the flag. Gold leaf ornaments frame the title. The hero is unchanged from the bounty.',
+          'The page opens on event photos beside two stat cards, blue for 15+ countries and yellow for 75+ gatherings, so together they echo the flag without drawing one. Gold leaf ornaments frame the title. The hero is unchanged from the bounty.',
         ],
         images: [
           stua('01-homepage.svg'),
@@ -337,8 +381,9 @@ window.PROJECTS = [
       },
       {
         title: 'Mission',
+        lead: 'Six focus areas, one grid.',
         text: [
-          'The six focus areas sit in one bento grid with hairline dividers and small “+” marks where the lines meet.',
+          'The six focus areas sit in one bento grid with hairline dividers and small “+” marks where the lines meet, so they read as one mission instead of six separate cards.',
         ],
         images: [
           stua('02-our-mission.svg'),
@@ -346,8 +391,9 @@ window.PROJECTS = [
       },
       {
         title: 'Events',
+        lead: 'Nothing sits on the photo.',
         text: [
-          'Photo on top, then title, location and status below, so nothing sits on the image. Upcoming and past events get their own carousels, with past events in greyscale.',
+          'Photo on top, then title, location and status below, so the details stay readable on any picture. Upcoming and past events get their own carousels, and past events turn greyscale so the next one stands out.',
         ],
         images: [
           stua('03-community-events.svg'),
@@ -355,8 +401,9 @@ window.PROJECTS = [
       },
       {
         title: 'Members',
+        lead: 'One tint for every face.',
         text: [
-          'Full-bleed photos under a shared tint, with names over the image. Hovering brings a photo back to full colour.',
+          'Full-bleed photos sit under a shared tint, so pictures from different events look like one set, with names over the image. Hovering brings a photo back to full colour.',
         ],
         images: [
           stua('04-our-members.svg'),
@@ -364,8 +411,9 @@ window.PROJECTS = [
       },
       {
         title: '2 Years in Review',
+        lead: 'The numbers, on the map.',
         text: [
-          'The stats line up in rows with dividers over a gold outline map of Ukraine, with cleaner online and offline panels and a larger badge.',
+          'The stats line up in rows with dividers over a gold outline map of Ukraine. The refinement cleaned up the online and offline panels and made the badge larger.',
         ],
         images: [
           stua('05-two-years-in-review.svg'),
@@ -373,12 +421,28 @@ window.PROJECTS = [
       },
       {
         title: 'FAQ and footer',
+        lead: 'Quiet at the end.',
         text: [
-          'A two-column FAQ, with the heading on the left and the questions on the right, and a tidier footer with icon buttons and column labels.',
+          'A two-column FAQ puts the heading on the left and the questions on the right. The refinement tidied the footer with icon buttons and column labels.',
         ],
         images: [
           stua('06-faq.svg'),
           stua('07-footer.svg'),
+        ],
+      },
+      {
+        title: 'Where it stands',
+        lead: 'An entry that didn’t place.',
+        text: [
+          'The bounty drew 72 entries, and this one didn’t place. The refinement was never judged or tested with the community, so it shows where I would take the design next, not a result.',
+        ],
+      },
+      {
+        title: 'What I learned',
+        lead: 'With the words fixed, the layout does the talking.',
+        text: [
+          'Because the copy came with the brief, every decision was about order, contrast and tone. The Ukrainian feel had to come from small things, a colour accent, a gold glow, an outline map, instead of flags and folk patterns.',
+          'Coming back after the bounty also showed how much a second pass on spacing and detail can change, even when every section stays where it was.',
         ],
       },
     ],

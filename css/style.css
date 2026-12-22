@@ -365,6 +365,13 @@ main { min-width: 0; position: relative; }
 .cs-sec h2 { margin: 0; font: 500 30px/1.05 var(--display); letter-spacing: -.035em; }
 .cs-body > p { margin: 0 0 16px; font-size: 17.5px; line-height: 1.6; color: var(--ink-2); max-width: 64ch; }
 .cs-body > p:first-child { color: var(--ink); }
+/* a section's one-line takeaway, set large above its text */
+.cs-body > .cs-lead { margin: -4px 0 18px; max-width: 34ch; text-wrap: balance; font: 500 26px/1.2 var(--display); letter-spacing: -.03em; color: var(--ink); }
+.cs-body > .cs-lead + p { color: var(--ink); }
+/* the facts row under the big image: label on top, one value per line */
+.p-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px 24px; margin: 30px 0 0; padding: 0 6px; }
+.p-facts dt { margin-bottom: 8px; font-size: 13px; color: var(--muted); }
+.p-facts dd { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink); }
 .cs-list { list-style: none; margin: 8px 0 20px; padding: 0; display: grid; gap: 10px; max-width: 64ch; }
 .cs-list li {
   display: grid; grid-template-columns: 34px 1fr; align-items: baseline;
@@ -682,6 +689,8 @@ video.lb-img { background: var(--ink); }
   .work-head p { text-align: left; }
   .cs-sec { grid-template-columns: 1fr; gap: 18px; padding-top: 40px; margin-top: 28px; }
   .cs-sec > header > div { position: static; }
+  .cs-body > .cs-lead { font-size: 22px; }
+  .p-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) {

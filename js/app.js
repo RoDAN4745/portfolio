@@ -188,6 +188,7 @@
       <section class="cs-sec">
         <header><div><span class="cs-num">${String(k + 1).padStart(2, '0')}</span><h2>${esc(s.title)}</h2></div></header>
         <div class="cs-body">
+          ${s.lead ? `<p class="cs-lead">${esc(s.lead)}</p>` : ''}
           ${[].concat(s.text || []).map((t) => `<p>${esc(t)}</p>`).join('')}
           ${s.list ? `<ol class="cs-list">${s.list.map((li) => `<li><span>${typeof li === 'string' ? esc(li) : `<b>${esc(li.title)}</b>: ${esc(li.text)}`}</span></li>`).join('')}</ol>` : ''}
           ${s.quote ? `<blockquote class="cs-quote">“${esc(s.quote.text)}”${s.quote.by ? `<cite>${esc(s.quote.by)}</cite>` : ''}</blockquote>` : ''}
@@ -211,6 +212,7 @@
           </div>
         </header>
         <div class="shots cs-hero">${hero}</div>
+        ${p.facts && p.facts.length ? `<dl class="p-facts">${p.facts.map((f) => `<div><dt>${esc(f.label)}</dt>${[].concat(f.value).map((v) => `<dd>${esc(v)}</dd>`).join('')}</div>`).join('')}</dl>` : ''}
         ${sections}
         ${gallery}
       </article>`;
