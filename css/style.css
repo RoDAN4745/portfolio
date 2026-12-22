@@ -390,6 +390,9 @@ main { min-width: 0; position: relative; }
 .cs-results strong { display: block; font: 500 44px/1 var(--display); letter-spacing: -.04em; }
 .cs-results span { display: block; margin-top: 8px; font-size: 14px; color: var(--ink-2); }
 .cs-sec .shots { margin-top: 12px; }
+/* image-led sections ("wide" in data.js): the images run across the page under the title and text */
+.cs-sec > .cs-wide { grid-column: 1 / -1; margin-top: -12px; }
+.shots.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 /* ==========================================================================
    Visuals: scattered index  <->  scroll stack with minimap
@@ -710,6 +713,8 @@ video.lb-img { background: var(--ink); }
   .card, .card.size-l, .card.size-m, .card.size-s, .card.size-half { grid-column: span 12; }
   /* the big cards (SP3ND, Superteam Ukraine) keep their thumbnails' 16:9 shape on phones, so the image isn't cropped */
   .size-l .card-media { height: auto; aspect-ratio: 16 / 9; }
+  .shots.cols-3 { grid-template-columns: minmax(0, 1fr); }
+  .shots.cols-3 .shot { grid-column: auto; }
 }
 
 /* small phones: tighten the top bar so name, nav and Contact all fit on one line */
@@ -721,7 +726,7 @@ video.lb-img { background: var(--ink); }
   .tb-contact { width: 32px; height: 32px; }
   .work { padding: 14px 12px 24px; }
   .project { padding: 18px 14px 40px; }
-  .shot.half { grid-column: span 2; }
+  .shots:not(.cols-3) .shot.half { grid-column: span 2; }
   .lb-prev, .lb-next { top: auto; bottom: 14px; }
   /* the mute button moves to the top left, clear of the arrow buttons at the bottom */
   .lb .snd { top: 16px; left: 18px; right: auto; bottom: auto; }

@@ -42,6 +42,8 @@ window.SITE = {
      results: [{ value: '$15.00', label: 'in fees on a $1,000 order' }]   (only real numbers)
      images:  ['path', { src, caption, half: true }, ...]
               videos work too: { src: 'clip.mp4', poster: 'cover.jpg', caption }
+     wide:    true, for image-led projects: the images use the full width of the page, under the text
+     columns: 3, with wide and half images: three side by side instead of two
    To add a project: make a folder in assets/work/, then copy one of the
    entries below and change its text, size and image paths.
    -------------------------------------------------------------------------- */
@@ -57,6 +59,9 @@ const sp3nd = (name, caption) => ({ src: `assets/work/sp3nd/${name}.mp4`, poster
 
 // Superteam Ukraine files live in assets/work/superteam-ukraine/
 const stua = (file) => `assets/work/superteam-ukraine/${file}`;
+
+// SØD images live in assets/visuals/sod/; on the page they sit side by side
+const sod = (name, caption) => ({ src: `assets/visuals/sod/${name}.png`, half: true, caption });
 
 window.PROJECTS = [
   {
@@ -443,6 +448,71 @@ window.PROJECTS = [
         text: [
           'Because the copy came with the brief, every decision was about order, contrast and tone. The Ukrainian feel had to come from small things, a colour accent, a gold glow, an outline map, instead of flags and folk patterns.',
           'Coming back after the bounty also showed how much a second pass on spacing and detail can change, even when every section stays where it was.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'sod',
+    brand: 'SØD',
+    title: 'Brand identity',
+    size: 'xl',
+    cover: 'assets/visuals/sod/cover.png',
+    thumb: 'assets/visuals/sod/card.png',  // the same logo with more navy around it, for the wide homepage card
+    intro: 'A playful identity for a contemporary fashion label with a lollipop in its name. Made for an Instagram design challenge: a concept, not client work.',
+    link: '',
+    facts: [
+      { label: 'Type', value: 'Brand identity concept' },
+      { label: 'Made for', value: 'An Instagram design challenge' },
+      { label: 'Scope', value: ['Logo, colour and type', 'Labels and tags', 'Bags and shop front', 'Posters'] },
+      { label: 'Process', value: ['Vector design', 'Photo mockups', 'Made with AI assistance'] },
+    ],
+    sections: [
+      {
+        title: 'The idea',
+        wide: true,
+        lead: 'Sød means sweet in Danish, so I put a lollipop in it.',
+        text: [
+          'The letter Ø is an O with a line through it. Here the O becomes a swirl of candy and the line becomes its stick. Burgundy, cream and navy keep it sweet without looking childish.',
+        ],
+        images: [
+          sod('brand-guide', 'Logo, colours and fonts'),
+          sod('poster-logo', 'Poster'),
+        ],
+      },
+      {
+        title: 'Labels and tags',
+        wide: true,
+        lead: 'Stay sweet, down to the size tag.',
+        text: [
+          'The full logo is stitched into the clothes, printed on the tag and carved into the hanger. On the back of the tag, the chosen size is circled like a piece of candy.',
+        ],
+        images: [
+          sod('hanger-and-label', 'Carved hanger and satin label'),
+          sod('woven-label', 'Neck label'),
+          sod('tag-front', 'Hang tag, front'),
+          sod('tag-back', 'Hang tag, back'),
+        ],
+      },
+      {
+        title: 'Out in the world',
+        wide: true,
+        columns: 3,
+        lead: 'The name, or just the lollipop.',
+        text: [
+          'The burgundy bag says the name and the navy bag lets the candy speak for it. The shop front is one deep burgundy, so the warm windows do the inviting.',
+        ],
+        images: [
+          sod('bags', 'Shopping bags'),
+          sod('shop-front', 'Shop front'),
+          sod('winter-poster', 'Winter poster'),
+        ],
+      },
+      {
+        title: 'Credits',
+        text: [
+          'Made for an Instagram design challenge and submitted to @designerbriefs and @anmarkk. The mockups are edited from stock photos, and the winter poster’s layout is based on a reference poster shared on Pinterest by @Chaebiely2k.',
+          'Fonts: Whimsy Pops by Blankids Studio, and Marhey by Nur Syamsi and Bustanul Arifin.',
         ],
       },
     ],

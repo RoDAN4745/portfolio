@@ -1,6 +1,76 @@
 // Made by tools/make-media.py: the light copies of the pictures and videos, by original file.
 // Do not edit; run  python tools/make-media.py  after adding or replacing a file.
 window.MEDIA = {
+ "assets/visuals/sod/bags.png": {
+  "src": "assets/optimized/visuals/sod/bags.webp?v=e2cde2a7",
+  "w": 1080,
+  "h": 1440,
+  "v": "e2cde2a7"
+ },
+ "assets/visuals/sod/brand-guide.png": {
+  "src": "assets/optimized/visuals/sod/brand-guide.webp?v=966aee69",
+  "w": 1080,
+  "h": 1440,
+  "v": "966aee69"
+ },
+ "assets/visuals/sod/card.png": {
+  "src": "assets/optimized/visuals/sod/card.webp?v=b24ca2a4",
+  "w": 2400,
+  "h": 1044,
+  "sm": "assets/optimized/visuals/sod/card-sm.webp?v=b24ca2a4",
+  "sw": 1200,
+  "v": "b24ca2a4"
+ },
+ "assets/visuals/sod/cover.png": {
+  "src": "assets/optimized/visuals/sod/cover.webp?v=6a169f59",
+  "w": 2400,
+  "h": 1350,
+  "sm": "assets/optimized/visuals/sod/cover-sm.webp?v=6a169f59",
+  "sw": 1200,
+  "v": "6a169f59"
+ },
+ "assets/visuals/sod/hanger-and-label.png": {
+  "src": "assets/optimized/visuals/sod/hanger-and-label.webp?v=9c4d6697",
+  "w": 1080,
+  "h": 1440,
+  "v": "9c4d6697"
+ },
+ "assets/visuals/sod/poster-logo.png": {
+  "src": "assets/optimized/visuals/sod/poster-logo.webp?v=f6743f46",
+  "w": 1080,
+  "h": 1440,
+  "v": "f6743f46"
+ },
+ "assets/visuals/sod/shop-front.png": {
+  "src": "assets/optimized/visuals/sod/shop-front.webp?v=1dbbd041",
+  "w": 1080,
+  "h": 1440,
+  "v": "1dbbd041"
+ },
+ "assets/visuals/sod/tag-back.png": {
+  "src": "assets/optimized/visuals/sod/tag-back.webp?v=a3699fa1",
+  "w": 1080,
+  "h": 1440,
+  "v": "a3699fa1"
+ },
+ "assets/visuals/sod/tag-front.png": {
+  "src": "assets/optimized/visuals/sod/tag-front.webp?v=d843a3f9",
+  "w": 1080,
+  "h": 1440,
+  "v": "d843a3f9"
+ },
+ "assets/visuals/sod/winter-poster.png": {
+  "src": "assets/optimized/visuals/sod/winter-poster.webp?v=d6a8eb7d",
+  "w": 1080,
+  "h": 1440,
+  "v": "d6a8eb7d"
+ },
+ "assets/visuals/sod/woven-label.png": {
+  "src": "assets/optimized/visuals/sod/woven-label.webp?v=53feb763",
+  "w": 1080,
+  "h": 1440,
+  "v": "53feb763"
+ },
  "assets/visuals/video-001.mp4": {
   "src": "assets/optimized/visuals/video-001.mp4?v=ae2d7401",
   "sm": "assets/optimized/visuals/video-001-sm.mp4?v=ae2d7401",
