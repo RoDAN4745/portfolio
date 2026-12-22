@@ -342,7 +342,7 @@ window.PROJECTS = [
     facts: [
       { label: 'Type', value: ['Open design bounty', 'Not client work'] },
       { label: 'Scope', value: ['Landing page design', 'Responsive refinement'] },
-      { label: 'Tools', value: ['Figma', 'Claude Code, for the refinement'] },
+      { label: 'Tool', value: 'Figma' },
       { label: 'Copy', value: 'Supplied by Superteam Ukraine' },
       { label: 'Result', value: ['72 entries', 'Didn’t place'] },
     ],
@@ -360,7 +360,7 @@ window.PROJECTS = [
         lead: 'A bounty entry, then a second look.',
         text: [
           'The submission was a desktop landing page designed in Figma. There were 72 entries, and mine didn’t place.',
-          'The refinement came after the bounty closed: a visual pass, built into a responsive web page with the help of Claude Code, an AI coding assistant. I set the rules, directed the changes and made the decisions. The hero, sections and copy stayed the same. The pages below show the refined version, and point out where it changed.',
+          'The refinement came after the bounty closed: a visual pass, built into a responsive web page. The hero, sections and copy stayed the same. The pages below show the refined version, and point out where it changed.',
         ],
       },
       {
@@ -465,7 +465,7 @@ window.PROJECTS = [
       { label: 'Type', value: 'Brand identity concept' },
       { label: 'Made for', value: 'An Instagram design challenge' },
       { label: 'Scope', value: ['Logo, colour and type', 'Labels and tags', 'Bags and shop front', 'Posters'] },
-      { label: 'Process', value: ['Vector design', 'Photo mockups', 'Made with AI assistance'] },
+      { label: 'Process', value: ['Vector design', 'Photo mockups'] },
     ],
     sections: [
       {
