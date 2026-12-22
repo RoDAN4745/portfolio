@@ -13,14 +13,6 @@ window.MEDIA = {
   "h": 1440,
   "v": "966aee69"
  },
- "assets/visuals/sod/card.png": {
-  "src": "assets/optimized/visuals/sod/card.webp?v=b24ca2a4",
-  "w": 2400,
-  "h": 1044,
-  "sm": "assets/optimized/visuals/sod/card-sm.webp?v=b24ca2a4",
-  "sw": 1200,
-  "v": "b24ca2a4"
- },
  "assets/visuals/sod/cover.png": {
   "src": "assets/optimized/visuals/sod/cover.webp?v=6a169f59",
   "w": 2400,

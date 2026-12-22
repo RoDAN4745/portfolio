@@ -2,6 +2,7 @@
 // work when opened directly, reloaded or shared.
 //
 // GitHub Pages can only send files that exist, so each address gets a copy of index.html:
+//   brand.html            -> /brand
 //   visuals.html          -> /visuals
 //   work/<slug>.html      -> /work/<slug>   (one per project in js/data.js)
 //   404.html              -> any other address (the site then shows the homepage)
@@ -44,6 +45,7 @@ if (fs.existsSync(workDir)) {
 }
 
 write('404.html', pageFor(''));
+write('brand.html', pageFor('brand'));
 write('visuals.html', pageFor('visuals'));
 slugs.forEach((s) => write(`work/${s}.html`, pageFor(`work/${s}`)));
-console.log(`Made 404.html, visuals.html and ${slugs.length} project pages: ${slugs.map((s) => `work/${s}.html`).join(', ')}`);
+console.log(`Made 404.html, brand.html, visuals.html and ${slugs.length} project pages: ${slugs.map((s) => `work/${s}.html`).join(', ')}`);

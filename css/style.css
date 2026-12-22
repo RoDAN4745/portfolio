@@ -254,7 +254,7 @@ body.sb-collapsed .shell { grid-template-columns: 0 minmax(0, 1fr); }
 .b-clock { margin-left: auto; font-size: 15px; line-height: 1; color: var(--ink); }
 
 /* ==========================================================================
-   Product & Brand grid
+   Product and Brand pages: the project cards
    ========================================================================== */
 main { min-width: 0; position: relative; }
 
@@ -269,25 +269,20 @@ main { min-width: 0; position: relative; }
 }
 .work-head p { margin: 0; max-width: 34ch; color: var(--ink-2); font-size: 15.5px; text-align: right; }
 
-.work-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+/* every card is the same size, two per row (one per row on phones) */
+.work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .card {
-  grid-column: span 4; display: flex; flex-direction: column;
+  display: flex; flex-direction: column;
   background: var(--panel); border-radius: var(--r-card); padding: 8px;
   box-shadow: 0 1px 2px rgba(38,28,22,.04);
   transition: box-shadow .4s var(--ease-out), transform .4s var(--ease-out);
   opacity: 0; animation: rise .8s var(--ease-out) forwards; animation-delay: calc(var(--i) * 55ms);
 }
-.card.size-l { grid-column: span 7; }
-.card.size-m { grid-column: span 5; }
-.card.size-half { grid-column: span 6; }
-.card.size-xl { grid-column: span 12; }
 .card:hover { box-shadow: 0 1px 2px rgba(38,28,22,.04), 0 20px 40px -24px rgba(38,28,22,.35); }
 .card-media {
   position: relative; overflow: hidden; border-radius: var(--r-img); background: var(--soft);
-  height: clamp(230px, 25vw, 460px);
+  aspect-ratio: 16 / 9; /* the shape of the thumbnails, so they show whole */
 }
-.size-s .card-media { height: clamp(210px, 20vw, 380px); }
-.size-xl .card-media { height: clamp(260px, 36vw, 640px); }
 .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease-out); }
 .card:hover .card-media img { transform: scale(1.03); }
 .card-tag {
@@ -303,7 +298,6 @@ main { min-width: 0; position: relative; }
 .cap-t { font-weight: 600; white-space: nowrap; }
 /* project type sits at the far right; on a card too narrow for both, it drops to its own line below */
 .cap-c { color: var(--muted); white-space: nowrap; }
-.size-s .card-cap { font-size: 13.5px; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 .foot {
@@ -465,7 +459,7 @@ body[data-page="visuals"] main { height: calc(100vh - var(--top)); height: calc(
 .vis-hud.top { top: 0; }
 .vis-hud.bottom { bottom: 0; }
 .vis-title { font: 500 15px var(--sans); }
-/* same face, weight and tracking as the Product & Brand heading, at a smaller size */
+/* same face, weight and tracking as the case study headings, at a smaller size */
 .vis-title b { font: 500 clamp(26px, 2.5vw, 34px)/1 var(--display); letter-spacing: -.045em; }
 .vis-back {
   display: inline-flex; align-items: center; gap: 8px;
@@ -655,11 +649,6 @@ video.lb-img { background: var(--ink); }
 
 /* big screens (1600px and up) */
 @media (min-width: 1600px) {
-  /* card images: as tall as a 16:9 picture in a big (7-column) card, so the SP3ND and Superteam
-     thumbnails show whole instead of cropped; the 5-column card next to it matches the height.
-     (14px = the gap between columns, 16px = the card's inner padding on both sides) */
-  .work-grid { container-type: inline-size; }
-  .size-l .card-media, .size-m .card-media, .size-half .card-media { height: calc(((100cqw - 11 * 14px) * 7 / 12 + 6 * 14px - 16px) * 9 / 16); }
   /* case studies sit in the middle, with equal space on both sides */
   .project { margin-inline: auto; }
   /* ultrawide monitors: the project cards stay in a centred column instead of growing huge */
@@ -673,7 +662,6 @@ video.lb-img { background: var(--ink); }
 }
 
 @media (max-width: 1100px) {
-  .card.size-l, .card.size-m, .card.size-s, .card.size-half { grid-column: span 6; }
   .p-head { grid-template-columns: 1fr; gap: 20px; }
 }
 
@@ -709,10 +697,8 @@ video.lb-img { background: var(--ink); }
   .topbar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; }
   .tb-nav { justify-self: center; }
   .brand { flex: none; }
-  /* phones: projects stack one per row (side by side only from tablet width up) */
-  .card, .card.size-l, .card.size-m, .card.size-s, .card.size-half { grid-column: span 12; }
-  /* the big cards (SP3ND, Superteam Ukraine) keep their thumbnails' 16:9 shape on phones, so the image isn't cropped */
-  .size-l .card-media { height: auto; aspect-ratio: 16 / 9; }
+  /* phones: projects stack one per row */
+  .work-grid { grid-template-columns: minmax(0, 1fr); }
   .shots.cols-3 { grid-template-columns: minmax(0, 1fr); }
   .shots.cols-3 .shot { grid-column: auto; }
 }

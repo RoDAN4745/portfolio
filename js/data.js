@@ -22,15 +22,15 @@ window.SITE = {
 };
 
 /* --------------------------------------------------------------------------
-   PRODUCT & BRAND
+   PRODUCT and BRAND: the two project pages
    brand:   the brand name, in bold on the card and first in the page heading
    title:   what the project is ('Brand identity'), the lighter text on the card
    heading: optional; the big heading on the project page. Leave it out and it
             reads "<brand> <title> project", e.g. "Halo Pay brand identity project"
-   size: card width on a 12-column grid; keep each row adding up to 12
-         l = 7, m = 5, s = 4, half = 6, xl = 12
+   page: 'product' (the homepage) or 'brand' (/brand). Cards are all the same size, two per row,
+         in the order they're listed here
    cover: the card image, also the big image at the top of the case study
-   thumb: optional; a different image for the homepage card only (the case study keeps cover)
+   thumb: optional; a different image for the card only (the case study keeps cover)
    intro: one or two lines next to the title on the case study
    facts: optional; a row of short facts under the big image, e.g.
             [{ label: 'Tool', value: 'Figma' }, { label: 'Scope', value: ['Audit', 'Page design'] }]
@@ -45,7 +45,7 @@ window.SITE = {
      wide:    true, for image-led projects: the images use the full width of the page, under the text
      columns: 3, with wide and half images: three side by side instead of two
    To add a project: make a folder in assets/work/, then copy one of the
-   entries below and change its text, size and image paths.
+   entries below and change its text, page and image paths.
    -------------------------------------------------------------------------- */
 
 // Primod.ai slides live in assets/work/primod-ai/ as "primod slide 1.png" … "primod slide 10.png"
@@ -69,7 +69,7 @@ window.PROJECTS = [
     brand: 'SP3ND',
     title: 'UX redesign',
     heading: 'Putting SP3ND’s fine print up front',
-    size: 'l',
+    page: 'product',
     cover: sp3nd('shop/shop_1', 'Each item in the hero has its own small action: unboxing, a photo, a payment, a beat.'),
     thumb: 'assets/work/sp3nd/sp3nd-thumbnail.png?v=2',  // bump the ?v number after replacing the file
     intro: 'A redesign concept for SP3ND, a crypto checkout for everyday stores. Four pages, reworked so the fee, the limits and the privacy promise are clear before anyone pays. Unofficial and self-initiated, not affiliated with SP3ND.',
@@ -177,164 +177,11 @@ window.PROJECTS = [
     ],
   },
   {
-    slug: 'eluno',
-    brand: 'Kora by ELUNO',
-    title: 'Brand campaign concept',
-    heading: 'ELUNO campaign and packaging project',
-    size: 'm',
-    cover: eluno('Part B — Packaging', 'ELUNO_edition01_pattern 1.png'),  // the Edition 01 stitch pattern: big image at the top of the project page
-    thumb: 'assets/work/eluno-kora/kora_thumbnail.png',  // homepage card
-    intro: 'A four-day brand campaign concept for ELUNO, a premium eyewear brand in Bengaluru: a key visual, limited-edition packaging, store facade art and an Instagram carousel.',
-    link: '',
-    sections: [
-      {
-        title: 'Overview',
-        text: [
-          'ELUNO comes from “El Uno”, meaning “The One”. The brand brings together distinctive frames, a careful eye exam, accurate fitting and personal styling, at fair prices.',
-          'The brief asked for a campaign called “You Have Upgraded Everything Else”: the moment someone realises their eyewear should finally reflect who they have become. It had to feel premium, warm and precise; editorial, not cartoon. This is a concept, not commissioned work.',
-        ],
-      },
-      {
-        title: 'The idea',
-        text: [
-          '“The one thing left.” You have upgraded your wardrobe, your workspace, your coffee and your travel. Your glasses are the one thing that hasn’t caught up.',
-          'Every piece tells this idea in its own way, with one rule running through all of them: a single accent colour always marks the most important thing, usually the glasses.',
-        ],
-        quote: { text: 'You have upgraded everything else.', by: 'Campaign line' },
-      },
-      {
-        title: 'Key visual',
-        text: [
-          'A monoline still life inside a tall arch: a blazer on a hanger, a framed mountain print, a plant, a cup of coffee and a laptop on a desk. Resting among them is an old, tired pair of glasses, the only thing drawn in brick red. The eye lands exactly where the upgrade hasn’t happened yet.',
-          'The brief asked for hand-drawn work. With ELUNO’s agreement, the final visual is a digitally assisted vector illustration. My part was the concept, the composition, the palette, the single-accent rule and the iterations.',
-        ],
-        images: [
-          { src: eluno('Part A — Illustration Key Visual', 'Conceptualisation.png'), half: true, caption: 'Composition sketch, with the glasses marked as the focal point' },
-          { src: eluno('Part A — Illustration Key Visual', 'ELUNO_keyvisual 1.png'), half: true, caption: 'Final key visual, 1080 × 1350' },
-        ],
-      },
-      {
-        title: 'Packaging',
-        text: [
-          'Edition 01, “Kora”, is a sleeve-and-tray box for a limited drop of 500, holding a glasses case. The pattern comes from Kasuti, the counted-stitch hand embroidery of Karnataka, to root the edition in Bengaluru. Every stitch is counted and placed one at a time, the way ELUNO fits every frame.',
-          'Hidden in the pattern on top of the sleeve is exactly one pair of glasses, a nod to El Uno, The One.',
-          'From the outside it is a cream sleeve, with the stitch pattern on top and the edition story and number on the back. Slide the tray out and its brick-red back wall reads “Now, this.” Lift the case, and the base points you back to the sleeve to find the hidden pair of glasses.',
-        ],
-        images: [
-          { src: eluno('Part B — Packaging', 'ELUNO_sleeve_artwork 2.png'), caption: 'Outer sleeve dieline, 251 × 166 mm flat, 350 gsm textured cream board' },
-          { src: eluno('Part B — Packaging', 'ELUNO_tray_artwork 1.png'), caption: 'Inner tray dieline, printed on both sides' },
-        ],
-      },
-      {
-        title: 'Store facade',
-        text: [
-          'An A0 artwork for the store window. The portrait sits behind blurred glass, with one clear, tilted strip across the eyes where everything is sharp. It feels like looking through the wrong lenses until one part comes into focus.',
-          'Large condensed type carries the line “Precisely see. Be seen distinctly.” It stops people walking past without shouting.',
-        ],
-        images: [
-          { src: eluno('Part C — Retail Store Art', 'retail-store-art 2.png'), caption: 'Warm colourway' },
-          { src: eluno('Part C — Retail Store Art', 'retail-store-art 1.png'), caption: 'Cool colourway' },
-        ],
-      },
-      {
-        title: 'Instagram carousel',
-        text: [
-          'Four slides that move from the usual compromise to ELUNO’s considered way. Portraits are turned into two-colour risograph-style halftone, and only the glasses are drawn as fine, crisp line work. Small optician-style notes point at the details, so each slide is worth stopping on.',
-        ],
-        images: [
-          { src: eluno('Part D — Social Media Carousel', 'ELUNO_carousel_01.png'), half: true, caption: '01 · The compromise' },
-          { src: eluno('Part D — Social Media Carousel', 'ELUNO_carousel_02.png'), half: true, caption: '02 · The one thing left' },
-          { src: eluno('Part D — Social Media Carousel', 'ELUNO_carousel_03.png'), half: true, caption: '03 · What better looks like' },
-          { src: eluno('Part D — Social Media Carousel', 'ELUNO_carousel_04.png'), half: true, caption: '04 · Considered around you' },
-        ],
-      },
-    ],
-  },
-  {
-    slug: 'primod-ai',
-    title: 'AI agent brand identity',
-    brand: 'Primod.ai',
-    heading: 'Primod.ai brand identity project',
-    size: 'm',
-    cover: primod(1),
-    thumb: 'assets/work/primod-ai/primod_thumbnail.webp',  // smaller copy of primod slide 1, for the homepage card
-    intro: 'A brand for an AI agent you can see through: it plans the steps, works across your apps and shows you everything it did.',
-    link: '',
-    sections: [
-      {
-        title: 'Overview',
-        text: [
-          'Primod is a concept AI agent. You hand it a goal, it plans the steps, works across the apps you already use, like Gmail, Sheets, Slack and your CRM, and reports back on everything it did. It asks before it sends, buys, deletes or shares anything.',
-          'I designed the identity from the name up: the logo, colour, type, voice and the product itself, from the landing page to the app and the run screen on a phone.',
-        ],
-        images: [
-          { src: primod(2), caption: 'Primod.ai landing page' },
-        ],
-      },
-      {
-        title: 'The challenge',
-        text: [
-          'Most AI agents are black boxes. You type a request and hope for the best, and the branding around them leans on sparkles, neon gradients and words like “magic”. None of that helps you trust something that acts on your behalf.',
-          'Primod needed to feel like glass instead: precise, calm and candid, so people can see what it did, steer it and run it again.',
-        ],
-        quote: { text: 'Think. Then do.', by: 'Primary tagline' },
-      },
-      {
-        title: 'The idea',
-        text: [
-          'The name is primitive plus mode, or module: advanced behaviour built from basic, understandable parts. It also nods to the primordial, the beginning of intelligence. That became the brand idea, basic primitives, advanced work.',
-          'The wordmark isn’t typed in a font. Every letter is drawn from the same three parts. Every stem is one stroke, 14 units thick, and every bowl is the same ring, a circle with a radius of 21. The third part is the dot over the i, the only colour in the logo, which stands for the agent: a single point of action.',
-        ],
-        images: [
-          { src: primod(10), caption: 'The aperture mark and the wordmark in three colourways' },
-        ],
-      },
-      {
-        title: 'Visual language',
-        text: [
-          'The same primitives carry through everything: flush blocks of rectangles, circles and half-circles on a 48px grid, an oversized p cropped by its frame, fine dashed construction lines and pins, isometric line drawings, and small monospaced labels like RUN 0427.',
-        ],
-        images: [
-          { src: primod(3), caption: 'Poster series' },
-        ],
-      },
-      {
-        title: 'Colour and typography',
-        text: [
-          'All colour comes from three Pantone swatches. Plum carries the brand, sand keeps it warm, and ember, the agent’s spark, is the smallest and loudest, used once per view.',
-          'Instrument Sans does the talking, one line of Instrument Serif Italic per page adds an editorial voice, and IBM Plex Mono is the agent’s machine voice for labels and step logs.',
-        ],
-        images: [
-          { src: primod(5), half: true, caption: 'Plum, ember and sand' },
-          { src: primod(6), half: true, caption: 'Instrument Sans, Instrument Serif and IBM Plex Mono' },
-        ],
-      },
-      {
-        title: 'In the product',
-        text: [
-          'In the app the brand gets out of the way. A calm home screen asks for a goal, every run is logged step by step, and nothing goes out until you approve it. Primod speaks in the first person and keeps it short: “14 emails ready. Waiting for you.”',
-        ],
-        images: [
-          { src: primod(4), caption: 'The signed-in home screen' },
-          { src: primod(7), half: true, caption: 'A run on mobile, waiting for approval' },
-          { src: primod(8), half: true, caption: 'Tote bag and T-shirt' },
-        ],
-      },
-      {
-        title: 'Outcome',
-        text: ['A complete identity system, from a single dot to a billboard. It runs on three Pantone colours and nothing else, three typefaces that are all free Google Fonts, and one stroke, ring and dot behind every letter.'],
-        images: [
-          { src: primod(9), caption: 'Letterhead and business cards' },
-        ],
-      },
-    ],
-  },
-  {
     slug: 'superteam-ukraine',
     brand: 'Superteam Ukraine',
     title: 'Landing page redesign',
     heading: 'Ukrainian in the details',
-    size: 'l',
+    page: 'product',
     cover: stua('thumbnail-1920x1080.png'),
     thumb: stua('thumbnail-1920x1080.png'),
     intro: 'A landing page concept for Superteam Ukraine, the Ukrainian chapter of the Solana builder community. Designed in Figma for an open design bounty, then refined after the bounty closed. A design challenge entry, not client work.',
@@ -453,12 +300,85 @@ window.PROJECTS = [
     ],
   },
   {
+    slug: 'eluno',
+    brand: 'Kora by ELUNO',
+    title: 'Brand campaign concept',
+    heading: 'ELUNO campaign and packaging project',
+    page: 'brand',
+    cover: eluno('Part B — Packaging', 'ELUNO_edition01_pattern 1.png'),  // the Edition 01 stitch pattern: big image at the top of the project page
+    thumb: 'assets/work/eluno-kora/kora_thumbnail.png',  // the card on the Brand page
+    intro: 'A four-day brand campaign concept for ELUNO, a premium eyewear brand in Bengaluru: a key visual, limited-edition packaging, store facade art and an Instagram carousel.',
+    link: '',
+    sections: [
+      {
+        title: 'Overview',
+        text: [
+          'ELUNO comes from “El Uno”, meaning “The One”. The brand brings together distinctive frames, a careful eye exam, accurate fitting and personal styling, at fair prices.',
+          'The brief asked for a campaign called “You Have Upgraded Everything Else”: the moment someone realises their eyewear should finally reflect who they have become. It had to feel premium, warm and precise; editorial, not cartoon. This is a concept, not commissioned work.',
+        ],
+      },
+      {
+        title: 'The idea',
+        text: [
+          '“The one thing left.” You have upgraded your wardrobe, your workspace, your coffee and your travel. Your glasses are the one thing that hasn’t caught up.',
+          'Every piece tells this idea in its own way, with one rule running through all of them: a single accent colour always marks the most important thing, usually the glasses.',
+        ],
+        quote: { text: 'You have upgraded everything else.', by: 'Campaign line' },
+      },
+      {
+        title: 'Key visual',
+        text: [
+          'A monoline still life inside a tall arch: a blazer on a hanger, a framed mountain print, a plant, a cup of coffee and a laptop on a desk. Resting among them is an old, tired pair of glasses, the only thing drawn in brick red. The eye lands exactly where the upgrade hasn’t happened yet.',
+          'The brief asked for hand-drawn work. With ELUNO’s agreement, the final visual is a digitally assisted vector illustration. My part was the concept, the composition, the palette, the single-accent rule and the iterations.',
+        ],
+        images: [
+          { src: eluno('Part A — Illustration Key Visual', 'Conceptualisation.png'), half: true, caption: 'Composition sketch, with the glasses marked as the focal point' },
+          { src: eluno('Part A — Illustration Key Visual', 'ELUNO_keyvisual 1.png'), half: true, caption: 'Final key visual, 1080 × 1350' },
+        ],
+      },
+      {
+        title: 'Packaging',
+        text: [
+          'Edition 01, “Kora”, is a sleeve-and-tray box for a limited drop of 500, holding a glasses case. The pattern comes from Kasuti, the counted-stitch hand embroidery of Karnataka, to root the edition in Bengaluru. Every stitch is counted and placed one at a time, the way ELUNO fits every frame.',
+          'Hidden in the pattern on top of the sleeve is exactly one pair of glasses, a nod to El Uno, The One.',
+          'From the outside it is a cream sleeve, with the stitch pattern on top and the edition story and number on the back. Slide the tray out and its brick-red back wall reads “Now, this.” Lift the case, and the base points you back to the sleeve to find the hidden pair of glasses.',
+        ],
+        images: [
+          { src: eluno('Part B — Packaging', 'ELUNO_sleeve_artwork 2.png'), caption: 'Outer sleeve dieline, 251 × 166 mm flat, 350 gsm textured cream board' },
+          { src: eluno('Part B — Packaging', 'ELUNO_tray_artwork 1.png'), caption: 'Inner tray dieline, printed on both sides' },
+        ],
+      },
+      {
+        title: 'Store facade',
+        text: [
+          'An A0 artwork for the store window. The portrait sits behind blurred glass, with one clear, tilted strip across the eyes where everything is sharp. It feels like looking through the wrong lenses until one part comes into focus.',
+          'Large condensed type carries the line “Precisely see. Be seen distinctly.” It stops people walking past without shouting.',
+        ],
+        images: [
+          { src: eluno('Part C — Retail Store Art', 'retail-store-art 2.png'), caption: 'Warm colourway' },
+          { src: eluno('Part C — Retail Store Art', 'retail-store-art 1.png'), caption: 'Cool colourway' },
+        ],
+      },
+      {
+        title: 'Instagram carousel',
+        text: [
+          'Four slides that move from the usual compromise to ELUNO’s considered way. Portraits are turned into two-colour risograph-style halftone, and only the glasses are drawn as fine, crisp line work. Small optician-style notes point at the details, so each slide is worth stopping on.',
+        ],
+        images: [
+          { src: eluno('Part D — Social Media Carousel', 'ELUNO_carousel_01.png'), half: true, caption: '01 · The compromise' },
+          { src: eluno('Part D — Social Media Carousel', 'ELUNO_carousel_02.png'), half: true, caption: '02 · The one thing left' },
+          { src: eluno('Part D — Social Media Carousel', 'ELUNO_carousel_03.png'), half: true, caption: '03 · What better looks like' },
+          { src: eluno('Part D — Social Media Carousel', 'ELUNO_carousel_04.png'), half: true, caption: '04 · Considered around you' },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'sod',
     brand: 'SØD',
     title: 'Brand identity',
-    size: 'xl',
+    page: 'brand',
     cover: 'assets/visuals/sod/cover.png',
-    thumb: 'assets/visuals/sod/card.png',  // the same logo with more navy around it, for the wide homepage card
     intro: 'A playful identity for a contemporary fashion label with a lollipop in its name. Made for an Instagram design challenge: a concept, not client work.',
     link: '',
     facts: [
@@ -513,6 +433,85 @@ window.PROJECTS = [
         text: [
           'Made for an Instagram design challenge and submitted to @designerbriefs and @anmarkk. The mockups are edited from stock photos, and the winter poster’s layout is based on a reference poster shared on Pinterest by @Chaebiely2k.',
           'Fonts: Whimsy Pops by Blankids Studio, and Marhey by Nur Syamsi and Bustanul Arifin.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'primod-ai',
+    title: 'AI agent brand identity',
+    brand: 'Primod.ai',
+    heading: 'Primod.ai brand identity project',
+    page: 'brand',
+    cover: primod(1),
+    thumb: 'assets/work/primod-ai/primod_thumbnail.webp',  // smaller copy of primod slide 1, for the card on the Brand page
+    intro: 'A brand for an AI agent you can see through: it plans the steps, works across your apps and shows you everything it did.',
+    link: '',
+    sections: [
+      {
+        title: 'Overview',
+        text: [
+          'Primod is a concept AI agent. You hand it a goal, it plans the steps, works across the apps you already use, like Gmail, Sheets, Slack and your CRM, and reports back on everything it did. It asks before it sends, buys, deletes or shares anything.',
+          'I designed the identity from the name up: the logo, colour, type, voice and the product itself, from the landing page to the app and the run screen on a phone.',
+        ],
+        images: [
+          { src: primod(2), caption: 'Primod.ai landing page' },
+        ],
+      },
+      {
+        title: 'The challenge',
+        text: [
+          'Most AI agents are black boxes. You type a request and hope for the best, and the branding around them leans on sparkles, neon gradients and words like “magic”. None of that helps you trust something that acts on your behalf.',
+          'Primod needed to feel like glass instead: precise, calm and candid, so people can see what it did, steer it and run it again.',
+        ],
+        quote: { text: 'Think. Then do.', by: 'Primary tagline' },
+      },
+      {
+        title: 'The idea',
+        text: [
+          'The name is primitive plus mode, or module: advanced behaviour built from basic, understandable parts. It also nods to the primordial, the beginning of intelligence. That became the brand idea, basic primitives, advanced work.',
+          'The wordmark isn’t typed in a font. Every letter is drawn from the same three parts. Every stem is one stroke, 14 units thick, and every bowl is the same ring, a circle with a radius of 21. The third part is the dot over the i, the only colour in the logo, which stands for the agent: a single point of action.',
+        ],
+        images: [
+          { src: primod(10), caption: 'The aperture mark and the wordmark in three colourways' },
+        ],
+      },
+      {
+        title: 'Visual language',
+        text: [
+          'The same primitives carry through everything: flush blocks of rectangles, circles and half-circles on a 48px grid, an oversized p cropped by its frame, fine dashed construction lines and pins, isometric line drawings, and small monospaced labels like RUN 0427.',
+        ],
+        images: [
+          { src: primod(3), caption: 'Poster series' },
+        ],
+      },
+      {
+        title: 'Colour and typography',
+        text: [
+          'All colour comes from three Pantone swatches. Plum carries the brand, sand keeps it warm, and ember, the agent’s spark, is the smallest and loudest, used once per view.',
+          'Instrument Sans does the talking, one line of Instrument Serif Italic per page adds an editorial voice, and IBM Plex Mono is the agent’s machine voice for labels and step logs.',
+        ],
+        images: [
+          { src: primod(5), half: true, caption: 'Plum, ember and sand' },
+          { src: primod(6), half: true, caption: 'Instrument Sans, Instrument Serif and IBM Plex Mono' },
+        ],
+      },
+      {
+        title: 'In the product',
+        text: [
+          'In the app the brand gets out of the way. A calm home screen asks for a goal, every run is logged step by step, and nothing goes out until you approve it. Primod speaks in the first person and keeps it short: “14 emails ready. Waiting for you.”',
+        ],
+        images: [
+          { src: primod(4), caption: 'The signed-in home screen' },
+          { src: primod(7), half: true, caption: 'A run on mobile, waiting for approval' },
+          { src: primod(8), half: true, caption: 'Tote bag and T-shirt' },
+        ],
+      },
+      {
+        title: 'Outcome',
+        text: ['A complete identity system, from a single dot to a billboard. It runs on three Pantone colours and nothing else, three typefaces that are all free Google Fonts, and one stroke, ring and dot behind every letter.'],
+        images: [
+          { src: primod(9), caption: 'Letterhead and business cards' },
         ],
       },
     ],

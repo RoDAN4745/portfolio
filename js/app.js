@@ -72,6 +72,7 @@
       if (lb.isOpen) { e.stopImmediatePropagation(); lb.key(e); return; }
       const k = e.key.toLowerCase();
       if (k === 'p') go('/');
+      else if (k === 'b') go('/brand');
       else if (k === 'v') go('/visuals');
     });
   }
@@ -104,22 +105,22 @@
      ------------------------------------------------------------------------ */
   function route() {
     const parts = path().split('/').filter(Boolean);
-    const known = !parts.length || (parts.length === 1 && parts[0] === 'visuals') || (parts.length === 2 && parts[0] === 'work');
+    const known = !parts.length || (parts.length === 1 && ['brand', 'visuals'].includes(parts[0])) || (parts.length === 2 && parts[0] === 'work');
     if (!known) { go('/', true); return; } // any other address shows the homepage
     if (teardown) { teardown(); teardown = null; }
     lb.close();
     game.close();
     document.body.classList.remove('sb-open');
 
-    const page = parts[0] === 'visuals' ? 'visuals' : 'work';
+    // which tab is lit: a project lights the page it's listed on
+    const slug = parts[0] === 'work' ? parts[1] : null;
+    const page = slug ? pageOf(P.find((p) => p.slug === slug)) : parts[0] || 'product';
     document.body.dataset.page = page;
     $$('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === page));
 
-    const slug = parts[0] === 'work' ? parts[1] : null;
-
     if (page === 'visuals') renderVisuals();
     else if (slug) renderProject(slug);
-    else renderWork();
+    else renderWork(page);
     window.scrollTo(0, 0);
   }
 
@@ -129,18 +130,19 @@
   }
 
   /* ------------------------------------------------------------------------
-     Product & Brand
+     Product and Brand: the same page, each with its own projects
      ------------------------------------------------------------------------ */
-  function renderWork() {
+  const pageOf = (p) => (p && p.page === 'brand' ? 'brand' : 'product');
+  function renderWork(page) {
     setCrumb([]);
     view.innerHTML = `
       <section class="work">
-        <h1 class="sr-only">Product and Brand Design</h1>
+        <h1 class="sr-only">${page === 'brand' ? 'Brand' : 'Product'} Design</h1>
         <div class="work-grid">
-          ${P.map((p, i) => `
-            <a class="card size-${esc(p.size || 's')}" href="/work/${esc(p.slug)}" style="--i:${i}">
+          ${P.filter((p) => pageOf(p) === page).map((p, i) => `
+            <a class="card" href="/work/${esc(p.slug)}" style="--i:${i}">
               <div class="card-media">
-                ${pic(p.thumb || p.cover, '(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 60vw', `alt="${esc(p.brand)}, ${esc(p.title)}" decoding="async" ${i === 0 ? 'fetchpriority="high"' : i > 1 ? 'loading="lazy"' : ''}`)}
+                ${pic(p.thumb || p.cover, '(max-width: 640px) 100vw, 50vw', `alt="${esc(p.brand)}, ${esc(p.title)}" decoding="async" ${i === 0 ? 'fetchpriority="high"' : i > 1 ? 'loading="lazy"' : ''}`)}
               </div>
               <div class="card-cap"><!-- brand name in bold on the left, what the project is on the right -->
                 <span class="cap-t">${esc(p.brand)}</span>
@@ -203,7 +205,7 @@
 
     view.innerHTML = `
       <article class="project">
-        <a class="back" href="/" aria-label="Back to all work">
+        <a class="back" href="${pageOf(p) === 'brand' ? '/brand' : '/'}" aria-label="Back to ${pageOf(p)} work">
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3L4.5 7l4 4"/></svg>
           <span>Back</span>
         </a>
@@ -906,9 +908,9 @@
     return api;
   })();
 
-  /* Addresses: / (Product & Brand), /visuals and /work/<slug>. Clicking a link changes the address
+  /* Addresses: / (Product), /brand, /visuals and /work/<slug>. Clicking a link changes the address
      without reloading the page. So that reloading or opening a shared link works too, GitHub Pages
-     needs a real page at each address: tools/make-pages.js makes them (visuals.html, work/<slug>.html),
+     needs a real page at each address: tools/make-pages.js makes them (brand.html, visuals.html, work/<slug>.html),
      and 404.html, a copy of index.html, catches any address that doesn't have one yet. */
   const path = () => location.pathname.replace(/(\/index)?\.html$/, '').replace(/\/+$/, '') || '/';
   function go(url, replace) {
