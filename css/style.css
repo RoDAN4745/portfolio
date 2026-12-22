@@ -258,7 +258,7 @@ body.sb-collapsed .shell { grid-template-columns: 0 minmax(0, 1fr); }
    ========================================================================== */
 main { min-width: 0; position: relative; }
 
-.work { padding: 22px 22px 30px; }
+.work { padding: 0 22px 30px; }
 .work-head {
   display: flex; align-items: end; justify-content: space-between; gap: 20px;
   padding: 18px 6px 26px;
@@ -269,48 +269,68 @@ main { min-width: 0; position: relative; }
 }
 .work-head p { margin: 0; max-width: 34ch; color: var(--ink-2); font-size: 15.5px; text-align: right; }
 
-/* square cards, two per row (one per row on phones), so a row fills the screen */
-.work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.card {
-  display: flex; flex-direction: column;
-  background: var(--panel); border-radius: var(--r-card); padding: 8px;
-  box-shadow: 0 1px 2px rgba(38,28,22,.04);
-  transition: box-shadow .4s var(--ease-out), transform .4s var(--ease-out);
-  opacity: 0; animation: rise .8s var(--ease-out) forwards; animation-delay: calc(var(--i) * 55ms);
+/* Each project fills about one screen: the text on the left, and on the right one wide box
+   above two smaller ones. The pictures sit in frames that run off the bottom of their box. */
+.proj {
+  position: relative; display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, var(--pics)); gap: clamp(28px, 3.6vw, 64px);
+  --h: calc(100vh - var(--top) - 56px); --h: calc(100dvh - var(--top) - 56px); /* the height of one screen */
+  --pics: min(66%, max(560px, var(--h) * 1.25));
+  padding: 28px 0;
+  opacity: 0; animation: rise .8s var(--ease-out) forwards; animation-delay: calc(min(var(--i), 1) * 55ms);
 }
-.card:hover { box-shadow: 0 1px 2px rgba(38,28,22,.04), 0 20px 40px -24px rgba(38,28,22,.35); }
-.card-media {
-  position: relative; overflow: hidden; border-radius: var(--r-img); background: var(--soft);
-  aspect-ratio: 1;
-}
-/* an odd number of projects: the last one fills its row, as tall as the squares above it */
-@media (min-width: 641px) {
-  .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .card:last-child:nth-child(odd) .card-media { aspect-ratio: 2 / 1; }
-}
-/* upright tablets: one wide card per row; phones on their side: two wide cards (app.js has the same line) */
-@media (min-width: 641px) and (max-width: 900px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) {
-  .card .card-media, .card:last-child:nth-child(odd) .card-media { aspect-ratio: 16 / 9; }
-}
-@media (min-width: 641px) and (max-width: 900px) and (orientation: portrait) {
-  .work-grid { grid-template-columns: minmax(0, 1fr); }
-}
-.card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease-out); }
-.card:hover .card-media img { transform: scale(1.03); }
-.card-tag {
-  position: absolute; left: 12px; top: 12px;
-  padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 500;
-  background: rgba(255,255,255,.82); color: var(--ink);
-  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-}
-.card-cap {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 10px;
-  padding: 11px 6px 4px; font-size: 14.5px;
-}
-.cap-t { font-weight: 600; white-space: nowrap; }
-/* project type sits at the far right; on a card too narrow for both, it drops to its own line below */
-.cap-c { color: var(--muted); white-space: nowrap; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.proj + .proj { border-top: 1px solid var(--line); }
+.proj-text { display: flex; flex-direction: column; padding: 6px 0 0 6px; }
+.proj-name { margin: 0; font: 500 clamp(26px, 2.1vw, 38px)/1.05 var(--display); letter-spacing: -.035em; }
+.proj-type { margin: 6px 0 0; font-size: clamp(15px, 1.1vw, 18px); color: var(--muted); }
+.proj-intro { margin: 18px 0 0; max-width: 46ch; font-size: clamp(15px, 1.1vw, 18px); line-height: 1.55; color: var(--ink); }
+.proj-facts { display: grid; gap: 14px; margin: 32px 0; max-width: 46ch; font-size: clamp(14.5px, 1.02vw, 17px); }
+.proj-facts div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; }
+.proj-facts dt { color: var(--muted); }
+.proj-facts dd { margin: 0; }
+.proj-link {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 10px;
+  margin-top: auto; padding: 10px 16px 10px 18px; border: 1px solid var(--ink); border-radius: 999px;
+  font-size: 15px; font-weight: 500; transition: background .25s, color .25s;
+}
+.proj-link::after { content: ''; position: absolute; inset: 0; z-index: 1; } /* a click anywhere on the project opens it */
+.proj:hover .proj-link { background: var(--ink); color: var(--panel); }
+.proj-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.proj-pics { container-type: inline-size; }
+.proj-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 14px;
+  height: max(420px, min(var(--h), 102cqw));
+}
+.pbox { position: relative; overflow: hidden; border-radius: var(--r-card); background: var(--soft); container-type: size; }
+.pbox.wide { grid-column: 1 / -1; }
+.pf {
+  position: absolute; bottom: 0; overflow: hidden;
+  border: 1px solid #fff; border-bottom: 0; border-radius: 16px 16px 0 0; padding: 5px 5px 0;
+  background: rgba(255,255,255,.55); box-shadow: 0 14px 40px -8px rgba(38,28,22,.22);
+  transition: transform .6s var(--ease-out);
+}
+.pf img { width: 100%; height: 100%; object-fit: cover; object-position: center top; border-radius: 11px 11px 0 0; }
+.pf.one { left: 9%; right: 9%; top: 11%; }
+.pf.c { left: 15%; right: 15%; top: max(12cqh, 100cqh - 38.4cqw); } /* never so tall that a 16:9 screen is cut at the sides */
+.pf.l, .pf.r { width: 46%; top: calc(max(12cqh, 100cqh - 38.4cqw) + 10cqh); }
+.pf.l { left: 4%; }
+.pf.r { right: 4%; }
+.posters .pf.c { left: 33%; right: 33%; top: 9%; }
+.posters .pf.l, .posters .pf.r { width: 34%; top: 20%; }
+@media (hover: hover) {
+  /* the pictures rise a little; the extra length below keeps their bottom edge hidden */
+  .pf { margin-bottom: -10px; }
+  .proj:hover .pf { transform: translateY(-6px); }
+}
+/* phones and upright tablets: the text first, then the pictures across the full width */
+@media (max-width: 640px), (max-width: 900px) and (orientation: portrait) {
+  .proj { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .proj-text { padding: 0 4px; }
+  .proj-intro, .proj-facts { max-width: 60ch; }
+  .proj-facts { margin: 22px 0 24px; gap: 10px; }
+  .proj-grid { height: 100cqw; gap: 12px; }
+}
 
 .foot {
   display: flex; justify-content: flex-end; gap: 20px; flex-wrap: wrap; /* copyright sits at the right */
@@ -709,8 +729,6 @@ video.lb-img { background: var(--ink); }
   .topbar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; }
   .tb-nav { justify-self: center; }
   .brand { flex: none; }
-  /* phones: projects stack one per row */
-  .work-grid { grid-template-columns: minmax(0, 1fr); }
   .shots.cols-3 { grid-template-columns: minmax(0, 1fr); }
   .shots.cols-3 .shot { grid-column: auto; }
 }

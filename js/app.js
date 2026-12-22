@@ -9,7 +9,6 @@
   const MEDIA = window.MEDIA || {};
   const copy = (s) => MEDIA[String(s).split('?')[0]] || {};
   const light = (s) => copy(s).src || s;
-  const sources = (s) => { const m = copy(s); return m.sm && m.sw ? `${m.sm} ${m.sw}w, ${m.src} ${m.w}w` : light(s); };
   // a picture that lets the browser fetch the smaller copy on phones (sizes: how wide it shows)
   const pic = (s, sizes, attrs) => {
     const m = copy(s);
@@ -134,32 +133,34 @@
      Product and Brand: the same page, each with its own projects
      ------------------------------------------------------------------------ */
   const pageOf = (p) => (p && p.page === 'brand' ? 'brand' : 'product');
-  // where every card is wide instead of square (style.css has the same line)
-  const WIDE_CARDS = '(min-width: 641px) and (max-width: 900px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape)';
   function renderWork(page) {
     setCrumb([]);
-    const list = P.filter((p) => pageOf(p) === page);
-    const card = (p, i) => {
-      const full = list.length % 2 === 1 && i === list.length - 1; // odd one out: fills its row
-      const wide = p.thumb || p.cover;
-      const img = pic(p.square || wide, `(max-width: 640px) 100vw, ${full ? 100 : 50}vw`, `alt="${esc(p.brand)}, ${esc(p.title)}" decoding="async" ${i === 0 ? 'fetchpriority="high"' : i > 1 ? 'loading="lazy"' : ''}`);
-      return p.square ? `<picture><source media="${full ? '(min-width: 641px)' : WIDE_CARDS}" srcset="${esc(sources(wide))}" sizes="100vw">${img}</picture>` : img;
+    // one picture in its frame; the frames run off the bottom of their box
+    const shot = (x, cls, sizes, lazy) => {
+      const s = src(x);
+      return `<span class="pf ${cls}">${pic(s.src, sizes, `alt="" decoding="async"${s.at ? ` style="object-position:${esc(s.at)}"` : ''}${lazy ? ' loading="lazy"' : ''}`)}</span>`;
     };
     view.innerHTML = `
       <section class="work">
         <h1 class="sr-only">${page === 'brand' ? 'Brand' : 'Product'} Design</h1>
-        <div class="work-grid">
-          ${list.map((p, i) => `
-            <a class="card" href="/work/${esc(p.slug)}" style="--i:${i}">
-              <div class="card-media">
-                ${card(p, i)}
-              </div>
-              <div class="card-cap"><!-- brand name in bold on the left, what the project is on the right -->
-                <span class="cap-t">${esc(p.brand)}</span>
-                <span class="cap-c">${esc(p.title)}</span>
-              </div>
-            </a>`).join('')}
-        </div>
+        ${P.filter((p) => pageOf(p) === page).map((p, i) => `
+          <article class="proj" style="--i:${i}">
+            <div class="proj-text">
+              <h2 class="proj-name">${esc(p.brand)}</h2>
+              <p class="proj-type">${esc(p.title)}</p>
+              <p class="proj-intro">${esc(p.intro)}</p>
+              <dl class="proj-facts">
+                ${p.card.facts.map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join('')}
+              </dl>
+              <a class="proj-link" href="/work/${esc(p.slug)}">View case study<span class="sr-only">: ${esc(p.brand)}</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M5.8 10.2l4.4-4.4M6.4 5.8h3.8v3.8"/></svg>
+              </a>
+            </div>
+            <div class="proj-pics"><div class="proj-grid">
+              <div class="pbox wide${p.card.posters ? ' posters' : ''}">${['l', 'r', 'c'].map((c) => shot(p.card.top[{ l: 0, c: 1, r: 2 }[c]], c, '(max-width: 900px) 65vw, 40vw', i > 0)).join('')}</div>
+              ${p.card.bottom.map((x) => `<div class="pbox">${shot(x, 'one', '(max-width: 900px) 45vw, 28vw', i > 0)}</div>`).join('')}
+            </div></div>
+          </article>`).join('')}
         <footer class="foot">
           <span>© ${new Date().getFullYear()} ${esc(S.name)}</span>
         </footer>

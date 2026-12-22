@@ -27,11 +27,14 @@ window.SITE = {
    title:   what the project is ('Brand identity'), the lighter text on the card
    heading: optional; the big heading on the project page. Leave it out and it
             reads "<brand> <title> project", e.g. "Halo Pay brand identity project"
-   page: 'product' (the homepage) or 'brand' (/brand). Cards are square, two per row, in the order
-         they're listed here. With an odd number, the last card runs the full width
-   cover: the card image, also the big image at the top of the case study
-   square: the picture on the square card, 1600 x 1600 (without it, the middle of the wide one shows)
-   thumb: optional; a different wide image for the card, used where the card is wide (the case study keeps cover)
+   page: 'product' (the homepage) or 'brand' (/brand), in the order they're listed here
+   cover: the big image at the top of the case study
+   card: the project's place on the Product or Brand page. The text on the left is brand, title,
+         intro and these facts; the pictures on the right are
+         top:    three pictures: behind on the left, in front, behind on the right
+         bottom: two pictures, side by side
+         posters: true when the top pictures are upright posters instead of screens
+         A picture can be { src, at: 'left top' } to choose which part shows when it's cropped
    intro: one or two lines next to the title on the case study
    facts: optional; a row of short facts under the big image, e.g.
             [{ label: 'Tool', value: 'Figma' }, { label: 'Scope', value: ['Audit', 'Page design'] }]
@@ -72,8 +75,6 @@ window.PROJECTS = [
     heading: 'Putting SP3ND’s fine print up front',
     page: 'product',
     cover: sp3nd('shop/shop_1', 'Each item in the hero has its own small action: unboxing, a photo, a payment, a beat.'),
-    square: 'assets/work/sp3nd/sp3nd-thumbnail-square.png',
-    thumb: 'assets/work/sp3nd/sp3nd-thumbnail.png?v=2',  // bump the ?v number after replacing the file
     intro: 'A redesign concept for SP3ND, a crypto checkout for everyday stores. Four pages, reworked so the fee, the limits and the privacy promise are clear before anyone pays. Unofficial and self-initiated, not affiliated with SP3ND.',
     link: '',
     facts: [
@@ -83,6 +84,15 @@ window.PROJECTS = [
       { label: 'Tool', value: 'Figma' },
       { label: 'Status', value: ['Not shipped', 'Not tested with users'] },
     ],
+    card: {
+      facts: [
+        { label: 'Type', value: 'Unofficial concept, self-initiated' },
+        { label: 'Scope', value: 'Research, visual direction, page design, motion, copywriting' },
+        { label: 'Tool', value: 'Figma' },
+      ],
+      top: ['travel/travel_1', 'shop/shop_1', 'shop/shop_2'].map((f) => `assets/work/sp3nd/${f}-poster.jpg`),
+      bottom: [{ src: 'assets/work/sp3nd/collect/collect_1-poster.jpg', at: 'left top' }, 'assets/work/sp3nd/extension/extension_1-poster.jpg'],
+    },
     sections: [
       {
         title: 'Overview',
@@ -185,8 +195,6 @@ window.PROJECTS = [
     heading: 'Ukrainian in the details',
     page: 'product',
     cover: stua('thumbnail-1920x1080.png'),
-    square: stua('thumbnail-square.png'),
-    thumb: stua('thumbnail-1920x1080.png'),
     intro: 'A landing page concept for Superteam Ukraine, the Ukrainian chapter of the Solana builder community. Designed in Figma for an open design bounty, then refined after the bounty closed. A design challenge entry, not client work.',
     link: '',
     facts: [
@@ -196,6 +204,15 @@ window.PROJECTS = [
       { label: 'Copy', value: 'Supplied by Superteam Ukraine' },
       { label: 'Result', value: ['72 entries', 'Didn’t place'] },
     ],
+    card: {
+      facts: [
+        { label: 'Type', value: 'Open design bounty, not client work' },
+        { label: 'Scope', value: 'Landing page design, responsive refinement' },
+        { label: 'Tool', value: 'Figma' },
+      ],
+      top: [stua('card-mission.png'), stua('card-home.png'), stua('card-events.png')],
+      bottom: [stua('card-review.png'), stua('card-colour.png')],
+    },
     sections: [
       {
         title: 'Overview',
@@ -309,10 +326,18 @@ window.PROJECTS = [
     heading: 'ELUNO campaign and packaging project',
     page: 'brand',
     cover: eluno('Part B — Packaging', 'ELUNO_edition01_pattern 1.png'),  // the Edition 01 stitch pattern: big image at the top of the project page
-    square: 'assets/work/eluno-kora/kora_thumbnail-square.png',
-    thumb: 'assets/work/eluno-kora/kora_thumbnail.png',  // the card on the Brand page
     intro: 'A four-day brand campaign concept for ELUNO, a premium eyewear brand in Bengaluru: a key visual, limited-edition packaging, store facade art and an Instagram carousel.',
     link: '',
+    card: {
+      facts: [
+        { label: 'Type', value: 'Concept, not commissioned work' },
+        { label: 'Timeline', value: 'Four days' },
+        { label: 'Scope', value: 'Key visual, packaging, store facade, Instagram carousel' },
+      ],
+      posters: true,
+      top: [1, 4, 3].map((n) => eluno('Part D — Social Media Carousel', `ELUNO_carousel_0${n}.png`)),
+      bottom: ['assets/work/eluno-kora/kora_thumbnail-square.png', { src: 'assets/work/eluno-kora/card-store.png', at: 'left top' }],
+    },
     sections: [
       {
         title: 'Overview',
@@ -383,7 +408,6 @@ window.PROJECTS = [
     title: 'Brand identity',
     page: 'brand',
     cover: 'assets/visuals/sod/cover.png',
-    square: 'assets/visuals/sod/card-square.png',
     intro: 'A playful identity for a contemporary fashion label with a lollipop in its name. Made for an Instagram design challenge: a concept, not client work.',
     link: '',
     facts: [
@@ -392,6 +416,16 @@ window.PROJECTS = [
       { label: 'Scope', value: ['Logo, colour and type', 'Labels and tags', 'Bags and shop front', 'Posters'] },
       { label: 'Process', value: ['Vector design', 'Photo mockups'] },
     ],
+    card: {
+      facts: [
+        { label: 'Type', value: 'Brand identity concept' },
+        { label: 'Made for', value: 'An Instagram design challenge' },
+        { label: 'Scope', value: 'Logo, colour and type, labels and tags, bags and shop front, posters' },
+      ],
+      posters: true,
+      top: ['bags', 'poster-logo', 'shop-front'].map((f) => `assets/visuals/sod/${f}.png`),
+      bottom: ['assets/visuals/sod/card-square.png', 'assets/visuals/sod/winter-poster.png'],
+    },
     sections: [
       {
         title: 'The idea',
@@ -449,9 +483,16 @@ window.PROJECTS = [
     heading: 'Primod.ai brand identity project',
     page: 'brand',
     cover: primod(1),
-    thumb: 'assets/work/primod-ai/primod_thumbnail.webp',  // smaller copy of primod slide 1, for the card on the Brand page
     intro: 'A brand for an AI agent you can see through: it plans the steps, works across your apps and shows you everything it did.',
     link: '',
+    card: {
+      facts: [
+        { label: 'Type', value: 'Concept brand' },
+        { label: 'Scope', value: 'Logo, colour, type, voice, landing page, app' },
+      ],
+      top: [primod(10), primod(2), primod(3)],
+      bottom: [primod(7), primod(8)],
+    },
     sections: [
       {
         title: 'Overview',

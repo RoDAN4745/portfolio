@@ -187,6 +187,14 @@ window.MEDIA = {
   "h": 1350,
   "v": "467e1979"
  },
+ "assets/work/eluno-kora/card-store.png": {
+  "src": "assets/optimized/work/eluno-kora/card-store.webp?v=ef49f4eb",
+  "w": 1700,
+  "h": 1175,
+  "sm": "assets/optimized/work/eluno-kora/card-store-sm.webp?v=ef49f4eb",
+  "sw": 1200,
+  "v": "ef49f4eb"
+ },
  "assets/work/eluno-kora/kora_thumbnail-square.png": {
   "src": "assets/optimized/work/eluno-kora/kora_thumbnail-square.webp?v=4bf6ccc8",
   "w": 1600,
@@ -320,14 +328,6 @@ window.MEDIA = {
  "assets/work/sp3nd/shop/shop_2.mp4": {
   "v": "62ed4b9c"
  },
- "assets/work/sp3nd/sp3nd-thumbnail-square.png": {
-  "src": "assets/optimized/work/sp3nd/sp3nd-thumbnail-square.webp?v=5d3efea5",
-  "w": 1600,
-  "h": 1600,
-  "sm": "assets/optimized/work/sp3nd/sp3nd-thumbnail-square-sm.webp?v=5d3efea5",
-  "sw": 1200,
-  "v": "5d3efea5"
- },
  "assets/work/sp3nd/sp3nd-thumbnail.png": {
   "src": "assets/optimized/work/sp3nd/sp3nd-thumbnail.webp?v=090539d2",
   "w": 1687,
@@ -381,6 +381,36 @@ window.MEDIA = {
  "assets/work/superteam-ukraine/09-typography.svg": {
   "v": "0a5da157"
  },
+ "assets/work/superteam-ukraine/card-colour.png": {
+  "src": "assets/optimized/work/superteam-ukraine/card-colour.webp?v=c77218af",
+  "w": 1440,
+  "h": 1367,
+  "v": "c77218af"
+ },
+ "assets/work/superteam-ukraine/card-events.png": {
+  "src": "assets/optimized/work/superteam-ukraine/card-events.webp?v=d0b60cd4",
+  "w": 1440,
+  "h": 1000,
+  "v": "d0b60cd4"
+ },
+ "assets/work/superteam-ukraine/card-home.png": {
+  "src": "assets/optimized/work/superteam-ukraine/card-home.webp?v=f74374ae",
+  "w": 1440,
+  "h": 1000,
+  "v": "f74374ae"
+ },
+ "assets/work/superteam-ukraine/card-mission.png": {
+  "src": "assets/optimized/work/superteam-ukraine/card-mission.webp?v=d97c3ed5",
+  "w": 1440,
+  "h": 1000,
+  "v": "d97c3ed5"
+ },
+ "assets/work/superteam-ukraine/card-review.png": {
+  "src": "assets/optimized/work/superteam-ukraine/card-review.webp?v=37fc748c",
+  "w": 1440,
+  "h": 983,
+  "v": "37fc748c"
+ },
  "assets/work/superteam-ukraine/thumbnail-1920x1080.png": {
   "src": "assets/optimized/work/superteam-ukraine/thumbnail-1920x1080.webp?v=82eff9bc",
   "w": 1920,
@@ -388,13 +418,5 @@ window.MEDIA = {
   "sm": "assets/optimized/work/superteam-ukraine/thumbnail-1920x1080-sm.webp?v=82eff9bc",
   "sw": 1200,
   "v": "82eff9bc"
- },
- "assets/work/superteam-ukraine/thumbnail-square.png": {
-  "src": "assets/optimized/work/superteam-ukraine/thumbnail-square.webp?v=19fe8832",
-  "w": 1600,
-  "h": 1600,
-  "sm": "assets/optimized/work/superteam-ukraine/thumbnail-square-sm.webp?v=19fe8832",
-  "sw": 1200,
-  "v": "19fe8832"
  }
 };
