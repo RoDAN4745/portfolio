@@ -187,13 +187,21 @@ window.MEDIA = {
   "h": 1350,
   "v": "467e1979"
  },
- "assets/work/eluno-kora/card-store.png": {
-  "src": "assets/optimized/work/eluno-kora/card-store.webp?v=ed6004bd",
-  "w": 1806,
-  "h": 1175,
-  "sm": "assets/optimized/work/eluno-kora/card-store-sm.webp?v=ed6004bd",
+ "assets/work/eluno-kora/card-dieline.png": {
+  "src": "assets/optimized/work/eluno-kora/card-dieline.webp?v=9aeaba04",
+  "w": 1640,
+  "h": 1292,
+  "sm": "assets/optimized/work/eluno-kora/card-dieline-sm.webp?v=9aeaba04",
   "sw": 1200,
-  "v": "ed6004bd"
+  "v": "9aeaba04"
+ },
+ "assets/work/eluno-kora/card-store.png": {
+  "src": "assets/optimized/work/eluno-kora/card-store.webp?v=45c67ef2",
+  "w": 1700,
+  "h": 1735,
+  "sm": "assets/optimized/work/eluno-kora/card-store-sm.webp?v=45c67ef2",
+  "sw": 1200,
+  "v": "45c67ef2"
  },
  "assets/work/eluno-kora/kora_thumbnail.png": {
   "src": "assets/optimized/work/eluno-kora/kora_thumbnail.webp?v=aa15872b",

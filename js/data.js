@@ -334,7 +334,7 @@ window.PROJECTS = [
         { label: 'Scope', value: 'Key visual, packaging, store facade, Instagram carousel' },
       ],
       logo: 'assets/work/eluno-kora/kora_thumbnail.png',
-      photos: [{ src: eluno('Part D — Social Media Carousel', 'ELUNO_carousel_01.png'), at: 'top' }, { src: 'assets/work/eluno-kora/card-store.png', at: 'left' }],
+      photos: [{ src: 'assets/work/eluno-kora/card-dieline.png', at: 'left' }, 'assets/work/eluno-kora/card-store.png'],
     },
     sections: [
       {
@@ -421,7 +421,7 @@ window.PROJECTS = [
         { label: 'Scope', value: 'Logo, colour and type, labels and tags, bags and shop front, posters' },
       ],
       logo: 'assets/visuals/sod/card-logo.png',
-      photos: ['assets/visuals/sod/bags.png', 'assets/visuals/sod/shop-front.png'],
+      photos: ['assets/visuals/sod/bags.png', { src: 'assets/visuals/sod/shop-front.png', at: 'top' }],
     },
     sections: [
       {

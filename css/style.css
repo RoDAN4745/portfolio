@@ -276,8 +276,8 @@ main { min-width: 0; position: relative; }
   --h: calc(100vh - var(--top) - 56px); --h: calc(100dvh - var(--top) - 56px); /* the height of one screen */
   --pics: min(66%, max(560px, var(--h) * 1.25));
   padding: 28px 0;
-  opacity: 0; animation: rise .8s var(--ease-out) forwards; animation-delay: calc(min(var(--i), 1) * 55ms);
 }
+.proj-text, .proj-pics { animation: rise .8s var(--ease-out) backwards; animation-delay: calc(min(var(--i), 1) * 55ms); }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .proj + .proj { border-top: 1px solid var(--line); }
 .proj-text { display: flex; flex-direction: column; padding: 6px 0 0 6px; }
@@ -314,6 +314,28 @@ main { min-width: 0; position: relative; }
   .proj-facts { margin: 22px 0 24px; gap: 10px; }
   .proj-grid { height: 100cqw; gap: 12px; }
 }
+
+/* One project per screen, with dots on the right (app.js turns this on where every project fits) */
+.dots { display: none; }
+.paged { scroll-snap-type: y mandatory; scroll-padding-top: var(--top); }
+.paged .work { position: relative; padding-right: 52px; padding-bottom: 0; }
+.paged .proj {
+  min-height: calc(100vh - var(--top)); min-height: calc(100dvh - var(--top)); align-content: center;
+  border-top: 0; scroll-snap-align: start; scroll-snap-stop: always;
+}
+.paged .foot { position: absolute; right: 52px; bottom: 4px; padding: 0; } /* in the margin under the last project */
+.paged .dots {
+  position: fixed; z-index: 20; right: 14px; top: calc(50% + var(--top) / 2); transform: translateY(-50%);
+  display: grid; justify-items: center;
+}
+.dots button { width: 24px; padding: 6px 0; display: grid; justify-items: center; }
+.dots button::before {
+  content: ''; width: 10px; height: 10px; border-radius: 999px; background: rgba(38,28,22,.16);
+  transition: height .45s var(--ease-out), background .25s;
+}
+.dots button:hover::before { background: rgba(38,28,22,.36); }
+.dots button[aria-current]::before { height: 34px; background: rgba(38,28,22,.62); }
+.dots button:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; border-radius: 999px; }
 
 .foot {
   display: flex; justify-content: flex-end; gap: 20px; flex-wrap: wrap; /* copyright sits at the right */

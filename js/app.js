@@ -164,7 +164,81 @@
         <footer class="foot">
           <span>© ${new Date().getFullYear()} ${esc(S.name)}</span>
         </footer>
+        <nav class="dots" aria-label="Projects">
+          ${P.filter((p) => pageOf(p) === page).map((p) => `<button type="button" aria-label="${esc(p.brand)}"></button>`).join('')}
+        </nav>
       </section>`;
+    teardown = pager($$('.proj', view), $$('.dots button', view));
+  }
+
+  /* One scroll moves one project, and the dots on the right show which one you're on. Only where
+     every project fits the screen (computers and tablets on their side); phones scroll as usual. */
+  function pager(projs, dots) {
+    const root = document.documentElement, off = new AbortController();
+    const on = (el, type, fn, opts) => el.addEventListener(type, fn, { ...opts, signal: off.signal });
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const roomy = matchMedia('(min-width: 901px), (min-width: 641px) and (orientation: landscape)');
+    const top = () => $('.topbar').offsetHeight;
+    const stop = (i) => Math.round(projs[i].getBoundingClientRect().top + scrollY - top());
+    let paged = false, at = 0, busyUntil = 0, deltas = [], lastWheel = 0;
+
+    const mark = () => dots.forEach((d, i) => (i === at ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+    const nearest = () => projs.reduce((best, _, i) => (Math.abs(stop(i) - scrollY) < Math.abs(stop(best) - scrollY) ? i : best), 0);
+    const show = (i, jump) => {
+      at = i;
+      mark();
+      busyUntil = performance.now() + 700;
+      window.scrollTo({ top: stop(i), behavior: jump || calm.matches ? 'instant' : 'smooth' });
+    };
+    const step = (dir) => {
+      const i = at + dir;
+      if (projs[i] && performance.now() > busyUntil) show(i);
+    };
+
+    // turn this on or off to suit the window
+    const fit = () => {
+      const was = paged ? at : nearest();
+      root.classList.remove('paged');
+      paged = projs.length > 1 && roomy.matches && projs.every((p) => p.offsetHeight <= innerHeight - top() + 2);
+      root.classList.toggle('paged', paged);
+      if (paged) show(was, true);
+    };
+
+    // A trackpad keeps sending smaller and smaller scrolls after the fingers lift. Those are ignored:
+    // the next project comes only with a new push, when the scrolls aren't fading any more.
+    const mean = (a) => a.reduce((n, x) => n + x, 0) / a.length;
+    on(window, 'wheel', (e) => {
+      if (!paged || e.ctrlKey || lb.isOpen || game.isOpen || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      const now = performance.now();
+      if (now - lastWheel > 200) deltas = [];
+      lastWheel = now;
+      deltas = [...deltas, Math.abs(e.deltaY)].slice(-40);
+      if (Math.abs(e.deltaY) >= 4 && mean(deltas.slice(-8)) >= mean(deltas)) step(Math.sign(e.deltaY)); // under 4 is the very end of a fade
+    }, { passive: false });
+
+    on(document, 'keydown', (e) => {
+      if (!paged || e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test(e.target.tagName)) return;
+      if (e.key === ' ' && e.target.closest('a, button')) return;
+      const dir = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': e.shiftKey ? -1 : 1 }[e.key];
+      const end = { Home: 0, End: projs.length - 1 }[e.key];
+      if (dir) step(dir);
+      else if (end !== undefined) show(end);
+      else return;
+      e.preventDefault();
+    });
+
+    // touch, the scrollbar and tabbing through links move the page themselves; the dots follow
+    on(window, 'scroll', () => {
+      if (!paged || performance.now() < busyUntil) return;
+      const i = nearest();
+      if (i !== at) { at = i; mark(); }
+    }, { passive: true });
+    dots.forEach((d, i) => on(d, 'click', () => show(i)));
+    on(window, 'resize', fit);
+    mark();
+    fit();
+    return () => { off.abort(); root.classList.remove('paged'); };
   }
 
   // "Halo Pay" + "Brand identity" → "Halo Pay brand identity project" (unless the project sets its own heading)
