@@ -90,7 +90,7 @@ window.PROJECTS = [
         { label: 'Tool', value: 'Figma' },
       ],
       logo: 'assets/work/sp3nd/card-logo.png',
-      photos: ['assets/work/sp3nd/shop/shop_1-poster.jpg', { src: 'assets/work/sp3nd/collect/collect_1-poster.jpg', at: 'left' }],
+      photos: ['assets/work/sp3nd/card-receipt.png', { src: 'assets/work/sp3nd/card-flights.png', at: 'right bottom' }],
     },
     sections: [
       {

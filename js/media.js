@@ -283,6 +283,14 @@ window.MEDIA = {
   "sw": 1200,
   "v": "3a38f376"
  },
+ "assets/work/sp3nd/card-flights.png": {
+  "src": "assets/optimized/work/sp3nd/card-flights.webp?v=aac2cbce",
+  "w": 1581,
+  "h": 1530,
+  "sm": "assets/optimized/work/sp3nd/card-flights-sm.webp?v=aac2cbce",
+  "sw": 1200,
+  "v": "aac2cbce"
+ },
  "assets/work/sp3nd/card-logo.png": {
   "src": "assets/optimized/work/sp3nd/card-logo.webp?v=cee76ec8",
   "w": 2400,
@@ -290,6 +298,14 @@ window.MEDIA = {
   "sm": "assets/optimized/work/sp3nd/card-logo-sm.webp?v=cee76ec8",
   "sw": 1200,
   "v": "cee76ec8"
+ },
+ "assets/work/sp3nd/card-receipt.png": {
+  "src": "assets/optimized/work/sp3nd/card-receipt.webp?v=a8cb90eb",
+  "w": 1540,
+  "h": 1340,
+  "sm": "assets/optimized/work/sp3nd/card-receipt-sm.webp?v=a8cb90eb",
+  "sw": 1200,
+  "v": "a8cb90eb"
  },
  "assets/work/sp3nd/collect/collect_1-poster.jpg": {
   "src": "assets/optimized/work/sp3nd/collect/collect_1-poster.webp?v=1f9e575b",
