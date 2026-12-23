@@ -12,7 +12,7 @@ window.SITE = {
   timezone: 'Asia/Kolkata',
   // Sidebar links. icon: resume | linkedin | instagram | x
   links: [
-    { label: 'Résumé', url: 'https://drive.google.com/file/d/18YwZTKzbvGCuPzcAq8_AypBhPiEc2BI9/view?usp=sharing', icon: 'resume' },
+    { label: 'Résumé', url: 'https://drive.google.com/file/d/1dm029l-8kHPbYWzZ_0HVJnXKGaqbmtgu/view?usp=sharing', icon: 'resume' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/aadityakaushik/', icon: 'linkedin' },
     { label: 'Instagram', url: 'https://www.instagram.com/aadityaa.psd/', icon: 'instagram' },
     { label: 'X', url: 'https://x.com/aadityaae_', icon: 'x' },
