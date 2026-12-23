@@ -155,7 +155,7 @@
               <dl class="proj-facts">
                 ${p.card.facts.map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join('')}
               </dl>
-              <a class="proj-link" href="/work/${esc(p.slug)}">View case study<span class="sr-only">: ${esc(p.brand)}</span>
+              <a class="proj-link" href="/work/${esc(p.slug)}"><span>View<span class="pl-more"> case study</span><span class="sr-only">: ${esc(p.brand)}</span></span>
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M5.8 10.2l4.4-4.4M6.4 5.8h3.8v3.8"/></svg>
               </a>
             </div>

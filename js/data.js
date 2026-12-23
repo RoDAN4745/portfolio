@@ -74,14 +74,13 @@ window.PROJECTS = [
     heading: 'Putting SP3ND’s fine print up front',
     page: 'product',
     cover: sp3nd('shop/shop_1', 'Each item in the hero has its own small action: unboxing, a photo, a payment, a beat.'),
-    intro: 'A redesign concept for SP3ND, a crypto checkout for everyday stores. Four pages, reworked so the fee, the limits and the privacy promise are clear before anyone pays. Unofficial and self-initiated, not affiliated with SP3ND.',
+    intro: 'An unofficial, self-initiated redesign of SP3ND, a crypto checkout for everyday stores. Four pages, reworked so the fee, the limits and the privacy promise are clear before anyone pays.',
     link: '',
     facts: [
       { label: 'Type', value: ['Unofficial concept', 'Self-initiated'] },
       { label: 'Scope', value: ['Research and audit', 'Visual direction', 'Page design', 'Motion', 'Copywriting'] },
       { label: 'Pages', value: ['Shop', 'Travel', 'Collect', 'Extension'] },
       { label: 'Tool', value: 'Figma' },
-      { label: 'Status', value: ['Not shipped', 'Not tested with users'] },
     ],
     card: {
       facts: [
@@ -97,7 +96,7 @@ window.PROJECTS = [
         title: 'Overview',
         text: [
           'SP3ND lets people buy from Amazon, eBay and other stores and pay with crypto (USDC, USDT or SOL) from a Solana wallet. SP3ND buys the item and ships it.',
-          'Paying a middleman in crypto for something from another store asks for a lot of trust, and the website is where that trust is earned or lost. I audited the live site, then redesigned four of its pages in Figma. This is a concept: it isn’t shipped, it hasn’t been tested with users, and it uses sample data.',
+          'Paying a middleman in crypto for something from another store asks for a lot of trust, and the website is where that trust is earned or lost. I audited the live site, then redesigned four of its pages in Figma as a concept.',
         ],
         quote: { text: 'How might SP3ND show the fee, the limits and the safety net before anyone pays?', by: 'The question behind the redesign' },
       },
@@ -169,11 +168,11 @@ window.PROJECTS = [
         ],
       },
       {
-        title: 'Where it stands',
-        lead: 'Clearer on paper, not proven yet.',
+        title: 'What’s next',
+        lead: 'Two things every page works towards.',
         text: [
-          'Nothing here has been tested with users, so there are no results to report. What the redesign would need to prove is that people understand the fee before they reach checkout, and that nobody signs up for Travel expecting to book. The signals to watch would be fee questions sent to support, checkouts dropped once the fee appears, and completed Travel sign-ups.',
-          'Next would be confirming the fee formula with SP3ND (two of its pages show different fees for the same order), testing with real users, designing the Connect Wallet pop-up, and the footer pages.',
+          'People should understand the fee before they reach checkout, and know exactly what they are joining when they sign up for Travel. The signals to watch are fee questions sent to support, checkouts completed once the fee appears, and completed Travel sign-ups.',
+          'The next steps are confirming the fee formula with SP3ND, designing the Connect Wallet pop-up, and the footer pages.',
           'Unofficial concept. The SP3ND name and logo belong to their owners. Listings and prices are samples.',
         ],
       },
@@ -194,18 +193,17 @@ window.PROJECTS = [
     heading: 'Ukrainian in the details',
     page: 'product',
     cover: stua('thumbnail-1920x1080.png'),
-    intro: 'A landing page concept for Superteam Ukraine, the Ukrainian chapter of the Solana builder community. Designed in Figma for an open design bounty, then refined after the bounty closed. A design challenge entry, not client work.',
+    intro: 'A landing page concept for Superteam Ukraine, the Ukrainian chapter of the Solana builder community. Designed in Figma for an open design bounty, then refined after the bounty closed.',
     link: '',
     facts: [
-      { label: 'Type', value: ['Open design bounty', 'Not client work'] },
+      { label: 'Type', value: 'Open design bounty' },
       { label: 'Scope', value: ['Landing page design', 'Responsive refinement'] },
       { label: 'Tool', value: 'Figma' },
       { label: 'Copy', value: 'Supplied by Superteam Ukraine' },
-      { label: 'Result', value: ['72 entries', 'Didn’t place'] },
     ],
     card: {
       facts: [
-        { label: 'Type', value: 'Open design bounty, not client work' },
+        { label: 'Type', value: 'Open design bounty' },
         { label: 'Scope', value: 'Landing page design, responsive refinement' },
         { label: 'Tool', value: 'Figma' },
       ],
@@ -217,7 +215,7 @@ window.PROJECTS = [
         title: 'Overview',
         text: [
           'Superteam is a global community of builders, founders and creatives in the Solana ecosystem, organised into regional chapters. Its Ukrainian chapter, previously known as Kumeka Team, was rebranding to Superteam Ukraine and posted an open bounty on Superteam Earn for its new landing page.',
-          'The brief asked for dark mode first, in line with the global Superteam brand, with Ukrainian elements kept subtle rather than clichéd. The headings, stats and FAQ questions came with the brief, so the writing isn’t mine: the design had to work with words that were already fixed.',
+          'The brief asked for dark mode first, in line with the global Superteam brand, with Ukrainian elements kept subtle rather than clichéd. The headings, stats and FAQ questions came with the brief, so the design had to work with words that were already fixed.',
         ],
         quote: { text: 'How might a chapter page feel Ukrainian without leaning on clichés?', by: 'The question behind the design' },
       },
@@ -225,7 +223,7 @@ window.PROJECTS = [
         title: 'Two passes',
         lead: 'A bounty entry, then a second look.',
         text: [
-          'The submission was a desktop landing page designed in Figma. There were 72 entries, and mine didn’t place.',
+          'The submission was a desktop landing page designed in Figma.',
           'The refinement came after the bounty closed: a visual pass, built into a responsive web page. The hero, sections and copy stayed the same. The pages below show the refined version, and point out where it changed.',
         ],
       },
@@ -302,13 +300,6 @@ window.PROJECTS = [
         ],
       },
       {
-        title: 'Where it stands',
-        lead: 'An entry that didn’t place.',
-        text: [
-          'The bounty drew 72 entries, and this one didn’t place. The refinement was never judged or tested with the community, so it shows where I would take the design next, not a result.',
-        ],
-      },
-      {
         title: 'What I learned',
         lead: 'With the words fixed, the layout does the talking.',
         text: [
@@ -319,94 +310,12 @@ window.PROJECTS = [
     ],
   },
   {
-    slug: 'eluno',
-    brand: 'Kora by ELUNO',
-    title: 'Brand campaign concept',
-    heading: 'ELUNO campaign and packaging project',
-    page: 'brand',
-    cover: eluno('Part B — Packaging', 'ELUNO_edition01_pattern 1.png'),  // the Edition 01 stitch pattern: big image at the top of the project page
-    intro: 'A four-day brand campaign concept for ELUNO, a premium eyewear brand in Bengaluru: a key visual, limited-edition packaging, store facade art and an Instagram carousel.',
-    link: '',
-    card: {
-      facts: [
-        { label: 'Type', value: 'Concept, not commissioned work' },
-        { label: 'Timeline', value: 'Four days' },
-        { label: 'Scope', value: 'Key visual, packaging, store facade, Instagram carousel' },
-      ],
-      logo: 'assets/work/eluno-kora/kora_thumbnail.png',
-      photos: [{ src: 'assets/work/eluno-kora/card-dieline.png', at: 'left' }, 'assets/work/eluno-kora/card-store.png'],
-    },
-    sections: [
-      {
-        title: 'Overview',
-        text: [
-          'ELUNO comes from “El Uno”, meaning “The One”. The brand brings together distinctive frames, a careful eye exam, accurate fitting and personal styling, at fair prices.',
-          'The brief asked for a campaign called “You Have Upgraded Everything Else”: the moment someone realises their eyewear should finally reflect who they have become. It had to feel premium, warm and precise; editorial, not cartoon. This is a concept, not commissioned work.',
-        ],
-      },
-      {
-        title: 'The idea',
-        text: [
-          '“The one thing left.” You have upgraded your wardrobe, your workspace, your coffee and your travel. Your glasses are the one thing that hasn’t caught up.',
-          'Every piece tells this idea in its own way, with one rule running through all of them: a single accent colour always marks the most important thing, usually the glasses.',
-        ],
-        quote: { text: 'You have upgraded everything else.', by: 'Campaign line' },
-      },
-      {
-        title: 'Key visual',
-        text: [
-          'A monoline still life inside a tall arch: a blazer on a hanger, a framed mountain print, a plant, a cup of coffee and a laptop on a desk. Resting among them is an old, tired pair of glasses, the only thing drawn in brick red. The eye lands exactly where the upgrade hasn’t happened yet.',
-          'The brief asked for hand-drawn work. With ELUNO’s agreement, the final visual is a digitally assisted vector illustration. My part was the concept, the composition, the palette, the single-accent rule and the iterations.',
-        ],
-        images: [
-          { src: eluno('Part A — Illustration Key Visual', 'Conceptualisation.png'), half: true, caption: 'Composition sketch, with the glasses marked as the focal point' },
-          { src: eluno('Part A — Illustration Key Visual', 'ELUNO_keyvisual 1.png'), half: true, caption: 'Final key visual, 1080 × 1350' },
-        ],
-      },
-      {
-        title: 'Packaging',
-        text: [
-          'Edition 01, “Kora”, is a sleeve-and-tray box for a limited drop of 500, holding a glasses case. The pattern comes from Kasuti, the counted-stitch hand embroidery of Karnataka, to root the edition in Bengaluru. Every stitch is counted and placed one at a time, the way ELUNO fits every frame.',
-          'Hidden in the pattern on top of the sleeve is exactly one pair of glasses, a nod to El Uno, The One.',
-          'From the outside it is a cream sleeve, with the stitch pattern on top and the edition story and number on the back. Slide the tray out and its brick-red back wall reads “Now, this.” Lift the case, and the base points you back to the sleeve to find the hidden pair of glasses.',
-        ],
-        images: [
-          { src: eluno('Part B — Packaging', 'ELUNO_sleeve_artwork 2.png'), caption: 'Outer sleeve dieline, 251 × 166 mm flat, 350 gsm textured cream board' },
-          { src: eluno('Part B — Packaging', 'ELUNO_tray_artwork 1.png'), caption: 'Inner tray dieline, printed on both sides' },
-        ],
-      },
-      {
-        title: 'Store facade',
-        text: [
-          'An A0 artwork for the store window. The portrait sits behind blurred glass, with one clear, tilted strip across the eyes where everything is sharp. It feels like looking through the wrong lenses until one part comes into focus.',
-          'Large condensed type carries the line “Precisely see. Be seen distinctly.” It stops people walking past without shouting.',
-        ],
-        images: [
-          { src: eluno('Part C — Retail Store Art', 'retail-store-art 2.png'), caption: 'Warm colourway' },
-          { src: eluno('Part C — Retail Store Art', 'retail-store-art 1.png'), caption: 'Cool colourway' },
-        ],
-      },
-      {
-        title: 'Instagram carousel',
-        text: [
-          'Four slides that move from the usual compromise to ELUNO’s considered way. Portraits are turned into two-colour risograph-style halftone, and only the glasses are drawn as fine, crisp line work. Small optician-style notes point at the details, so each slide is worth stopping on.',
-        ],
-        images: [
-          { src: eluno('Part D — Social Media Carousel', 'ELUNO_carousel_01.png'), half: true, caption: '01 · The compromise' },
-          { src: eluno('Part D — Social Media Carousel', 'ELUNO_carousel_02.png'), half: true, caption: '02 · The one thing left' },
-          { src: eluno('Part D — Social Media Carousel', 'ELUNO_carousel_03.png'), half: true, caption: '03 · What better looks like' },
-          { src: eluno('Part D — Social Media Carousel', 'ELUNO_carousel_04.png'), half: true, caption: '04 · Considered around you' },
-        ],
-      },
-    ],
-  },
-  {
     slug: 'sod',
     brand: 'SØD',
     title: 'Brand identity',
     page: 'brand',
     cover: 'assets/visuals/sod/cover.png',
-    intro: 'A playful identity for a contemporary fashion label with a lollipop in its name. Made for an Instagram design challenge: a concept, not client work.',
+    intro: 'A playful identity for a contemporary fashion label with a lollipop in its name. Made for an Instagram design challenge.',
     link: '',
     facts: [
       { label: 'Type', value: 'Brand identity concept' },
@@ -469,6 +378,88 @@ window.PROJECTS = [
         text: [
           'Made for an Instagram design challenge and submitted to @designerbriefs and @anmarkk. The mockups are edited from stock photos, and the winter poster’s layout is based on a reference poster shared on Pinterest by @Chaebiely2k.',
           'Fonts: Whimsy Pops by Blankids Studio, and Marhey by Nur Syamsi and Bustanul Arifin.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'eluno',
+    brand: 'Kora by ELUNO',
+    title: 'Brand campaign concept',
+    heading: 'ELUNO campaign and packaging project',
+    page: 'brand',
+    cover: eluno('Part B — Packaging', 'ELUNO_edition01_pattern 1.png'),  // the Edition 01 stitch pattern: big image at the top of the project page
+    intro: 'A four-day brand campaign concept for ELUNO, a premium eyewear brand in Bengaluru: a key visual, limited-edition packaging, store facade art and an Instagram carousel.',
+    link: '',
+    card: {
+      facts: [
+        { label: 'Type', value: 'Brand campaign concept' },
+        { label: 'Timeline', value: 'Four days' },
+        { label: 'Scope', value: 'Key visual, packaging, store facade, Instagram carousel' },
+      ],
+      logo: 'assets/work/eluno-kora/kora_thumbnail.png',
+      photos: [{ src: 'assets/work/eluno-kora/card-dieline.png', at: 'left' }, 'assets/work/eluno-kora/card-store.png'],
+    },
+    sections: [
+      {
+        title: 'Overview',
+        text: [
+          'ELUNO comes from “El Uno”, meaning “The One”. The brand brings together distinctive frames, a careful eye exam, accurate fitting and personal styling, at fair prices.',
+          'The brief asked for a campaign called “You Have Upgraded Everything Else”: the moment someone realises their eyewear should finally reflect who they have become. It had to feel premium, warm and precise; editorial, not cartoon.',
+        ],
+      },
+      {
+        title: 'The idea',
+        text: [
+          '“The one thing left.” You have upgraded your wardrobe, your workspace, your coffee and your travel. Your glasses are the one thing that hasn’t caught up.',
+          'Every piece tells this idea in its own way, with one rule running through all of them: a single accent colour always marks the most important thing, usually the glasses.',
+        ],
+        quote: { text: 'You have upgraded everything else.', by: 'Campaign line' },
+      },
+      {
+        title: 'Key visual',
+        text: [
+          'A monoline still life inside a tall arch: a blazer on a hanger, a framed mountain print, a plant, a cup of coffee and a laptop on a desk. Resting among them is an old, tired pair of glasses, the only thing drawn in brick red. The eye lands exactly where the upgrade hasn’t happened yet.',
+          'The brief asked for hand-drawn work. With ELUNO’s agreement, the final visual is a digitally assisted vector illustration. My part was the concept, the composition, the palette, the single-accent rule and the iterations.',
+        ],
+        images: [
+          { src: eluno('Part A — Illustration Key Visual', 'Conceptualisation.png'), half: true, caption: 'Composition sketch, with the glasses marked as the focal point' },
+          { src: eluno('Part A — Illustration Key Visual', 'ELUNO_keyvisual 1.png'), half: true, caption: 'Final key visual, 1080 × 1350' },
+        ],
+      },
+      {
+        title: 'Packaging',
+        text: [
+          'Edition 01, “Kora”, is a sleeve-and-tray box for a limited drop of 500, holding a glasses case. The pattern comes from Kasuti, the counted-stitch hand embroidery of Karnataka, to root the edition in Bengaluru. Every stitch is counted and placed one at a time, the way ELUNO fits every frame.',
+          'Hidden in the pattern on top of the sleeve is exactly one pair of glasses, a nod to El Uno, The One.',
+          'From the outside it is a cream sleeve, with the stitch pattern on top and the edition story and number on the back. Slide the tray out and its brick-red back wall reads “Now, this.” Lift the case, and the base points you back to the sleeve to find the hidden pair of glasses.',
+        ],
+        images: [
+          { src: eluno('Part B — Packaging', 'ELUNO_sleeve_artwork 2.png'), caption: 'Outer sleeve dieline, 251 × 166 mm flat, 350 gsm textured cream board' },
+          { src: eluno('Part B — Packaging', 'ELUNO_tray_artwork 1.png'), caption: 'Inner tray dieline, printed on both sides' },
+        ],
+      },
+      {
+        title: 'Store facade',
+        text: [
+          'An A0 artwork for the store window. The portrait sits behind blurred glass, with one clear, tilted strip across the eyes where everything is sharp. It feels like looking through the wrong lenses until one part comes into focus.',
+          'Large condensed type carries the line “Precisely see. Be seen distinctly.” It stops people walking past without shouting.',
+        ],
+        images: [
+          { src: eluno('Part C — Retail Store Art', 'retail-store-art 2.png'), caption: 'Warm colourway' },
+          { src: eluno('Part C — Retail Store Art', 'retail-store-art 1.png'), caption: 'Cool colourway' },
+        ],
+      },
+      {
+        title: 'Instagram carousel',
+        text: [
+          'Four slides that move from the usual compromise to ELUNO’s considered way. Portraits are turned into two-colour risograph-style halftone, and only the glasses are drawn as fine, crisp line work. Small optician-style notes point at the details, so each slide is worth stopping on.',
+        ],
+        images: [
+          { src: eluno('Part D — Social Media Carousel', 'ELUNO_carousel_01.png'), half: true, caption: '01 · The compromise' },
+          { src: eluno('Part D — Social Media Carousel', 'ELUNO_carousel_02.png'), half: true, caption: '02 · The one thing left' },
+          { src: eluno('Part D — Social Media Carousel', 'ELUNO_carousel_03.png'), half: true, caption: '03 · What better looks like' },
+          { src: eluno('Part D — Social Media Carousel', 'ELUNO_carousel_04.png'), half: true, caption: '04 · Considered around you' },
         ],
       },
     ],

@@ -317,10 +317,19 @@ main { min-width: 0; position: relative; }
 /* phones and upright tablets: the text first, then the pictures across the full width */
 @media (max-width: 640px), (max-width: 1200px) and (orientation: portrait) {
   .proj { grid-template-columns: minmax(0, 1fr); gap: 26px; --fs: clamp(15px, 2.35cqi, 20px); }
-  .proj-text { padding: 0 4px; }
+  /* the button sits to the right of the name; a long name wraps and never squeezes it */
+  .proj-text { padding: 0 4px; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; }
+  .proj-text > * { grid-column: 1 / -1; }
+  .proj-text > .proj-name, .proj-text > .proj-type { grid-column: 1; }
+  .proj-text > .proj-link { grid-column: 2; grid-row: 1 / span 2; align-self: start; margin: -4px 0 0; }
   .proj-intro, .proj-facts { max-width: 60ch; }
-  .proj-facts { margin: 22px 0 24px; gap: 10px; }
+  .proj-facts { margin: 22px 0 0; gap: 10px; }
   .proj-grid { height: 100cqw; gap: 12px; }
+}
+/* phones: the button only says "View" (screen readers still hear the whole label) */
+@media (max-width: 640px), (min-width: 641px) and (max-width: 1200px) and (max-aspect-ratio: 3/5) and (pointer: coarse) {
+  .pl-more { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .proj-link { gap: 8px; padding: 8px 13px 8px 16px; }
 }
 /* upright tablets: the pictures take whatever height the text leaves, so a project still fills one screen */
 @media (min-width: 641px) and (max-width: 1200px) and (orientation: portrait) {
