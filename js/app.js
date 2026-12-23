@@ -307,7 +307,7 @@
           </div>
         </header>
         <div class="shots cs-hero">${hero}</div>
-        ${p.facts && p.facts.length ? `<dl class="p-facts">${p.facts.map((f) => `<div><dt>${esc(f.label)}</dt>${[].concat(f.value).map((v) => `<dd>${esc(v)}</dd>`).join('')}</div>`).join('')}</dl>` : ''}
+        ${p.facts && p.facts.length ? `<dl class="p-facts">${p.facts.map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc([].concat(f.value).join(', '))}</dd></div>`).join('')}</dl>` : ''}
         ${sections}
         ${gallery}
       </article>`;

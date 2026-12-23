@@ -35,9 +35,8 @@ window.SITE = {
          photos: two pictures for the boxes below it
          Pictures fill their box edge to edge; { src, at: 'left' } chooses which part stays in view
    intro: one or two lines next to the title on the case study
-   facts: optional; a row of short facts under the big image, e.g.
-            [{ label: 'Tool', value: 'Figma' }, { label: 'Scope', value: ['Audit', 'Page design'] }]
-            (a list of values shows one per line)
+   facts: optional; a short list under the big image, one fact per line, e.g.
+            [{ label: 'Tool', value: 'Figma' }, { label: 'Scope', value: 'Audit, page design' }]
    sections: the case study, in order. Each section can have any of:
      lead:    'One line that says what the section is about', shown large above the text
      text:    ['paragraph', 'paragraph']
@@ -77,9 +76,9 @@ window.PROJECTS = [
     intro: 'An unofficial, self-initiated redesign of SP3ND, a crypto checkout for everyday stores. Four pages, reworked so the fee, the limits and the privacy promise are clear before anyone pays.',
     link: '',
     facts: [
-      { label: 'Type', value: ['Unofficial concept', 'Self-initiated'] },
-      { label: 'Scope', value: ['Research and audit', 'Visual direction', 'Page design', 'Motion', 'Copywriting'] },
-      { label: 'Pages', value: ['Shop', 'Travel', 'Collect', 'Extension'] },
+      { label: 'Type', value: 'Unofficial concept, self-initiated' },
+      { label: 'Scope', value: 'Research and audit, visual direction, page design, motion, copywriting' },
+      { label: 'Pages', value: 'Shop, Travel, Collect, Extension' },
       { label: 'Tool', value: 'Figma' },
     ],
     card: {
@@ -197,7 +196,7 @@ window.PROJECTS = [
     link: '',
     facts: [
       { label: 'Type', value: 'Open design bounty' },
-      { label: 'Scope', value: ['Landing page design', 'Responsive refinement'] },
+      { label: 'Scope', value: 'Landing page design, responsive refinement' },
       { label: 'Tool', value: 'Figma' },
       { label: 'Copy', value: 'Supplied by Superteam Ukraine' },
     ],
@@ -320,8 +319,8 @@ window.PROJECTS = [
     facts: [
       { label: 'Type', value: 'Brand identity concept' },
       { label: 'Made for', value: 'An Instagram design challenge' },
-      { label: 'Scope', value: ['Logo, colour and type', 'Labels and tags', 'Bags and shop front', 'Posters'] },
-      { label: 'Process', value: ['Vector design', 'Photo mockups'] },
+      { label: 'Scope', value: 'Logo, colour and type, labels and tags, bags and shop front, posters' },
+      { label: 'Process', value: 'Vector design, photo mockups' },
     ],
     card: {
       facts: [
