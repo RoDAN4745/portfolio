@@ -909,6 +909,7 @@
   /* ------------------------------------------------------------------------
      Mini GP: easter egg. Click anywhere around the billboard and car 5 times
      in a row (no more than 2 seconds between clicks) to open the game window.
+     On a touch screen one tap is enough.
      A "Spam click me!!" box follows the pointer over that area. The game itself
      is js/game.js; this part opens the window and passes on the steering:
      A / D, the arrow keys, or holding the left / right side of the screen.
@@ -980,25 +981,26 @@
     };
     // Clicking outside the window (or on ✕) closes it, but not while someone is still
     // spam-clicking from opening it: those clicks are ignored for the first second, and
-    // after that until there's a pause of half a second between clicks.
+    // after that until there's a pause of a second between clicks.
     el.addEventListener('click', (e) => {
       const now = performance.now(), gap = now - lastClick;
       lastClick = now;
       const onClose = !!e.target.closest('.g-close, .g-done');
       if (e.target !== el && !onClose) return;
-      if (now - openedAt < 1000 || (gap < 500 && !onClose) || (mini.busy && !onClose)) return;
+      if (now - openedAt < 1000 || (gap < 1000 && !onClose) || (mini.busy && !onClose)) return;
       api.close();
     });
 
     // count clicks anywhere in the pit-lane zone; each one revs the car forward
     const zone = $('.side-foot'), car = $('.car', zone), tip = $('#tip');
-    let clicks = 0, last = 0;
+    let clicks = 0, last = 0, finger = false;
+    zone.addEventListener('pointerdown', (e) => { finger = e.pointerType !== 'mouse'; });
     zone.addEventListener('click', () => {
       const now = performance.now();
       clicks = now - last < 2000 ? clicks + 1 : 1;
       last = now;
       car.classList.remove('rev'); void car.offsetWidth; car.classList.add('rev');
-      if (clicks >= CLICKS_TO_OPEN) { clicks = 0; hideTip(); api.open(); }
+      if (finger || clicks >= CLICKS_TO_OPEN) { clicks = 0; hideTip(); api.open(); }
     });
     // clicking "Your time" on the timing board opens the game straight away (one click, no spamming)
     $('#yourTime').addEventListener('click', (e) => { e.stopPropagation(); clicks = 0; hideTip(); api.open(); });

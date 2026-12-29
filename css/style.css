@@ -159,6 +159,7 @@ body.sb-collapsed .shell { grid-template-columns: 0 minmax(0, 1fr); }
 .side-foot {
   position: relative; isolation: isolate; margin-top: auto; padding-top: 24px;
   cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation; /* quick taps count as taps, not as a double-tap zoom */
 }
 .side-foot::before { content: ''; position: absolute; inset: 0 -18px -18px; z-index: -1; }
 
