@@ -406,7 +406,7 @@ main { min-width: 0; position: relative; }
 .shot-play.playing .i-pause { display: inline; }
 .shot-play.playing { opacity: 0; }
 .shot.is-video:hover .shot-play.playing, .shot-play.playing:focus-visible { opacity: 1; }
-.shot figcaption { font-size: 13px; color: var(--muted); padding: 9px 6px 3px; }
+.shot figcaption { font-size: 13px; color: var(--muted); padding: 9px 6px 3px; text-align: center; text-wrap: balance; }
 
 /* case study sections */
 .cs-hero { margin-bottom: 14px; }
