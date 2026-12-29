@@ -82,21 +82,6 @@ window.MiniGP = (() => {
     return { pts: out, n: N, gap: total / N, length: total };
   })();
 
-  /* ---------- the camera: which way it faces at every point of the track ----------
-     It follows the general direction of the road, averaged over a long stretch around the car, not the
-     car's nose. So it never swings with the steering, and it turns gently through a corner. */
-  const VIEW_BACK = 500, VIEW_AHEAD = 1300; // how long that stretch is; longer = calmer
-  const facing = (() => {
-    const { pts, n, gap } = track, all = [pts[0].h];
-    for (let i = 1; i < 3 * n; i++) all.push(all[i - 1] + wrap(pts[i % n].h - pts[(i - 1) % n].h));
-    const back = Math.round(VIEW_BACK / gap / 2), ahead = Math.round(VIEW_AHEAD / gap / 2);
-    const smooth = (list) => {
-      const sum = [0]; list.forEach((v) => sum.push(sum[sum.length - 1] + v));
-      return list.map((_, i) => { const a = Math.max(0, i - back), b = Math.min(list.length - 1, i + ahead); return (sum[b + 1] - sum[a]) / (b - a + 1); });
-    };
-    return smooth(smooth(all)).slice(n, 2 * n);
-  })();
-
   /* ---------- the car ---------- */
   const START_BACK = 46;   // the car waits with its nose just behind the line
   function newCar() {
@@ -253,7 +238,7 @@ window.MiniGP = (() => {
     const hold = (id, side) => { const h = holds.find((x) => x.id === id); if (h) h.side = side; else holds.push({ id, side }); lit(); };
     const letGo = (id) => { holds = id === undefined ? [] : holds.filter((x) => x.id !== id); lit(); };
 
-    const closeUp = () => Math.min(W / 740, H / 920) * 1.1;
+    const closeUp = () => Math.min(W / 690, H / 920) * 1.1;
     let room = { w: 1, h: 1 }; // the space the text box leaves free, for showing the whole track
     function measure() {
       const r = canvas.getBoundingClientRect(), b = panel.getBoundingClientRect(), d = W / r.width;
@@ -367,13 +352,12 @@ window.MiniGP = (() => {
       const close = state === 'lights' || state === 'race' || (state === 'done' && performance.now() - since < 650);
       view = clamp(view + (close ? dt / 1.5 : -dt / 1.1), 0, 1);
       const m = view * view * (3 - 2 * view);
-      if (state === 'race') turnCam += wrap(facing[c.i] - turnCam) * Math.min(1, dt * 4 * Math.min(1, c.v / 300));
+      turnCam += wrap(c.h - turnCam) * Math.min(1, dt * 7.5); // the camera turns with the car
       const edge = WALL * 2 + 110, far = Math.min(room.w / (area.w + edge), room.h / (area.h + edge));
+      pace = state === 'race' ? c.v : pace * (1 - Math.min(1, dt * 2.5)); // eases back in once the car has finished
       const near = closeUp() * (1 - .17 * pace / TOP); // pulls back a little as the car gets faster, to show more road ahead
       const s = m === 1 ? near : far * (near / far) ** m, mix = (a, b) => a + (b - a) * m;
-      pace += ((state === 'race' ? c.v : 0) - pace) * Math.min(1, dt * 2.5);
-      const lean = wrap(c.h - turnCam); // the car turns on screen, so keep the room in front of its nose
-      const ax = mix(room.w / 2, W / 2 - Math.sin(lean) * W * .18), ay = mix(room.h / 2, H / 2 + Math.cos(lean) * H * .27);
+      const ax = mix(room.w / 2, W / 2), ay = mix(room.h / 2, H * .77);
       const cx = mix(area.x + area.w / 2, c.x), cy = mix(area.y + area.h / 2, c.y);
       const shake = car.off && state === 'race' && !calm.matches ? Math.min(1, car.v / 260) * s * 4 : 0;
 
