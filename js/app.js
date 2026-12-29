@@ -917,7 +917,7 @@
   const game = (() => {
     const el = $('#game'), win = $('.g-win', el), closeBtn = $('.g-close', el);
     const keys = Object.fromEntries($$('.g-keys kbd', el).map((k) => [k.dataset.k, k]));
-    const mini = MiniGP.mount($('.g-screen', el), { onLap: showYourTime });
+    const mini = MiniGP.mount(win, { onLap: showYourTime });
     let back = null, openedAt = 0, lastClick = 0;
     const press = (e, on) => {
       const side = { a: 'a', arrowleft: 'a', d: 'd', arrowright: 'd' }[e.key.toLowerCase()];
@@ -928,8 +928,12 @@
     };
     const onKeyUp = (e) => press(e, false);
     const release = () => { Object.values(keys).forEach((k) => k.classList.remove('on')); mini.letGo(); };
-    // fingers (or the mouse): which half of the window is being held
-    const point = (e) => { const r = win.getBoundingClientRect(); mini.hold(e.pointerId, e.clientX < r.left + r.width / 2 ? -1 : 1); };
+    // fingers (or the mouse): the pad under them, or else which half of the window is being held
+    const point = (e) => {
+      const at = document.elementFromPoint(e.clientX, e.clientY), pad = at && at.closest('.g-side'), r = win.getBoundingClientRect();
+      const left = pad ? pad.classList.contains('left') : e.clientX < r.left + r.width / 2;
+      mini.hold(e.pointerId, left ? -1 : 1);
+    };
     const fingers = new Set();
     el.addEventListener('pointerdown', (e) => {
       if (!mini.busy || e.button || e.target.closest('button')) return;

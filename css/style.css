@@ -615,61 +615,54 @@ body[data-page="visuals"] main { height: calc(100vh - var(--top)); height: calc(
 .g-close:active { transform: translate(2px, 2px); box-shadow: none; }
 .g-close:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
-/* the "screen" the game draws itself in (js/game.js); data-state is ready, lights, race or done */
-.g-screen {
-  position: relative; margin: 14px; height: 480px; /* for browsers that don't know dvh */
-  height: clamp(260px, calc(100dvh / var(--phone, 1) - 176px), 760px); overflow: hidden;
-  background: #2E7A3A; color: #F9F9F9; border: 2px solid var(--ink);
+.g-win {
+  /* what the title bar, the strip under the track and the margins need; the track gets the rest of the height */
+  --rest: 232px;
 }
 .game { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; touch-action: none; }
+
+/* lap clock, in the title bar so it never covers the track */
+.g-hud { display: flex; align-items: baseline; gap: 12px; margin: 0 14px 0 auto; }
+.g-time { font-weight: 400; font-size: 18px; line-height: 1; color: var(--ink); }
+.g-best { font-size: 10px; line-height: 1; color: var(--ink-2); white-space: nowrap; }
+
+/* the "screen" the game draws itself in (js/game.js). data-state on .g-win is ready, lights, race or done */
+.g-body { padding: 14px; display: grid; gap: 14px; }
+.g-screen {
+  position: relative; aspect-ratio: 1.31; width: 100%; max-height: 460px; /* for browsers that don't know dvh */
+  max-height: max(190px, calc(100dvh / var(--phone, 1) - var(--rest))); overflow: hidden;
+  background: #2E7A3A; color: #F9F9F9; border: 2px solid var(--ink);
+}
 .g-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
-/* lap clock (top left) and the little map (top right) */
-.g-hud {
-  position: absolute; left: 10px; top: 10px; display: grid; gap: 3px; min-width: 92px; padding: 7px 10px 8px;
-  background: var(--ink); transition: opacity .3s;
-}
-.g-time { font-weight: 400; font-size: 18px; line-height: 1; }
-.g-best { font-size: 9px; line-height: 1; color: var(--gold); white-space: nowrap; }
-.g-map { position: absolute; right: 10px; top: 10px; height: 70px; width: auto; overflow: visible; filter: drop-shadow(0 2px 0 rgba(38, 28, 22, .45)); transition: opacity .3s; }
-.g-map path { fill: #F9F9F9; stroke: var(--ink); stroke-width: 150; stroke-linejoin: round; }
-.g-map circle { fill: var(--gold); stroke: #F9F9F9; stroke-width: 34; }
-
-/* five red lights; they go out and the lap starts */
+/* five red lights in the middle of the track; they go out and the lap starts */
 .g-lights {
-  position: absolute; left: 50%; top: 22%; display: flex; gap: 7px; padding: 9px 11px; background: var(--ink);
-  transform: translateX(-50%); opacity: 0; transition: opacity .25s;
+  position: absolute; left: var(--mid-x, 60%); top: var(--mid-y, 46%); display: flex; gap: 7px; padding: 9px 11px; background: var(--ink);
+  transform: translate(-50%, -50%); opacity: 0; transition: opacity .25s;
 }
 .g-lights i { width: 17px; height: 17px; border-radius: 50%; background: #4A3D34; }
 .g-lights i.on { background: #E5392B; box-shadow: 0 0 12px rgba(229, 57, 43, .8); }
-.g-screen[data-state="lights"] .g-lights { opacity: 1; }
-.g-flash { position: absolute; left: 0; right: 0; top: 24%; text-align: center; font-size: 26px; line-height: 1; text-shadow: 0 3px 0 var(--ink), 3px 0 0 var(--ink), -3px 0 0 var(--ink), 0 -3px 0 var(--ink); pointer-events: none; }
-
-/* where to hold on a touch screen */
-.g-side {
-  position: absolute; bottom: 14px; display: none; place-items: center; width: 54px; height: 54px;
-  background: rgba(38, 28, 22, .5); border: 2px solid rgba(249, 249, 249, .55); opacity: 0; transition: opacity .3s, background .1s, color .1s;
+[data-state="lights"] .g-lights { opacity: 1; }
+.g-flash {
+  position: absolute; left: var(--mid-x, 60%); top: var(--mid-y, 46%); transform: translate(-50%, -50%);
+  font-size: 24px; line-height: 1; color: var(--ink); white-space: nowrap; pointer-events: none;
 }
-.g-side svg { width: 28px; height: 28px; }
-.g-side.left { left: 12px; } .g-side.right { right: 12px; }
-.g-side.on { background: var(--gold); border-color: var(--ink); color: var(--ink); }
-.g-screen[data-state="lights"] .g-side, .g-screen[data-state="race"] .g-side { opacity: 1; }
 
-/* the box beside the track before and after a lap */
-.g-panel {
-  position: absolute; right: 22px; top: 50%; width: min(48%, 310px); padding: 18px; transform: translateY(-50%);
-  background: #F9F9F9; color: var(--ink); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
-  transition: opacity .3s, visibility 0s .3s; opacity: 0; visibility: hidden;
-}
-.g-screen[data-state="ready"] .g-panel, .g-screen[data-state="done"] .g-panel { opacity: 1; visibility: visible; transition: opacity .3s; }
-.g-screen[data-state="done"] .g-panel { transition: opacity .35s .75s, visibility 0s .75s; }
-.g-screen[data-state="ready"] :is(.g-hud, .g-map), .g-screen[data-state="done"] :is(.g-hud, .g-map) { opacity: 0; }
-.g-screen[data-state="done"] :is(.g-hud, .g-map) { transition-delay: .6s; }
-.g-panel b { display: block; font-weight: 400; font-size: 20px; line-height: 1.1; }
-.g-panel b.big { font-size: 30px; }
-.g-panel p { margin: 8px 0 0; font: 13.5px/1.45 var(--sans); letter-spacing: 0; color: var(--ink-2); }
-.g-screen[data-state="done"] .g-how, .g-panel .for-touch { display: none; }
-.g-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+/* the strip under the track: both layers share the same place, so the window never changes size */
+.g-deck { display: grid; align-items: center; }
+.g-panel, .g-drive { grid-area: 1 / 1; transition: opacity .25s, visibility 0s .25s; }
+[data-state="ready"] .g-drive, [data-state="done"] .g-drive, [data-state="lights"] .g-panel, [data-state="race"] .g-panel { opacity: 0; visibility: hidden; }
+[data-state="ready"] .g-panel, [data-state="lights"] .g-drive, [data-state="race"] .g-drive { transition: opacity .25s; }
+[data-state="done"] .g-panel { transition: opacity .3s .35s, visibility 0s .35s; }
+
+.g-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; min-height: 78px; padding: 0 4px; color: var(--ink); }
+.g-text { flex: 1 1 250px; }
+.g-panel b { display: block; font-weight: 400; font-size: 18px; line-height: 1.1; }
+.g-panel b.big { font-size: 28px; }
+.g-panel p { margin: 6px 0 0; font: 13.5px/1.4 var(--sans); letter-spacing: 0; color: var(--ink-2); }
+.g-panel .g-how { margin-top: 2px; }
+[data-state="done"] .g-how, .for-touch { display: none; }
+.g-btns { display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 3px; }
 .g-btn {
   padding: 9px 14px 10px; font-size: 13px; line-height: 1; color: var(--ink); background: #FFFFFF;
   border: 2px solid var(--ink); box-shadow: 0 3px 0 var(--ink); transition: transform .08s, box-shadow .08s, background .15s;
@@ -678,46 +671,49 @@ body[data-page="visuals"] main { height: calc(100vh - var(--top)); height: calc(
 .g-btn:hover { background: #F0C75E; }
 .g-btn:active { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); }
 .g-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-.g-screen:not([data-state="done"]) .g-done { display: none; }
-
-/* unless the window is very wide (js/game.js adds .stack): the track on top, the box below it */
-.g-screen.stack .g-panel { left: 12px; right: 14px; top: auto; bottom: 14px; width: auto; transform: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
-.g-screen.stack .g-text { flex: 1 1 250px; }
-.g-screen.stack .g-btns { margin-top: 0; }
+.g-win:not([data-state="done"]) .g-done { display: none; }
 
 /* controls: A and D keycaps that press down with the real keys */
-.g-foot { display: flex; align-items: center; gap: 14px; padding: 0 16px 14px; }
-.g-keys { display: flex; gap: 4px; flex: none; }
+.g-drive { display: flex; align-items: center; gap: 14px; padding: 0 4px; }
+.g-keys { display: flex; gap: 6px; flex: none; }
 .g-keys kbd {
-  display: grid; place-items: center; width: 26px; height: 26px;
-  font: 400 12px/1 'Silkscreen', var(--sans); color: var(--ink);
-  background: #FFFFFF; border: 2px solid var(--ink); box-shadow: 0 3px 0 var(--ink);
+  display: grid; place-items: center; width: 44px; height: 44px;
+  font: 400 17px/1 'Silkscreen', var(--sans); color: var(--ink);
+  background: #FFFFFF; border: 2px solid var(--ink); box-shadow: 0 4px 0 var(--ink);
   transition: transform .08s, box-shadow .08s, background .12s;
 }
-.g-keys kbd.on { background: var(--gold); transform: translateY(3px); box-shadow: 0 0 0 var(--ink); }
-.g-legend { font-size: 10px; color: var(--ink-2); }
+.g-keys kbd.on { background: var(--gold); transform: translateY(4px); box-shadow: 0 0 0 var(--ink); }
+.g-legend { font-size: 11px; color: var(--ink-2); }
 .g-esc { margin-left: auto; font-size: 10px; color: var(--muted); white-space: nowrap; }
 
-/* touch screens: no keycaps, more room for the track */
+/* touch screens: two big pads instead of the keycaps (anywhere on that half of the screen works) */
 @media (hover: none) and (pointer: coarse) {
-  .g-foot, .g-panel .for-keys { display: none; }
-  .g-panel .for-touch { display: block; }
-  .g-side { display: grid; }
   .game { background: rgba(249, 249, 249, .95); backdrop-filter: none; -webkit-backdrop-filter: none; } /* no blur behind it: smoother on phones */
-  .g-screen { height: clamp(240px, calc(100dvh / var(--phone, 1) - 120px), 720px); }
+  .for-keys { display: none; }
+  .for-touch { display: block; }
+  .g-drive { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-self: stretch; align-items: stretch; padding: 0; }
+  .g-side { display: grid; place-items: center; min-height: 84px; color: var(--ink); background: #FFFFFF; border: 2px solid var(--ink); box-shadow: 0 4px 0 var(--ink); margin-bottom: 4px; transition: transform .08s, box-shadow .08s, background .1s; }
+  .g-side svg { width: 38px; height: 38px; }
+  .g-side.on { background: var(--gold); transform: translateY(4px); box-shadow: 0 0 0 var(--ink); }
 }
 @media (max-width: 560px), (min-width: 641px) and (max-width: 1200px) and (max-aspect-ratio: 3/5) and (pointer: coarse) {
   .game { padding: 12px; }
-  .g-screen { margin: 10px; }
-  .g-esc { display: none; }
+  .g-win { --rest: 290px; }
+  .g-body { padding: 10px; gap: 12px; }
+  .g-title { font-size: 12px; }
+  .g-hud { gap: 9px; margin-right: 12px; }
+  .g-time { font-size: 16px; }
+  .g-best { font-size: 9px; }
+  .g-lights { gap: 5px; padding: 7px 8px; }
+  .g-lights i { width: 13px; height: 13px; }
+  .g-flash { font-size: 18px; }
 }
-/* a phone held sideways */
+/* a phone held sideways: the strip sits beside the track */
 @media (max-height: 460px) {
   .game { padding: 6px; }
+  .g-win { --rest: 78px; }
   .g-bar { padding: 3px 8px 3px 12px; }
-  .g-screen { margin: 6px; height: calc(100dvh - 70px); }
-  .g-foot { display: none; }
-  .g-panel { padding: 12px 14px; right: 12px; }
+  .g-body { grid-template-columns: minmax(0, 1fr) 236px; padding: 8px; gap: 12px; }
 }
 
 /* ==========================================================================

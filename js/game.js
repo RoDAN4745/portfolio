@@ -1,6 +1,6 @@
 /* ==========================================================================
    Mini GP: the hidden driving game (the window around it is opened by js/app.js)
-   One lap of a short circuit, seen from above.
+   One lap of a short circuit, seen from above. The view never moves: the whole track is always in the frame.
    The car speeds up by itself; the player only steers left and right.
    Turning costs speed and so does the grass, so the smoothest line is the fastest.
    ========================================================================== */
@@ -192,11 +192,11 @@ window.MiniGP = (() => {
     g.restore();
   }
 
-  function drawCar(g, c) {
+  function drawCar(g, c, big) {
     const box = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
     const poly = (col, ...p) => { g.fillStyle = col; g.beginPath(); p.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x, y)); g.closePath(); g.fill(); };
     g.save();
-    g.translate(c.x, c.y); g.rotate(c.h); g.scale(1.12, 1.12);
+    g.translate(c.x, c.y); g.rotate(c.h); g.scale(1.12 * big, 1.12 * big);
     g.globalAlpha = .16; box(-34, -13, 66, 32, '#000'); g.globalAlpha = 1;
     [-1, 1].forEach((s) => {
       box(-27, s * 16 - 5.5, 18, 11, COL.tyre); box(-22, s * 16 - 5.5, 2.4, 11, COL.gold);
@@ -217,19 +217,19 @@ window.MiniGP = (() => {
   /* ---------- the game inside its window ---------- */
   function mount(root, { onLap }) {
     const q = (s) => root.querySelector(s);
-    const canvas = q('.g-canvas'), g = canvas.getContext('2d'), panel = q('.g-panel'), lights = [...root.querySelectorAll('.g-lights i')];
-    const timeEl = q('.g-time'), bestEl = q('.g-best'), flash = q('.g-flash'), dot = q('.g-map circle'), arrows = { '-1': q('.g-side.left'), 1: q('.g-side.right') };
-    const calm = matchMedia('(prefers-reduced-motion: reduce)');
-    // the little map
-    const map = q('.g-map'), xs = track.pts.map((p) => p.x), ys = track.pts.map((p) => p.y);
+    const canvas = q('.g-canvas'), g = canvas.getContext('2d'), lights = [...root.querySelectorAll('.g-lights i')];
+    const timeEl = q('.g-time'), bestEl = q('.g-best'), flash = q('.g-flash'), arrows = { '-1': q('.g-side.left'), 1: q('.g-side.right') };
+    const xs = track.pts.map((p) => p.x), ys = track.pts.map((p) => p.y);
     const area = { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
-    map.setAttribute('viewBox', [area.x - 110, area.y - 110, area.w + 220, area.h + 220].map(Math.round).join(' '));
-    q('.g-map path').setAttribute('d', track.pts.filter((_, i) => i % 3 === 0).map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(0)} ${p.y.toFixed(0)}`).join('') + 'Z');
+    const EDGE = WALL * 2 + 64;                        // room around the road for the grass and the tyre wall
+    const MIDDLE = [385 * SIZE, 205 * SIZE];           // the empty space inside the track, for the lights and "Go!"
 
-    let state = 'idle', raf = 0, last = 0, spare = 0, wait = 0, since = 0;
-    let car = api.newCar(), was = car, view = 0, turnCam = -Math.PI / 2, shown = best();
-    let dust = [], trail = [], W = 0, H = 0, wrongFor = 0, stopping = null, pace = 0;
-    const SPARE = WALL + 30, LEFT = area.x - SPARE, ABOVE = area.y - SPARE, baked = document.createElement('canvas'); let bakedAt = 0, still = false;
+    let state = 'idle', raf = 0, last = 0, spare = 0, wait = 0, since = 0, still = false;
+    let car = api.newCar(), was = car, shown = best();
+    let dust = [], trail = [], W = 0, H = 0, wrongFor = 0, stopping = null;
+    // the view: how big the track is drawn, where its corner sits, how big the car is, and the finished picture of it all
+    let scale = 1, left = 0, above = 0, carSize = 1.5;
+    const picture = document.createElement('canvas');
 
     /* steering: whatever was pressed last wins, so changing sides quickly always works */
     let holds = [];
@@ -238,25 +238,22 @@ window.MiniGP = (() => {
     const hold = (id, side) => { const h = holds.find((x) => x.id === id); if (h) h.side = side; else holds.push({ id, side }); lit(); };
     const letGo = (id) => { holds = id === undefined ? [] : holds.filter((x) => x.id !== id); lit(); };
 
-    const closeUp = () => Math.min(W / 690, H / 920) * 1.1;
-    let room = { w: 1, h: 1 }; // the space the text box leaves free, for showing the whole track
-    function measure() {
-      const r = canvas.getBoundingClientRect(), b = panel.getBoundingClientRect(), d = W / r.width;
-      room = root.classList.contains('stack') ? { w: W, h: (b.top - r.top) * d } : { w: (b.left - r.left) * d, h: H };
-    }
-    function bake() {
-      const s = closeUp();
-      if (s === bakedAt || !W) return;
-      baked.width = Math.ceil((area.w + SPARE * 2) * s); baked.height = Math.ceil((area.h + SPARE * 2) * s);
-      const b = baked.getContext('2d'); b.scale(s, s); b.translate(-LEFT, -ABOVE); drawTrack(b);
-      bakedAt = s;
-    }
+    // fits the whole track into the frame and draws it once; after that only the car moves
     function size() {
       const r = canvas.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
       if (!r.width) return;
-      W = canvas.width = Math.round(r.width * d); H = canvas.height = Math.round(r.height * d);
-      root.classList.toggle('stack', H > W * .62); // the text box goes below the track, or beside it when the window is very wide
-      measure();
+      W = canvas.width = picture.width = Math.round(r.width * d); H = canvas.height = picture.height = Math.round(r.height * d);
+      scale = Math.min(W / (area.w + EDGE), H / (area.h + EDGE));
+      left = W / 2 - (area.x + area.w / 2) * scale; above = H / 2 - (area.y + area.h / 2) * scale;
+      carSize = clamp(34 * d / (82 * scale), 1.6, 2.3); // on small screens the car is drawn a little bigger, so it's easy to see
+      const b = picture.getContext('2d');
+      b.fillStyle = COL.grass; b.fillRect(0, 0, W, H);
+      b.setTransform(scale, 0, 0, scale, left, above);
+      b.fillStyle = COL.mown;
+      for (let y = -3900; y < 6500; y += 260) b.fillRect(-4500, y, 13000, 130);
+      drawTrack(b);
+      root.style.setProperty('--mid-x', `${((left + MIDDLE[0] * scale) / W * 100).toFixed(2)}%`);
+      root.style.setProperty('--mid-y', `${((above + MIDDLE[1] * scale) / H * 100).toFixed(2)}%`);
       still = false;
     }
 
@@ -268,18 +265,17 @@ window.MiniGP = (() => {
     function say(title, text, go, big) {
       q('.g-panel b').textContent = title; q('.g-panel b').classList.toggle('big', !!big);
       q('.g-panel p').textContent = text; q('.g-go').textContent = go;
-      measure();
     }
     function ready() {
-      car = was = api.newCar(); dust = []; trail = []; view = 0; turnCam = car.h; stopping = null;
+      car = was = api.newCar(); dust = []; trail = []; stopping = null;
       lights.forEach((l) => l.classList.remove('on'));
       hud(); set('ready');
       say('One lap', 'The car speeds up by itself, all you do is steer.', 'Start');
     }
     function start() {
       if (!['ready', 'done'].includes(state) || performance.now() - since < 500) return;
-      car = was = api.newCar(); dust = []; trail = []; turnCam = car.h; spare = 0; wait = 0; wrongFor = 0; stopping = null;
-      letGo(); hud(); bake(); set('lights');
+      car = was = api.newCar(); dust = []; trail = []; spare = 0; wait = 0; wrongFor = 0; stopping = null;
+      letGo(); hud(); set('lights');
     }
     function finish() {
       const ms = Math.round(car.t * 1000), before = best() || shown, first = !before, faster = first || ms < before;
@@ -297,8 +293,6 @@ window.MiniGP = (() => {
     function hud() {
       timeEl.textContent = car.done ? format(car.t * 1000) : format(Math.floor(car.t * 10) * 100).slice(0, -2);
       bestEl.textContent = shown ? `Best ${format(shown)}` : 'No time yet';
-      const p = track.pts[car.i];
-      dot.setAttribute('cx', p.x.toFixed(0)); dot.setAttribute('cy', p.y.toFixed(0));
     }
 
     function brake(dt) {
@@ -339,43 +333,23 @@ window.MiniGP = (() => {
       }
       if (state === 'race') { move(dt); if (!car.done) hud(); } else if (stopping) brake(dt);
       fade(dt);
-      const quiet = (state === 'ready' || state === 'done') && view === 0 && !dust.length && !stopping;
+      const quiet = (state === 'ready' || state === 'done') && !dust.length && !stopping;
       if (quiet && still) return;
-      draw(dt); still = quiet;
+      draw(); still = quiet;
     }
 
-    function draw(dt) {
+    function draw() {
       if (!W) { size(); if (!W) return; }
       const f = state === 'race' ? clamp(spare / STEP, 0, 1) : 1; // smooth between two steps
       const c = { ...car, x: was.x + (car.x - was.x) * f, y: was.y + (car.y - was.y) * f, h: was.h + wrap(car.h - was.h) * f };
-      // the camera: the whole track before and after the lap, behind the car during it
-      const close = state === 'lights' || state === 'race' || (state === 'done' && performance.now() - since < 650);
-      view = clamp(view + (close ? dt / 1.5 : -dt / 1.1), 0, 1);
-      const m = view * view * (3 - 2 * view);
-      turnCam += wrap(c.h - turnCam) * Math.min(1, dt * 7.5); // the camera turns with the car
-      const edge = WALL * 2 + 110, far = Math.min(room.w / (area.w + edge), room.h / (area.h + edge));
-      pace = state === 'race' ? c.v : pace * (1 - Math.min(1, dt * 2.5)); // eases back in once the car has finished
-      const near = closeUp() * (1 - .17 * pace / TOP); // pulls back a little as the car gets faster, to show more road ahead
-      const s = m === 1 ? near : far * (near / far) ** m, mix = (a, b) => a + (b - a) * m;
-      const ax = mix(room.w / 2, W / 2), ay = mix(room.h / 2, H * .77);
-      const cx = mix(area.x + area.w / 2, c.x), cy = mix(area.y + area.h / 2, c.y);
-      const shake = car.off && state === 'race' && !calm.matches ? Math.min(1, car.v / 260) * s * 4 : 0;
-
       g.setTransform(1, 0, 0, 1, 0, 0);
-      g.fillStyle = COL.grass; g.fillRect(0, 0, W, H);
-      g.translate(ax + (Math.random() - .5) * shake, ay + (Math.random() - .5) * shake);
-      g.scale(s, s); g.rotate(-wrap(turnCam + Math.PI / 2) * m); g.translate(-cx, -cy);
-      g.fillStyle = COL.mown;
-      for (let y = -3900; y < 6500; y += 260) g.fillRect(-4500, y, 13000, 130);
-      // during the lap the track is one ready-made picture, which keeps slower phones smooth
-      if (m === 1 && bakedAt === closeUp()) g.drawImage(baked, LEFT, ABOVE, baked.width / bakedAt, baked.height / bakedAt);
-      else drawTrack(g);
-
+      g.drawImage(picture, 0, 0);
+      g.setTransform(scale, 0, 0, scale, left, above);
       if (state === 'done' && trail.length > 1) { // the line you just drove
-        g.globalAlpha = 1 - m; g.strokeStyle = COL.gold; g.lineWidth = 16; g.beginPath(); trail.forEach((t, i) => g[i ? 'lineTo' : 'moveTo'](t[0], t[1])); g.stroke(); g.globalAlpha = 1;
+        g.strokeStyle = COL.gold; g.lineWidth = 14; g.lineJoin = 'round'; g.beginPath(); trail.forEach((t, i) => g[i ? 'lineTo' : 'moveTo'](t[0], t[1])); g.stroke();
       }
       dust.forEach((d) => { g.globalAlpha = d.life * .5; g.fillStyle = '#CDBFA6'; g.beginPath(); g.arc(d.x, d.y, d.r, 0, 7); g.fill(); }); g.globalAlpha = 1;
-      if (m < 1) { g.save(); g.translate(c.x, c.y); const up = 1 + (1 - m) * 1.1; g.scale(up, up); g.translate(-c.x, -c.y); drawCar(g, c); g.restore(); } else drawCar(g, c);
+      drawCar(g, c, carSize);
     }
 
     q('.g-go').addEventListener('click', start);
@@ -385,7 +359,13 @@ window.MiniGP = (() => {
       get state() { return state; },
       // true during the lap and just after it, so a thumb near the edge can't close the window
       get busy() { return state === 'lights' || state === 'race' || (state === 'done' && performance.now() - since < 1200); },
-      open() { size(); shown = best() || shown; ready(); last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); },
+      open() {
+        const deck = q('.g-deck'); deck.style.minHeight = '';
+        shown = best() || shown; ready();
+        deck.style.minHeight = `${deck.offsetHeight}px`; // so the window keeps its height when the text gets shorter
+        size(); last = performance.now();
+        cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
+      },
       stop() { cancelAnimationFrame(raf); raf = 0; letGo(); state = 'idle'; },
       start, hold, letGo,
     };

@@ -21,12 +21,12 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The ak logo beside the name Aditya Kaushik, Designer: Making pretty things even prettier">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" href="assets/favicon.png?v=118">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=118">
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=119">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=119">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=118">
+  <link rel="stylesheet" href="css/style.css?v=119">
 </head>
 <body data-page="work">
 
@@ -79,7 +79,7 @@
             <div class="speed"><i></i><i></i><i></i><i></i></div>
             <div class="car-wrap">
               <div class="car">
-                <img src="assets/car.webp?v=118" alt="" width="150" height="34">
+                <img src="assets/car.webp?v=119" alt="" width="150" height="34">
                 <i class="wheel"></i><i class="wheel wheel-front"></i>
               </div>
             </div>
@@ -113,42 +113,46 @@
   <!-- Mini GP: click "Your time" on the timing board, or the car area 5 times in a row -->
   <div class="tip pixel" id="tip" role="tooltip" aria-hidden="true">Spam click me!!</div>
   <div class="game" id="game" role="dialog" aria-modal="true" aria-labelledby="gameTitle" aria-hidden="true">
-    <div class="g-win pixel" tabindex="-1">
+    <div class="g-win pixel" data-state="ready" tabindex="-1">
       <div class="g-bar">
         <span class="g-title" id="gameTitle">Mini GP</span>
+        <div class="g-hud" aria-hidden="true"><b class="g-time">0:00.0</b><span class="g-best"></span></div>
         <button class="g-close" aria-label="Close">
           <svg width="12" height="12" viewBox="0 0 6 6" shape-rendering="crispEdges" fill="currentColor"><path d="M0 0h1v1H0zM5 0h1v1H5zM1 1h1v1H1zM4 1h1v1H4zM2 2h2v2H2zM1 4h1v1H1zM4 4h1v1H4zM0 5h1v1H0zM5 5h1v1H5z"/></svg>
         </button>
       </div>
-      <!-- the game draws itself in here: js/game.js -->
-      <div class="g-screen" data-state="ready">
-        <canvas class="g-canvas" aria-hidden="true"></canvas>
-        <div class="g-hud" aria-hidden="true"><b class="g-time">0:00.0</b><span class="g-best"></span></div>
-        <svg class="g-map" aria-hidden="true"><path/><circle r="135"/></svg>
-        <div class="g-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="g-flash" aria-hidden="true"></div>
-        <span class="g-side left" aria-hidden="true"><svg viewBox="0 0 7 7" shape-rendering="crispEdges" fill="currentColor"><path d="M4 0h1v7H4zM3 1h1v5H3zM2 2h1v3H2zM1 3h1v1H1z"/></svg></span>
-        <span class="g-side right" aria-hidden="true"><svg viewBox="0 0 7 7" shape-rendering="crispEdges" fill="currentColor"><path d="M2 0h1v7H2zM3 1h1v5H3zM4 2h1v3H4zM5 3h1v1H5z"/></svg></span>
-        <div class="g-panel">
-          <div class="g-text">
-            <div class="g-say" aria-live="polite"><b></b><p></p></div>
-            <p class="g-how for-touch">Hold the left side of the screen to go left and the right side to go right.</p>
-            <p class="g-how for-keys">Steer with A and D or the left and right arrow keys.</p>
-          </div>
-          <div class="g-btns"><button class="g-btn g-go" type="button">Start</button><button class="g-btn g-done" type="button">Done</button></div>
+      <div class="g-body">
+        <!-- the game draws itself in here: js/game.js -->
+        <div class="g-screen">
+          <canvas class="g-canvas" aria-hidden="true"></canvas>
+          <div class="g-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="g-flash" aria-hidden="true"></div>
         </div>
-      </div>
-      <div class="g-foot">
-        <div class="g-keys" aria-hidden="true"><kbd data-k="a">A</kbd><kbd data-k="d">D</kbd></div>
-        <span class="g-legend">Steer left and right</span>
-        <span class="g-esc">Esc to close</span>
+        <!-- under the track: text and buttons before and after a lap, the controls during it -->
+        <div class="g-deck">
+          <div class="g-panel">
+            <div class="g-text">
+              <div class="g-say" aria-live="polite"><b></b><p></p></div>
+              <p class="g-how for-touch">Hold the left side of the screen to turn left and the right side to turn right.</p>
+              <p class="g-how for-keys">Turn with A and D or the left and right arrow keys.</p>
+            </div>
+            <div class="g-btns"><button class="g-btn g-go" type="button">Start</button><button class="g-btn g-done" type="button">Done</button></div>
+          </div>
+          <div class="g-drive" aria-hidden="true">
+            <div class="g-keys for-keys"><kbd data-k="a">A</kbd><kbd data-k="d">D</kbd></div>
+            <span class="g-legend for-keys">Turn left and right</span>
+            <span class="g-esc for-keys">Esc to close</span>
+            <span class="g-side left for-touch"><svg viewBox="0 0 7 7" shape-rendering="crispEdges" fill="currentColor"><path d="M4 0h1v7H4zM3 1h1v5H3zM2 2h1v3H2zM1 3h1v1H1z"/></svg></span>
+            <span class="g-side right for-touch"><svg viewBox="0 0 7 7" shape-rendering="crispEdges" fill="currentColor"><path d="M2 0h1v7H2zM3 1h1v5H3zM4 2h1v3H4zM5 3h1v1H5z"/></svg></span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <script src="js/data.js?v=118"></script>
-  <script src="js/media.js?v=118"></script>
-  <script src="js/game.js?v=118"></script>
-  <script src="js/app.js?v=118"></script>
+  <script src="js/data.js?v=119"></script>
+  <script src="js/media.js?v=119"></script>
+  <script src="js/game.js?v=119"></script>
+  <script src="js/app.js?v=119"></script>
 </body>
 </html>
