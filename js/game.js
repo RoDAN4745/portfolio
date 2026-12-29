@@ -82,6 +82,21 @@ window.MiniGP = (() => {
     return { pts: out, n: N, gap: total / N, length: total };
   })();
 
+  /* ---------- the camera: which way it faces at every point of the track ----------
+     It follows the general direction of the road, averaged over a long stretch around the car, not the
+     car's nose. So it never swings with the steering, and it turns gently through a corner. */
+  const VIEW_BACK = 500, VIEW_AHEAD = 1300; // how long that stretch is; longer = calmer
+  const facing = (() => {
+    const { pts, n, gap } = track, all = [pts[0].h];
+    for (let i = 1; i < 3 * n; i++) all.push(all[i - 1] + wrap(pts[i % n].h - pts[(i - 1) % n].h));
+    const back = Math.round(VIEW_BACK / gap / 2), ahead = Math.round(VIEW_AHEAD / gap / 2);
+    const smooth = (list) => {
+      const sum = [0]; list.forEach((v) => sum.push(sum[sum.length - 1] + v));
+      return list.map((_, i) => { const a = Math.max(0, i - back), b = Math.min(list.length - 1, i + ahead); return (sum[b + 1] - sum[a]) / (b - a + 1); });
+    };
+    return smooth(smooth(all)).slice(n, 2 * n);
+  })();
+
   /* ---------- the car ---------- */
   const START_BACK = 46;   // the car waits with its nose just behind the line
   function newCar() {
@@ -167,21 +182,16 @@ window.MiniGP = (() => {
   const tile = document.createElement('canvas'); tile.width = tile.height = 56;
   { const t = tile.getContext('2d'); t.fillStyle = COL.paper; t.fillRect(0, 0, 56, 56); t.fillStyle = COL.dot; t.beginPath(); t.arc(28, 28, 4, 0, 7); t.fill(); }
 
-  // everything that never moves: tyre walls, the paper, kerbs, road, arrows and the start line
+  // everything that never moves: the tyre wall, the paper, kerbs, road and the start line
   function drawTrack(g) {
     g.lineJoin = 'round'; g.lineCap = 'butt';
-    const wall = () => {
-      g.lineWidth = WALL * 2 + 44; g.strokeStyle = COL.ink; g.stroke(shapes.road);
-      g.setLineDash([26, 26]); g.lineWidth = WALL * 2 + 40; g.strokeStyle = COL.gold; g.stroke(shapes.road); g.setLineDash([]);
-    };
-    wall();
+    // the tyre wall around the outside
+    g.lineWidth = WALL * 2 + 44; g.strokeStyle = COL.ink; g.stroke(shapes.road);
+    g.setLineDash([26, 26]); g.lineWidth = WALL * 2 + 40; g.strokeStyle = COL.gold; g.stroke(shapes.road); g.setLineDash([]);
     g.lineWidth = WALL * 2 + 18; g.strokeStyle = COL.grass; g.stroke(shapes.road);
-    // inside the circuit: dotted paper, with the site's initials
+    // the middle: plain dotted paper
     g.save(); g.clip(shapes.road);
     g.fillStyle = g.createPattern(tile, 'repeat'); g.fillRect(0, 0, 640 * SIZE, 480 * SIZE);
-    wall();
-    g.lineWidth = WALL * 2 + 18; g.strokeStyle = COL.paper; g.stroke(shapes.road);
-    g.fillStyle = COL.ink; g.font = "600 270px 'Bricolage Grotesque', sans-serif"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('ak', 329 * SIZE, 203 * SIZE);
     g.restore();
 
     g.lineWidth = ROAD + 22; g.strokeStyle = COL.line; g.stroke(shapes.kerbs);
@@ -233,7 +243,7 @@ window.MiniGP = (() => {
 
     let state = 'idle', raf = 0, last = 0, spare = 0, wait = 0, since = 0;
     let car = api.newCar(), was = car, view = 0, turnCam = -Math.PI / 2, shown = best();
-    let dust = [], trail = [], W = 0, H = 0, wrongFor = 0;
+    let dust = [], trail = [], W = 0, H = 0, wrongFor = 0, stopping = null, pace = 0;
     const SPARE = WALL + 30, LEFT = area.x - SPARE, ABOVE = area.y - SPARE, baked = document.createElement('canvas'); let bakedAt = 0, still = false;
 
     /* steering: whatever was pressed last wins, so changing sides quickly always works */
@@ -243,7 +253,7 @@ window.MiniGP = (() => {
     const hold = (id, side) => { const h = holds.find((x) => x.id === id); if (h) h.side = side; else holds.push({ id, side }); lit(); };
     const letGo = (id) => { holds = id === undefined ? [] : holds.filter((x) => x.id !== id); lit(); };
 
-    const closeUp = () => Math.min(W / 690, H / 920) * 1.1;
+    const closeUp = () => Math.min(W / 740, H / 920) * 1.1;
     let room = { w: 1, h: 1 }; // the space the text box leaves free, for showing the whole track
     function measure() {
       const r = canvas.getBoundingClientRect(), b = panel.getBoundingClientRect(), d = W / r.width;
@@ -276,19 +286,23 @@ window.MiniGP = (() => {
       measure();
     }
     function ready() {
-      car = was = api.newCar(); dust = []; trail = []; view = 0; turnCam = car.h;
+      car = was = api.newCar(); dust = []; trail = []; view = 0; turnCam = car.h; stopping = null;
       lights.forEach((l) => l.classList.remove('on'));
       hud(); set('ready');
       say('One lap', 'The car speeds up by itself, all you do is steer.', 'Start');
     }
     function start() {
       if (!['ready', 'done'].includes(state) || performance.now() - since < 500) return;
-      car = was = api.newCar(); dust = []; trail = []; turnCam = car.h; spare = 0; wait = 0; wrongFor = 0;
+      car = was = api.newCar(); dust = []; trail = []; turnCam = car.h; spare = 0; wait = 0; wrongFor = 0; stopping = null;
       letGo(); hud(); bake(); set('lights');
     }
     function finish() {
       const ms = Math.round(car.t * 1000), before = best() || shown, first = !before, faster = first || ms < before;
       if (faster) { save(ms); shown = ms; }
+      // brake in a straight line and stop on the finish line
+      const p = track.pts[0], side = clamp((car.y - p.y) * Math.cos(p.h) - (car.x - p.x) * Math.sin(p.h), 24 - ROAD / 2, ROAD / 2 - 24);
+      stopping = { t: 0, time: clamp(START_BACK * 3 / Math.max(1, car.v), .3, .8), x: car.x, y: car.y, h: car.h, steer: car.steer,
+        toX: p.x - Math.sin(p.h) * side, toY: p.y + Math.cos(p.h) * side, turn: wrap(p.h - car.h) };
       set('done'); hud();
       const gap = (Math.abs(ms - before) / 1000).toFixed(3);
       say(format(ms), first ? 'Your time is on the timing board now.' : faster ? `${gap} faster than before. The timing board has your new time.`
@@ -302,21 +316,30 @@ window.MiniGP = (() => {
       dot.setAttribute('cx', p.x.toFixed(0)); dot.setAttribute('cy', p.y.toFixed(0));
     }
 
+    function brake(dt) {
+      const b = stopping; b.t = Math.min(1, b.t + dt / b.time);
+      const e = 1 - (1 - b.t) ** 3; // starts at the car's speed and eases to a stop
+      car.x = b.x + (b.toX - b.x) * e; car.y = b.y + (b.toY - b.y) * e; car.h = b.h + b.turn * e; car.steer = b.steer * (1 - e);
+      was = { x: car.x, y: car.y, h: car.h };
+      if (b.t === 1) { car.v = 0; stopping = null; }
+    }
+
+    function fade(dt) { // the dust thins out
+      dust.forEach((d) => { d.life -= dt * 1.7; d.r += dt * 22; }); dust = dust.filter((d) => d.life > 0);
+    }
+
     function move(dt) {
       spare += dt;
       while (spare >= STEP) {
         spare -= STEP;
         was = { x: car.x, y: car.y, h: car.h };
-        const over = car.done, k = car.t;
-        api.step(car, over ? 0 : turn());
-        if (over) { car.t = k; car.v *= 1 - STEP * 3; }         // after the line the car rolls to a stop
-        else if (car.done) finish();
+        api.step(car, turn());
+        if (car.done) { finish(); break; }
         // dust when it leaves the road
         const back = (s) => [car.x - Math.cos(car.h) * 22 - Math.sin(car.h) * 17 * s, car.y - Math.sin(car.h) * 22 + Math.cos(car.h) * 17 * s];
         if (car.off && car.v > 60 && Math.random() < .3 && dust.length < 50) { const b = back(Math.random() < .5 ? -1 : 1); dust.push({ x: b[0], y: b[1], r: 5 + Math.random() * 6, life: 1 }); }
       }
       if (!car.done && (!trail.length || Math.hypot(car.x - trail[trail.length - 1][0], car.y - trail[trail.length - 1][1]) > 12)) trail.push([car.x, car.y]);
-      dust.forEach((d) => { d.life -= dt * 1.7; d.r += dt * 22; }); dust = dust.filter((d) => d.life > 0);
       wrongFor = car.wrong && !car.done ? wrongFor + dt : 0;
       if (state === 'race') flash.textContent = wrongFor > .7 ? 'Wrong way' : car.t < .7 ? 'Go!' : '';
     }
@@ -329,25 +352,28 @@ window.MiniGP = (() => {
         lights.forEach((l, i) => l.classList.toggle('on', wait > .5 + i * .38 && wait < 2.75));
         if (wait >= 2.75) { set('race'); spare = 0; }
       }
-      if (state === 'race' || (state === 'done' && car.v > 2)) { move(dt); if (!car.done) hud(); }
-      const quiet = (state === 'ready' || state === 'done') && view === 0 && !dust.length && car.v <= 2;
+      if (state === 'race') { move(dt); if (!car.done) hud(); } else if (stopping) brake(dt);
+      fade(dt);
+      const quiet = (state === 'ready' || state === 'done') && view === 0 && !dust.length && !stopping;
       if (quiet && still) return;
       draw(dt); still = quiet;
     }
 
     function draw(dt) {
       if (!W) { size(); if (!W) return; }
-      const f = car.v > 2 ? clamp(spare / STEP, 0, 1) : 1; // smooth between two steps
+      const f = state === 'race' ? clamp(spare / STEP, 0, 1) : 1; // smooth between two steps
       const c = { ...car, x: was.x + (car.x - was.x) * f, y: was.y + (car.y - was.y) * f, h: was.h + wrap(car.h - was.h) * f };
       // the camera: the whole track before and after the lap, behind the car during it
       const close = state === 'lights' || state === 'race' || (state === 'done' && performance.now() - since < 650);
       view = clamp(view + (close ? dt / 1.5 : -dt / 1.1), 0, 1);
       const m = view * view * (3 - 2 * view);
-      turnCam += wrap(c.h - turnCam) * Math.min(1, dt * 7.5);
+      if (state === 'race') turnCam += wrap(facing[c.i] - turnCam) * Math.min(1, dt * 4 * Math.min(1, c.v / 300));
       const edge = WALL * 2 + 110, far = Math.min(room.w / (area.w + edge), room.h / (area.h + edge));
-      const near = closeUp() * (1 - .17 * c.v / TOP); // pulls back a little as the car gets faster, to show more road ahead
+      const near = closeUp() * (1 - .17 * pace / TOP); // pulls back a little as the car gets faster, to show more road ahead
       const s = m === 1 ? near : far * (near / far) ** m, mix = (a, b) => a + (b - a) * m;
-      const ax = mix(room.w / 2, W / 2), ay = mix(room.h / 2, H * .77);
+      pace += ((state === 'race' ? c.v : 0) - pace) * Math.min(1, dt * 2.5);
+      const lean = wrap(c.h - turnCam); // the car turns on screen, so keep the room in front of its nose
+      const ax = mix(room.w / 2, W / 2 - Math.sin(lean) * W * .18), ay = mix(room.h / 2, H / 2 + Math.cos(lean) * H * .27);
       const cx = mix(area.x + area.w / 2, c.x), cy = mix(area.y + area.h / 2, c.y);
       const shake = car.off && state === 'race' && !calm.matches ? Math.min(1, car.v / 260) * s * 4 : 0;
 
