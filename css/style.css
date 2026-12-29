@@ -631,9 +631,9 @@ body[data-page="visuals"] main { height: calc(100vh - var(--top)); height: calc(
 }
 .g-time { font-weight: 400; font-size: 18px; line-height: 1; }
 .g-best { font-size: 9px; line-height: 1; color: var(--gold); white-space: nowrap; }
-.g-map { position: absolute; right: 10px; top: 10px; height: 78px; width: auto; overflow: visible; filter: drop-shadow(0 2px 0 rgba(38, 28, 22, .45)); transition: opacity .3s; }
-.g-map path { fill: #F9F9F9; stroke: var(--ink); stroke-width: 120; stroke-linejoin: round; }
-.g-map circle { fill: var(--gold); stroke: #F9F9F9; stroke-width: 26; }
+.g-map { position: absolute; right: 10px; top: 10px; height: 70px; width: auto; overflow: visible; filter: drop-shadow(0 2px 0 rgba(38, 28, 22, .45)); transition: opacity .3s; }
+.g-map path { fill: #F9F9F9; stroke: var(--ink); stroke-width: 150; stroke-linejoin: round; }
+.g-map circle { fill: var(--gold); stroke: #F9F9F9; stroke-width: 34; }
 
 /* five red lights; they go out and the lap starts */
 .g-lights {
@@ -680,8 +680,10 @@ body[data-page="visuals"] main { height: calc(100vh - var(--top)); height: calc(
 .g-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .g-screen:not([data-state="done"]) .g-done { display: none; }
 
-/* tall windows (js/game.js adds .stack): the track on top, the box below it */
-.g-screen.stack .g-panel { left: 12px; right: 12px; top: auto; bottom: 14px; width: auto; transform: none; }
+/* unless the window is very wide (js/game.js adds .stack): the track on top, the box below it */
+.g-screen.stack .g-panel { left: 12px; right: 14px; top: auto; bottom: 14px; width: auto; transform: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
+.g-screen.stack .g-text { flex: 1 1 250px; }
+.g-screen.stack .g-btns { margin-top: 0; }
 
 /* controls: A and D keycaps that press down with the real keys */
 .g-foot { display: flex; align-items: center; gap: 14px; padding: 0 16px 14px; }

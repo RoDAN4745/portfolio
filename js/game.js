@@ -1,6 +1,6 @@
 /* ==========================================================================
    Mini GP: the hidden driving game (the window around it is opened by js/app.js)
-   One lap of a circuit shaped like a mouse cursor, seen from above.
+   One lap of a short circuit, seen from above.
    The car speeds up by itself; the player only steers left and right.
    Turning costs speed and so does the grass, so the smoothest line is the fastest.
    ========================================================================== */
@@ -8,27 +8,36 @@ window.MiniGP = (() => {
   'use strict';
 
   /* ---------- the numbers that decide how it feels ---------- */
-  const ROAD = 150;        // width of the road
-  const WALL = 142;        // how far from the middle of the road the tyre wall is
-  const TOP = 375;         // top speed on a straight
-  const TURN = 2.5;        // how quickly the car turns
+  const ROAD = 176;        // width of the road
+  const WALL = 156;        // how far from the middle of the road the tyre wall is
+  const TOP = 660;         // top speed on a straight
+  const PULL = 1.2;        // how hard it speeds up
+  const TURN = 3;          // how quickly the car turns
   const HELP = 1.5;        // on straights, how quickly the car lines itself up again once you let go
   const SCRUB = .34;       // share of the speed lost in a long, full turn
-  const GRASS = 175;       // top speed on the grass
+  const GRASS = 270;       // top speed on the grass
   const GRIP = 8.5;        // lower = the car slides more
   const STEP = 1 / 120;    // the car moves in fixed steps, so every screen gives the same lap time
 
-  /* ---------- the circuit: corners of the cursor as [x, y, radius], in driving order ---------- */
+  /* ---------- the circuit, traced from a sketch: corners as [x, y, radius], in driving order ---------- */
+  const SIZE = 5.6;        // makes the whole circuit bigger or smaller
   const CORNERS = [
-    [0, 1610, 118],     // bottom left, back onto the main straight
-    [0, 0, 112],        // the tip
-    [1190, 1176, 122],  // right-hand point
-    [716, 1176, 118],   // notch before the tail
-    [902, 1706, 122],   // tail
-    [598, 1814, 122],   // tail
-    [414, 1270, 112],   // notch after the tail
-  ];
-  const START_Y = 1010;    // where the start line crosses the main straight
+    [260, 78, 27],      // end of the main straight
+    [362, 161, 90],     // down into the dip
+    [428, 161, 38],     // and up again
+    [474, 99, 38],      // over the top
+    [541, 129, 58],
+    [529, 292, 28],     // bottom right
+    [475, 292, 48],
+    [440, 246, 40],     // along the inside
+    [394, 246, 48],
+    [337, 340, 72],     // the long bend at the bottom
+    [225, 364, 110],
+    [150, 346, 33],     // round the far left
+    [150, 286, 32],
+    [260, 286, 26],     // back onto the main straight
+  ].map((c) => c.map((v) => v * SIZE));
+  const START = [260 * SIZE, 236 * SIZE]; // where the start line crosses the main straight
   const GAP = 6;           // distance between two points of the track
 
   const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -50,10 +59,10 @@ window.MiniGP = (() => {
       const len = Math.abs(c.turn) * c.r, k = Math.ceil(len / 2);
       for (let j = 0; j < k; j++) {
         const h = c.a + c.turn * j / k;
-        raw.push([c.mid[0] + Math.sin(h) * c.r * c.side, c.mid[1] - Math.cos(h) * c.r * c.side, c.side]);
+        raw.push([c.mid[0] + Math.sin(h) * c.r * c.side, c.mid[1] - Math.cos(h) * c.r * c.side, c.side, c.r]);
       }
       const q = arcs[(i + 1) % n].from, d = Math.hypot(q[0] - c.to[0], q[1] - c.to[1]), m = Math.ceil(d / 2);
-      for (let j = 0; j < m; j++) raw.push([c.to[0] + (q[0] - c.to[0]) * j / m, c.to[1] + (q[1] - c.to[1]) * j / m, 0]);
+      for (let j = 0; j < m; j++) raw.push([c.to[0] + (q[0] - c.to[0]) * j / m, c.to[1] + (q[1] - c.to[1]) * j / m, 0, 0]);
     });
     let total = 0;
     const at = raw.map((p, i) => { const q = raw[(i + 1) % raw.length], s = total; total += Math.hypot(q[0] - p[0], q[1] - p[1]); return s; });
@@ -62,11 +71,12 @@ window.MiniGP = (() => {
       const s = i * total / N;
       while (j < raw.length - 1 && at[j + 1] <= s) j++;
       const p = raw[j], q = raw[(j + 1) % raw.length], t = (s - at[j]) / (Math.hypot(q[0] - p[0], q[1] - p[1]) || 1);
-      pts.push({ x: p[0] + (q[0] - p[0]) * t, y: p[1] + (q[1] - p[1]) * t, bend: p[2] });
+      pts.push({ x: p[0] + (q[0] - p[0]) * t, y: p[1] + (q[1] - p[1]) * t, bend: p[2], r: p[3] });
     }
     // start counting at the start line, on the way up the main straight
+    const far = (p) => Math.hypot(p.x - START[0], p.y - START[1]);
     let first = 0;
-    pts.forEach((p, i) => { if (Math.abs(p.x) < 1 && Math.abs(p.y - START_Y) < Math.abs(pts[first].y - START_Y) + (Math.abs(pts[first].x) < 1 ? 0 : 1e6)) first = i; });
+    pts.forEach((p, k) => { if (far(p) < far(pts[first])) first = k; });
     const out = [...pts.slice(first), ...pts.slice(0, first)];
     out.forEach((p, i) => { const q = out[(i + 1) % N], o = out[(i + N - 1) % N]; p.h = Math.atan2(q.y - o.y, q.x - o.x); });
     return { pts: out, n: N, gap: total / N, length: total };
@@ -85,7 +95,7 @@ window.MiniGP = (() => {
     const dt = STEP, { pts, n, gap } = track;
     c.steer += (turn - c.steer) * Math.min(1, dt * 11);
     const top = (c.off ? GRASS : TOP) * (1 - SCRUB * Math.abs(c.steer));
-    c.v += (top - c.v) * dt * (c.v < top ? 1.05 : c.off ? 3.6 : 1.7);
+    c.v += (top - c.v) * dt * (c.v < top ? PULL : c.off ? 3.6 : 1.7);
     c.h += c.steer * TURN * Math.min(1, c.v / 130) * dt;
     const road = pts[c.i], tilt = wrap(road.h - c.h);
     if (!turn && !road.bend && Math.abs(tilt) < .7) c.h += tilt * dt * HELP;
@@ -108,7 +118,7 @@ window.MiniGP = (() => {
     c.wall = dist > WALL;
     if (c.wall) { // the tyre wall stops the car sideways and turns its nose back along the road
       c.x = p.x + dx / dist * WALL; c.y = p.y + dy / dist * WALL;
-      c.v = Math.min(c.v, 120);
+      c.v = Math.min(c.v, 200);
       const back = wrap(p.h - c.h) * dt * 3; c.h += back; c.way += back * 2;
     }
     c.wrong = Math.cos(c.way - p.h) < -.3 && c.v > 40;
@@ -131,7 +141,7 @@ window.MiniGP = (() => {
   };
 
   /* ---------- the visitor's best lap, kept in their own browser ---------- */
-  const KEY = 'mini-gp-best';
+  const KEY = 'mini-gp-best-2'; // a new name whenever the track or the speed changes, so times stay comparable
   const best = () => {
     try { const t = Math.round(+localStorage.getItem(KEY)); return t > 5000 && t < 6e5 ? t : 0; } catch { return 0; }
   };
@@ -143,26 +153,17 @@ window.MiniGP = (() => {
     ink: '#261C16', gold: '#D9A52B', red: '#CF3B2E', body: '#E7B545', green: '#0B5A12', dark: '#083F0D', tyre: '#15110E',
   };
   const shapes = (() => {
-    const { pts, n } = track, road = new Path2D(), kerbs = new Path2D(), arrows = new Path2D();
+    const { pts, n } = track, road = new Path2D(), kerbs = new Path2D();
     pts.forEach((p, i) => road[i ? 'lineTo' : 'moveTo'](p.x, p.y));
     road.closePath();
-    // red and white kerbs, only around the corners
-    const near = (i) => [-5, 0, 5].some((k) => pts[(i + k + n) % n].bend);
+    // red and white kerbs, only around the tighter corners
+    const tight = (p) => p.bend && p.r < 330;
+    const near = (i) => [-6, 0, 6].some((k) => tight(pts[(i + k + n) % n]));
     for (let i = 0; i < n; i++) if (near(i)) kerbs[near((i + n - 1) % n) && i ? 'lineTo' : 'moveTo'](pts[i].x, pts[i].y);
-    // three arrows painted on the road before every corner, pointing the way it turns
-    for (let i = 0; i < n; i++) {
-      const b = pts[(i + 1) % n].bend;
-      if (!b || pts[i].bend) continue;
-      [40, 29, 18].forEach((back) => {
-        const p = pts[(i - back + n) % n], c = Math.cos(p.h), s = Math.sin(p.h);
-        const at = (f, r, go) => arrows[go](p.x + c * f - s * r * b, p.y + s * f + c * r * b);
-        at(16, -14, 'moveTo'); at(0, 8, 'lineTo'); at(-16, -14, 'lineTo');
-      });
-    }
-    return { road, kerbs, arrows };
+    return { road, kerbs };
   })();
 
-  // dotted paper for the inside of the cursor, like a design canvas
+  // dotted paper for the middle of the circuit, like a design canvas
   const tile = document.createElement('canvas'); tile.width = tile.height = 56;
   { const t = tile.getContext('2d'); t.fillStyle = COL.paper; t.fillRect(0, 0, 56, 56); t.fillStyle = COL.dot; t.beginPath(); t.arc(28, 28, 4, 0, 7); t.fill(); }
 
@@ -175,19 +176,18 @@ window.MiniGP = (() => {
     };
     wall();
     g.lineWidth = WALL * 2 + 18; g.strokeStyle = COL.grass; g.stroke(shapes.road);
-    // inside the cursor: dotted paper, with the site's initials
+    // inside the circuit: dotted paper, with the site's initials
     g.save(); g.clip(shapes.road);
-    g.fillStyle = g.createPattern(tile, 'repeat'); g.fillRect(-200, -200, 1700, 2300);
+    g.fillStyle = g.createPattern(tile, 'repeat'); g.fillRect(0, 0, 640 * SIZE, 480 * SIZE);
     wall();
     g.lineWidth = WALL * 2 + 18; g.strokeStyle = COL.paper; g.stroke(shapes.road);
-    g.fillStyle = COL.ink; g.font = "600 300px 'Bricolage Grotesque', sans-serif"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('ak', 420, 830);
+    g.fillStyle = COL.ink; g.font = "600 270px 'Bricolage Grotesque', sans-serif"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('ak', 329 * SIZE, 203 * SIZE);
     g.restore();
 
     g.lineWidth = ROAD + 22; g.strokeStyle = COL.line; g.stroke(shapes.kerbs);
     g.setLineDash([24, 24]); g.strokeStyle = COL.red; g.stroke(shapes.kerbs); g.setLineDash([]);
     g.lineWidth = ROAD + 2; g.strokeStyle = COL.line; g.stroke(shapes.road);
     g.lineWidth = ROAD - 8; g.strokeStyle = COL.road; g.stroke(shapes.road);
-    g.lineWidth = 8; g.strokeStyle = 'rgba(249,249,249,.5)'; g.lineJoin = 'miter'; g.stroke(shapes.arrows); g.lineJoin = 'round';
 
     // start line
     const p = track.pts[0], sq = 12, across = Math.floor((ROAD - 8) / sq);
@@ -225,7 +225,7 @@ window.MiniGP = (() => {
     const canvas = q('.g-canvas'), g = canvas.getContext('2d'), panel = q('.g-panel'), lights = [...root.querySelectorAll('.g-lights i')];
     const timeEl = q('.g-time'), bestEl = q('.g-best'), flash = q('.g-flash'), dot = q('.g-map circle'), arrows = { '-1': q('.g-side.left'), 1: q('.g-side.right') };
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
-    // the little map: a cursor, of course
+    // the little map
     const map = q('.g-map'), xs = track.pts.map((p) => p.x), ys = track.pts.map((p) => p.y);
     const area = { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
     map.setAttribute('viewBox', [area.x - 110, area.y - 110, area.w + 220, area.h + 220].map(Math.round).join(' '));
@@ -234,7 +234,7 @@ window.MiniGP = (() => {
     let state = 'idle', raf = 0, last = 0, spare = 0, wait = 0, since = 0;
     let car = api.newCar(), was = car, view = 0, turnCam = -Math.PI / 2, shown = best();
     let marks = [], dust = [], trail = [], W = 0, H = 0, wrongFor = 0;
-    const LEFT = area.x - 170, ABOVE = area.y - 170, baked = document.createElement('canvas'); let bakedAt = 0, still = false;
+    const SPARE = WALL + 30, LEFT = area.x - SPARE, ABOVE = area.y - SPARE, baked = document.createElement('canvas'); let bakedAt = 0, still = false;
 
     /* steering: whatever was pressed last wins, so changing sides quickly always works */
     let holds = [];
@@ -243,12 +243,16 @@ window.MiniGP = (() => {
     const hold = (id, side) => { const h = holds.find((x) => x.id === id); if (h) h.side = side; else holds.push({ id, side }); lit(); };
     const letGo = (id) => { holds = id === undefined ? [] : holds.filter((x) => x.id !== id); lit(); };
 
-    const tall = () => H > W * 1.15;
-    const closeUp = () => Math.min(W / 640, H / 860) * (tall() ? 1.08 : 1.12);
+    const closeUp = () => Math.min(W / 690, H / 920) * 1.1;
+    let room = { w: 1, h: 1 }; // the space the text box leaves free, for showing the whole track
+    function measure() {
+      const r = canvas.getBoundingClientRect(), b = panel.getBoundingClientRect(), d = W / r.width;
+      room = root.classList.contains('stack') ? { w: W, h: (b.top - r.top) * d } : { w: (b.left - r.left) * d, h: H };
+    }
     function bake() {
       const s = closeUp();
       if (s === bakedAt || !W) return;
-      baked.width = Math.ceil((area.w + 340) * s); baked.height = Math.ceil((area.h + 340) * s);
+      baked.width = Math.ceil((area.w + SPARE * 2) * s); baked.height = Math.ceil((area.h + SPARE * 2) * s);
       const b = baked.getContext('2d'); b.scale(s, s); b.translate(-LEFT, -ABOVE); drawTrack(b);
       bakedAt = s;
     }
@@ -256,7 +260,8 @@ window.MiniGP = (() => {
       const r = canvas.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
       if (!r.width) return;
       W = canvas.width = Math.round(r.width * d); H = canvas.height = Math.round(r.height * d);
-      root.classList.toggle('stack', tall()); // the text box goes below the track in tall windows, beside it in wide ones
+      root.classList.toggle('stack', H > W * .62); // the text box goes below the track, or beside it when the window is very wide
+      measure();
       still = false;
     }
 
@@ -268,12 +273,13 @@ window.MiniGP = (() => {
     function say(title, text, go, big) {
       q('.g-panel b').textContent = title; q('.g-panel b').classList.toggle('big', !!big);
       q('.g-panel p').textContent = text; q('.g-go').textContent = go;
+      measure();
     }
     function ready() {
       car = was = api.newCar(); marks = []; dust = []; trail = []; view = 0; turnCam = car.h;
       lights.forEach((l) => l.classList.remove('on'));
       hud(); set('ready');
-      say('Cursor circuit', 'One lap of a track shaped like a mouse cursor. The car speeds up by itself, all you do is steer.', 'Start');
+      say('One lap', 'The car speeds up by itself, all you do is steer.', 'Start');
     }
     function start() {
       if (!['ready', 'done'].includes(state) || performance.now() - since < 500) return;
@@ -303,7 +309,7 @@ window.MiniGP = (() => {
         was = { x: car.x, y: car.y, h: car.h };
         const over = car.done, k = car.t;
         api.step(car, over ? 0 : turn());
-        if (over) { car.t = k; car.v *= 1 - STEP * 1.9; }         // after the line the car rolls to a stop
+        if (over) { car.t = k; car.v *= 1 - STEP * 3; }         // after the line the car rolls to a stop
         else if (car.done) finish();
         // tyre marks when it slides, dust when it leaves the road
         const slide = Math.abs(wrap(car.h - car.way));
@@ -340,22 +346,22 @@ window.MiniGP = (() => {
       const close = state === 'lights' || state === 'race' || (state === 'done' && performance.now() - since < 650);
       view = clamp(view + (close ? dt / 1.5 : -dt / 1.1), 0, 1);
       const m = view * view * (3 - 2 * view);
-      turnCam += wrap(c.h - turnCam) * Math.min(1, dt * 6.5);
-      const far = tall() ? Math.min(W * .86 / (area.w + 320), H * .5 / (area.h + 320)) : Math.min(W * .46 / (area.w + 320), H * .94 / (area.h + 320));
-      const near = closeUp();
+      turnCam += wrap(c.h - turnCam) * Math.min(1, dt * 7.5);
+      const edge = WALL * 2 + 110, far = Math.min(room.w / (area.w + edge), room.h / (area.h + edge));
+      const near = closeUp() * (1 - .17 * c.v / TOP); // pulls back a little as the car gets faster, to show more road ahead
       const s = m === 1 ? near : far * (near / far) ** m, mix = (a, b) => a + (b - a) * m;
-      const ax = mix(tall() ? W / 2 : W * .26, W / 2), ay = mix(tall() ? H * .3 : H / 2, H * .74);
+      const ax = mix(room.w / 2, W / 2), ay = mix(room.h / 2, H * .77);
       const cx = mix(area.x + area.w / 2, c.x), cy = mix(area.y + area.h / 2, c.y);
-      const shake = car.off && state === 'race' && !calm.matches ? Math.min(1, car.v / 150) * s * 3 : 0;
+      const shake = car.off && state === 'race' && !calm.matches ? Math.min(1, car.v / 260) * s * 4 : 0;
 
       g.setTransform(1, 0, 0, 1, 0, 0);
       g.fillStyle = COL.grass; g.fillRect(0, 0, W, H);
       g.translate(ax + (Math.random() - .5) * shake, ay + (Math.random() - .5) * shake);
       g.scale(s, s); g.rotate(-wrap(turnCam + Math.PI / 2) * m); g.translate(-cx, -cy);
       g.fillStyle = COL.mown;
-      for (let y = -2600; y < 4600; y += 260) g.fillRect(-4000, y, 9200, 130);
+      for (let y = -3900; y < 6500; y += 260) g.fillRect(-4500, y, 13000, 130);
       // during the lap the track is one ready-made picture, which keeps slower phones smooth
-      if (m === 1 && s === bakedAt) g.drawImage(baked, LEFT, ABOVE, baked.width / s, baked.height / s);
+      if (m === 1 && bakedAt === closeUp()) g.drawImage(baked, LEFT, ABOVE, baked.width / bakedAt, baked.height / bakedAt);
       else drawTrack(g);
 
       if (marks.length) { g.strokeStyle = 'rgba(0,0,0,.38)'; g.lineWidth = 8; g.beginPath(); marks.forEach((k) => { g.moveTo(k[0], k[1]); g.lineTo(k[2], k[3]); g.moveTo(k[4], k[5]); g.lineTo(k[6], k[7]); }); g.stroke(); }
@@ -379,6 +385,6 @@ window.MiniGP = (() => {
     };
   }
 
-  const api = { track, newCar, step, format, STEP, best, mount };
+  const api = { track, newCar, step, format, STEP, TOP, best, mount };
   return api;
 })();
