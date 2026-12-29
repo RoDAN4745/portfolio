@@ -449,6 +449,14 @@ main { min-width: 0; position: relative; }
 /* image-led sections ("wide" in data.js): the images run across the page under the title and text */
 .cs-sec > .cs-wide { grid-column: 1 / -1; margin-top: -12px; }
 .shots.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* tall phone screens, side by side and small enough to see whole */
+.shots.screens { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.shots.screens.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 570px; }
+.shots.screens.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.shots.screens .shot { grid-column: auto; }
+.cs-body > .cs-source { margin-bottom: 22px; font-size: 15px; }
+.cs-source a { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; transition: text-decoration-color .2s; }
+.cs-source a:hover { text-decoration-color: currentColor; }
 
 /* ==========================================================================
    Visuals: scattered index  <->  scroll stack with minimap
@@ -769,6 +777,12 @@ video.lb-img { background: var(--ink); }
   .brand { flex: none; }
   .shots.cols-3 { grid-template-columns: minmax(0, 1fr); }
   .shots.cols-3 .shot { grid-column: auto; }
+  .shots.screens, .shots.screens.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .shots.screens .shot { padding: 6px; }
+  /* three don't fit side by side: swipe through them, with the next one peeking in */
+  .shots.screens.n3 { grid-template-columns: repeat(3, 64%); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .shots.screens.n3::-webkit-scrollbar { display: none; }
+  .shots.screens.n3 .shot { scroll-snap-align: start; }
 }
 
 /* small phones: tighten the top bar so name, nav and Contact all fit on one line */
@@ -780,7 +794,7 @@ video.lb-img { background: var(--ink); }
   .tb-contact { width: 32px; height: 32px; }
   .work { padding: 14px 12px 24px; }
   .project { padding: 18px 14px 40px; }
-  .shots:not(.cols-3) .shot.half { grid-column: span 2; }
+  .shots:not(.cols-3, .screens) .shot.half { grid-column: span 2; }
   .lb-prev, .lb-next { top: auto; bottom: 14px; }
   /* the mute button moves to the top left, clear of the arrow buttons at the bottom */
   .lb .snd { top: 16px; left: 18px; right: auto; bottom: auto; }

@@ -283,6 +283,88 @@ window.MEDIA = {
   "sw": 1200,
   "v": "3a38f376"
  },
+ "assets/work/samsung-wallet/app-lock-fingerprint.webp": {
+  "src": "assets/optimized/work/samsung-wallet/app-lock-fingerprint.webp?v=909496a8",
+  "w": 900,
+  "h": 2000,
+  "v": "909496a8"
+ },
+ "assets/work/samsung-wallet/app-lock-pin.webp": {
+  "src": "assets/optimized/work/samsung-wallet/app-lock-pin.webp?v=55198110",
+  "w": 900,
+  "h": 2000,
+  "v": "55198110"
+ },
+ "assets/work/samsung-wallet/app-lock-wrong-pin.webp": {
+  "src": "assets/optimized/work/samsung-wallet/app-lock-wrong-pin.webp?v=a2bcea7a",
+  "w": 900,
+  "h": 2000,
+  "v": "a2bcea7a"
+ },
+ "assets/work/samsung-wallet/bills-and-recharges.webp": {
+  "src": "assets/optimized/work/samsung-wallet/bills-and-recharges.webp?v=88c904f5",
+  "w": 900,
+  "h": 2000,
+  "v": "88c904f5"
+ },
+ "assets/work/samsung-wallet/card-lock.png": {
+  "src": "assets/optimized/work/samsung-wallet/card-lock.webp?v=04bf15ee",
+  "w": 900,
+  "h": 783,
+  "v": "04bf15ee"
+ },
+ "assets/work/samsung-wallet/card-logo.png": {
+  "src": "assets/optimized/work/samsung-wallet/card-logo.webp?v=16012181",
+  "w": 2400,
+  "h": 1100,
+  "sm": "assets/optimized/work/samsung-wallet/card-logo-sm.webp?v=16012181",
+  "sw": 1200,
+  "v": "16012181"
+ },
+ "assets/work/samsung-wallet/card-upi.png": {
+  "src": "assets/optimized/work/samsung-wallet/card-upi.webp?v=7838d34b",
+  "w": 960,
+  "h": 835,
+  "v": "7838d34b"
+ },
+ "assets/work/samsung-wallet/cover.png": {
+  "src": "assets/optimized/work/samsung-wallet/cover.webp?v=cb10feec",
+  "w": 2400,
+  "h": 1350,
+  "sm": "assets/optimized/work/samsung-wallet/cover-sm.webp?v=cb10feec",
+  "sw": 1200,
+  "v": "cb10feec"
+ },
+ "assets/work/samsung-wallet/home-after.webp": {
+  "src": "assets/optimized/work/samsung-wallet/home-after.webp?v=6a20f8be",
+  "w": 900,
+  "h": 2000,
+  "v": "6a20f8be"
+ },
+ "assets/work/samsung-wallet/home-before.webp": {
+  "src": "assets/optimized/work/samsung-wallet/home-before.webp?v=468e727d",
+  "w": 900,
+  "h": 2000,
+  "v": "468e727d"
+ },
+ "assets/work/samsung-wallet/my-upi-id.webp": {
+  "src": "assets/optimized/work/samsung-wallet/my-upi-id.webp?v=42ddf400",
+  "w": 900,
+  "h": 2000,
+  "v": "42ddf400"
+ },
+ "assets/work/samsung-wallet/security-settings.webp": {
+  "src": "assets/optimized/work/samsung-wallet/security-settings.webp?v=b77b4146",
+  "w": 900,
+  "h": 2000,
+  "v": "b77b4146"
+ },
+ "assets/work/samsung-wallet/send-money.webp": {
+  "src": "assets/optimized/work/samsung-wallet/send-money.webp?v=ad9f2619",
+  "w": 900,
+  "h": 2000,
+  "v": "ad9f2619"
+ },
  "assets/work/sp3nd/card-flights.png": {
   "src": "assets/optimized/work/sp3nd/card-flights.webp?v=aac2cbce",
   "w": 1581,

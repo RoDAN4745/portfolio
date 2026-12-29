@@ -46,6 +46,8 @@ window.SITE = {
               videos work too: { src: 'clip.mp4', poster: 'cover.jpg', caption }
      wide:    true, for image-led projects: the images use the full width of the page, under the text
      columns: 3, with wide and half images: three side by side instead of two
+     screens: true, for tall phone screens: all of them side by side (on phones, two per row, or a row to swipe for three)
+     source:  { text, url }, a link to where something in the text comes from
    To add a project: make a folder in assets/work/, then copy one of the
    entries below and change its text, page and image paths.
    -------------------------------------------------------------------------- */
@@ -58,6 +60,9 @@ const eluno = (part, file) => `assets/work/eluno-kora/${part}/${file}`;
 
 // SP3ND videos live in assets/work/sp3nd/<page>/, each with a matching "-poster.jpg" cover frame
 const sp3nd = (name, caption) => ({ src: `assets/work/sp3nd/${name}.mp4`, poster: `assets/work/sp3nd/${name}-poster.jpg`, caption });
+
+// Samsung Wallet files live in assets/work/samsung-wallet/
+const swal = (file) => `assets/work/samsung-wallet/${file}`;
 
 // Superteam Ukraine files live in assets/work/superteam-ukraine/
 const stua = (file) => `assets/work/superteam-ukraine/${file}`;
@@ -181,6 +186,121 @@ window.PROJECTS = [
         text: [
           'Almost everything people needed was already on the site: the fee rules, the state of Travel, the privacy promise. The redesign rarely adds new information. It moves each piece to the moment someone needs it, and says it plainly.',
           'Being upfront about limits also gave the design its best ideas. Travel’s “not open yet” became the boarding pass, instead of something to hide.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'samsung-wallet',
+    brand: 'Samsung Wallet',
+    title: 'UPI payments redesign',
+    heading: 'Redesigning Samsung Wallet for everyday UPI payments',
+    page: 'product',
+    cover: { src: swal('cover.png'), caption: 'The app lock, the redesigned Home, and Bills & recharges' },
+    intro: 'An unofficial, self-initiated redesign of Samsung Wallet in India that builds on the current app and keeps what already works. Everyday UPI payments move to the home screen, and the app gets a lock.',
+    link: '',
+    facts: [
+      { label: 'Type', value: 'Unofficial concept, self-initiated' },
+      { label: 'Role', value: 'UX and UI design' },
+      { label: 'Platform', value: 'Android, Samsung Wallet in India' },
+      { label: 'Tool', value: 'Figma' },
+    ],
+    card: {
+      facts: [
+        { label: 'Type', value: 'Unofficial concept, self-initiated' },
+        { label: 'Role', value: 'UX and UI design' },
+        { label: 'Platform', value: 'Android, Samsung Wallet in India' },
+        { label: 'Tool', value: 'Figma' },
+      ],
+      logo: swal('card-logo.png'),
+      photos: [swal('card-upi.png'), swal('card-lock.png')],
+    },
+    sections: [
+      {
+        title: 'Overview',
+        text: [
+          'Samsung Wallet lets people in India pay with UPI, the country’s instant bank-to-bank payment system. The app looks calm and distinct, and I didn’t want to lose that. But when I used it for everyday payments, the things I needed most weren’t on the home screen, and the app opened without checking who I was.',
+          'So I didn’t start over. I kept the card, the tabs and the visual style, then redesigned Home around the tasks people repeat: paying someone again, paying a bill, scanning a code and sharing a UPI ID. I also added an app lock and designed the main screens that Home leads to.',
+        ],
+      },
+      {
+        title: 'The problem',
+        lead: 'Everyday payments took more steps than they should.',
+        text: [
+          'I went through the current app on my own phone and compared its home screen with Google Pay’s. Home doesn’t show the people and shops I’ve paid, so paying the same person again starts from zero each time. Recharges and bill payments aren’t visible there either, so a new user may never learn that the app can do this.',
+          'My UPI ID is plain text on the card, with no visible way to copy it or show a QR code, so getting paid takes longer than it should. The banner, the most visible spot on the screen, announced a feature instead of helping me do anything. The scan button has an icon but no label, and the fingerprint prompt is cut off: “Enable fingerprint payments on Centra…”.',
+          'The app also opens with no lock, so anyone holding my unlocked phone can see my balance and UPI ID. I’m not the only one who missed it. On Samsung’s India community forum, a member asked for a fingerprint lock or password for opening Samsung Wallet. The thread has nearly 8,000 views, and other members have kept adding the same request over the years.',
+        ],
+        source: { text: 'Read the thread on Samsung’s community forum', url: 'https://community.samsung.com/in/conversations/samsung-wallet/Is-there-any-way-to-lock-the-Samsung-wallet-app/r2_13711631' },
+      },
+      {
+        title: 'Direction',
+        lead: 'Build on what’s there, and keep it a wallet.',
+        text: [
+          'The UPI card stays the main focus. The black background, Samsung’s typefaces, the floating tab bar and the banner position all come from the current app.',
+          'Google Pay was a useful reference for what people expect, but Samsung Wallet isn’t a full payments app. I left out loan offers, rewards and investments.',
+        ],
+      },
+      {
+        title: 'Home',
+        lead: 'The things people repeat, on one screen.',
+        text: [
+          'The banner keeps its place, its style and its close button. It can now carry an offer, such as cashback on a first bill, and it is clearly marked “Ad”. The panel under the card had three actions in an uneven layout. A fourth, My UPI ID, fills the gap and opens everything needed to get paid.',
+          'Recent payments puts five people and shops one tap away, and shops carry a small badge so they’re easy to tell from friends. Bills & recharges makes mobile, electricity, FASTag, DTH and tickets visible the first time someone opens the app. “Book tickets” used to float above the card and now lives here. The unlabelled round scan button became a labelled tab in the centre of the bar, so scanning has a fixed, named place.',
+          'The trade-off is that Home holds more than it did. To keep it calm, I used one spacing scale throughout and fitted everything on a single screen with no scrolling.',
+        ],
+        screens: true,
+        images: [
+          { src: swal('home-before.webp'), caption: 'Before' },
+          { src: swal('home-after.webp'), caption: 'After' },
+        ],
+      },
+      {
+        title: 'App lock',
+        lead: 'One line of text does the hardest job.',
+        text: [
+          'The wallet now asks for a fingerprint or a PIN when it opens. The keypad follows the proportions of Samsung’s own phone lock screen, so it should already feel familiar.',
+          'The detail I care about most is one line: “This is not your UPI PIN.” People in India type their UPI PIN often, and a second PIN screen invites them to enter the wrong one. The wrong-PIN screen repeats the warning, because that is when the mix-up is most likely to have just happened.',
+          'The lock can be turned on or off in Security settings. The same page has an option to hide the balance on Home until you tap it, for people who open the app in public. The fingerprint payments prompt moved there too, with the bank’s name shown in full.',
+        ],
+        wide: true,
+        screens: true,
+        images: [
+          { src: swal('app-lock-fingerprint.webp'), caption: 'Fingerprint' },
+          { src: swal('app-lock-pin.webp'), caption: 'PIN' },
+          { src: swal('app-lock-wrong-pin.webp'), caption: 'Wrong PIN' },
+          { src: swal('security-settings.webp'), caption: 'Security settings' },
+        ],
+      },
+      {
+        title: 'Behind Home',
+        lead: 'Each task gets one clear screen.',
+        text: [
+          'My UPI ID opens as a sheet over Home. The QR code and the buttons to copy, download and share are all in one place, with a reminder never to share a PIN.',
+          'Send money starts with one search box for a name, phone number or UPI ID. Below it, each recent contact shows the last payment and whether it was sent or received. Bills & recharges puts what’s due soon at the top with its own Pay button, and everything else is grouped below.',
+        ],
+        screens: true,
+        images: [
+          { src: swal('my-upi-id.webp'), caption: 'My UPI ID' },
+          { src: swal('send-money.webp'), caption: 'Send money' },
+          { src: swal('bills-and-recharges.webp'), caption: 'Bills & recharges' },
+        ],
+      },
+      {
+        title: 'What’s next',
+        lead: 'Three questions to ask next.',
+        text: [
+          'The first is whether people find things faster. I would time how long it takes to pay a recent contact, pay a bill and share a UPI ID in both versions. The second is whether the PIN warning is understood, by watching whether anyone still types their UPI PIN into the app lock. The third is whether Home is still calm enough, by asking regular Samsung Wallet users whether the extra sections help or get in the way.',
+          'I’d also confirm how many PIN attempts the app should allow. The “4 tries left” message assumes five in total.',
+          'Unofficial concept. The current home screen shown here is rebuilt from a screenshot of the app taken in December 2026. The names, payments, account details and offers are made up. Samsung Wallet, Google Pay and UPI belong to their respective owners.',
+        ],
+      },
+      {
+        title: 'What I learned',
+        lead: 'New features still have to feel like the same app.',
+        text: [
+          'My first version of Home solved the problems but looked like the wrong app. It had blue icon tiles, boxed sections and a bright gradient ad, and it read more like Google Pay than Samsung Wallet.',
+          'I went back to the current app and measured it: colours, type sizes, card proportions, and later the tab bar. The boxes went away, the icons became plain white line icons on dark circles, and colour stayed only where it means something, such as an amber bill that’s due or green for money received. The features stayed the same, but it finally looked like Samsung Wallet.',
         ],
       },
     ],

@@ -277,13 +277,14 @@
 
     const hero = fig(p.cover);
     // a section's images: beside its title, or across the whole page when it's "wide" in data.js
-    const shots = (s) => (s.images && s.images.length ? `<div class="shots${s.wide ? ' cs-wide' : ''}${s.columns === 3 ? ' cols-3' : ''}">${s.images.map(fig).join('')}</div>` : '');
+    const shots = (s) => (s.images && s.images.length ? `<div class="shots${s.wide ? ' cs-wide' : ''}${s.columns === 3 ? ' cols-3' : ''}${s.screens ? ` screens n${s.images.length}` : ''}">${s.images.map(fig).join('')}</div>` : '');
     const sections = (p.sections || []).map((s, k) => `
       <section class="cs-sec">
         <header><div><span class="cs-num">${String(k + 1).padStart(2, '0')}</span><h2>${esc(s.title)}</h2></div></header>
         <div class="cs-body">
           ${s.lead ? `<p class="cs-lead">${esc(s.lead)}</p>` : ''}
           ${[].concat(s.text || []).map((t) => `<p>${esc(t)}</p>`).join('')}
+          ${s.source ? `<p class="cs-source"><a href="${esc(s.source.url)}" target="_blank" rel="noopener">${esc(s.source.text)} ↗</a></p>` : ''}
           ${s.list ? `<ol class="cs-list">${s.list.map((li) => `<li><span>${typeof li === 'string' ? esc(li) : `<b>${esc(li.title)}</b>: ${esc(li.text)}`}</span></li>`).join('')}</ol>` : ''}
           ${s.quote ? `<blockquote class="cs-quote">“${esc(s.quote.text)}”${s.quote.by ? `<cite>${esc(s.quote.by)}</cite>` : ''}</blockquote>` : ''}
           ${s.results ? `<div class="cs-results">${s.results.map((r) => `<div><strong>${esc(r.value)}</strong><span>${esc(r.label)}</span></div>`).join('')}</div>` : ''}
