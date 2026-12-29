@@ -233,7 +233,7 @@ window.MiniGP = (() => {
 
     let state = 'idle', raf = 0, last = 0, spare = 0, wait = 0, since = 0;
     let car = api.newCar(), was = car, view = 0, turnCam = -Math.PI / 2, shown = best();
-    let marks = [], dust = [], trail = [], W = 0, H = 0, wrongFor = 0;
+    let dust = [], trail = [], W = 0, H = 0, wrongFor = 0;
     const SPARE = WALL + 30, LEFT = area.x - SPARE, ABOVE = area.y - SPARE, baked = document.createElement('canvas'); let bakedAt = 0, still = false;
 
     /* steering: whatever was pressed last wins, so changing sides quickly always works */
@@ -276,14 +276,14 @@ window.MiniGP = (() => {
       measure();
     }
     function ready() {
-      car = was = api.newCar(); marks = []; dust = []; trail = []; view = 0; turnCam = car.h;
+      car = was = api.newCar(); dust = []; trail = []; view = 0; turnCam = car.h;
       lights.forEach((l) => l.classList.remove('on'));
       hud(); set('ready');
       say('One lap', 'The car speeds up by itself, all you do is steer.', 'Start');
     }
     function start() {
       if (!['ready', 'done'].includes(state) || performance.now() - since < 500) return;
-      car = was = api.newCar(); marks = []; dust = []; trail = []; turnCam = car.h; spare = 0; wait = 0; wrongFor = 0;
+      car = was = api.newCar(); dust = []; trail = []; turnCam = car.h; spare = 0; wait = 0; wrongFor = 0;
       letGo(); hud(); bake(); set('lights');
     }
     function finish() {
@@ -311,11 +311,8 @@ window.MiniGP = (() => {
         api.step(car, over ? 0 : turn());
         if (over) { car.t = k; car.v *= 1 - STEP * 3; }         // after the line the car rolls to a stop
         else if (car.done) finish();
-        // tyre marks when it slides, dust when it leaves the road
-        const slide = Math.abs(wrap(car.h - car.way));
+        // dust when it leaves the road
         const back = (s) => [car.x - Math.cos(car.h) * 22 - Math.sin(car.h) * 17 * s, car.y - Math.sin(car.h) * 22 + Math.cos(car.h) * 17 * s];
-        const on = slide > .19 && car.v > 150 && !car.off;
-        if (on) { const a = back(-1), b = back(1); if (car.a) marks.push([...car.a, ...a, ...car.b, ...b]); car.a = a; car.b = b; if (marks.length > 900) marks.shift(); } else car.a = null;
         if (car.off && car.v > 60 && Math.random() < .3 && dust.length < 50) { const b = back(Math.random() < .5 ? -1 : 1); dust.push({ x: b[0], y: b[1], r: 5 + Math.random() * 6, life: 1 }); }
       }
       if (!car.done && (!trail.length || Math.hypot(car.x - trail[trail.length - 1][0], car.y - trail[trail.length - 1][1]) > 12)) trail.push([car.x, car.y]);
@@ -364,7 +361,6 @@ window.MiniGP = (() => {
       if (m === 1 && bakedAt === closeUp()) g.drawImage(baked, LEFT, ABOVE, baked.width / bakedAt, baked.height / bakedAt);
       else drawTrack(g);
 
-      if (marks.length) { g.strokeStyle = 'rgba(0,0,0,.38)'; g.lineWidth = 8; g.beginPath(); marks.forEach((k) => { g.moveTo(k[0], k[1]); g.lineTo(k[2], k[3]); g.moveTo(k[4], k[5]); g.lineTo(k[6], k[7]); }); g.stroke(); }
       if (state === 'done' && trail.length > 1) { // the line you just drove
         g.globalAlpha = 1 - m; g.strokeStyle = COL.gold; g.lineWidth = 16; g.beginPath(); trail.forEach((t, i) => g[i ? 'lineTo' : 'moveTo'](t[0], t[1])); g.stroke(); g.globalAlpha = 1;
       }
