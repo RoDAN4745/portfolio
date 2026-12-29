@@ -9,7 +9,7 @@ window.MiniGP = (() => {
 
   /* ---------- the numbers that decide how it feels ---------- */
   const ROAD = 176;        // width of the road
-  const LIMIT = 156;       // how far from the middle of the road the car can get; nothing is drawn there
+  const LIMIT = 130;       // how far from the middle of the road the car can get; nothing is drawn there
   const TOP = 660;         // top speed on a straight
   const PULL = 1.2;        // how hard it speeds up
   const TURN = 3;          // how quickly the car turns
@@ -218,7 +218,6 @@ window.MiniGP = (() => {
     const timeEl = q('.g-time'), bestEl = q('.g-best'), flash = q('.g-flash'), arrows = { '-1': q('.g-side.left'), 1: q('.g-side.right') };
     const xs = track.pts.map((p) => p.x), ys = track.pts.map((p) => p.y);
     const area = { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
-    const EDGE = LIMIT * 2 + 64;                       // room around the road for the grass
     const MIDDLE = [385 * SIZE, 205 * SIZE];           // the empty space inside the track, for the lights and "Go!"
 
     let state = 'idle', raf = 0, last = 0, spare = 0, wait = 0, since = 0, still = false;
@@ -240,7 +239,8 @@ window.MiniGP = (() => {
       const r = canvas.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
       if (!r.width) return;
       W = canvas.width = picture.width = Math.round(r.width * d); H = canvas.height = picture.height = Math.round(r.height * d);
-      scale = Math.min(W / (area.w + EDGE), H / (area.h + EDGE));
+      const grass = +getComputedStyle(root).getPropertyValue('--grass') || 376; // less on phones, so the track is bigger there (css/style.css)
+      scale = Math.min(W / (area.w + grass), H / (area.h + grass));
       left = W / 2 - (area.x + area.w / 2) * scale; above = H / 2 - (area.y + area.h / 2) * scale;
       carSize = clamp(34 * d / (82 * scale), 1.6, 2.3); // on small screens the car is drawn a little bigger, so it's easy to see
       const b = picture.getContext('2d');

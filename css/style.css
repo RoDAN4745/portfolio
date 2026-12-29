@@ -619,6 +619,8 @@ body[data-page="visuals"] main { height: calc(100vh - var(--top)); height: calc(
 .g-win {
   /* what the title bar, the strip under the track and the margins need; the track gets the rest of the height */
   --rest: 232px;
+  /* how much grass is kept around the track, in the game's own units: less makes the track bigger */
+  --grass: 376;
 }
 .game { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; touch-action: none; }
 
@@ -660,7 +662,7 @@ body[data-page="visuals"] main { height: calc(100vh - var(--top)); height: calc(
 .g-text { flex: 1 1 250px; }
 .g-panel b { display: block; font-weight: 400; font-size: 18px; line-height: 1.1; }
 .g-panel b.big { font-size: 28px; }
-.g-panel p { margin: 6px 0 0; font: 13.5px/1.4 var(--sans); letter-spacing: 0; color: var(--ink-2); }
+.g-panel p { margin: 6px 0 0; font: 13.5px/1.4 var(--sans); letter-spacing: 0; color: var(--ink-2); text-wrap: balance; }
 .g-panel .g-how { margin-top: 2px; }
 [data-state="done"] .g-how, .for-touch { display: none; }
 .g-btns { display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 3px; }
@@ -687,20 +689,28 @@ body[data-page="visuals"] main { height: calc(100vh - var(--top)); height: calc(
 .g-legend { font-size: 11px; color: var(--ink-2); }
 .g-esc { margin-left: auto; font-size: 10px; color: var(--muted); white-space: nowrap; }
 
-/* touch screens: two big pads instead of the keycaps (anywhere on that half of the screen works) */
+/* touch screens: two pads instead of the keycaps (anywhere on that half of the screen works), and a bigger track */
 @media (hover: none) and (pointer: coarse) {
   .game { background: rgba(249, 249, 249, .95); backdrop-filter: none; -webkit-backdrop-filter: none; } /* no blur behind it: smoother on phones */
   .for-keys { display: none; }
   .for-touch { display: block; }
-  .g-drive { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-self: stretch; align-items: stretch; padding: 0; }
-  .g-side { display: grid; place-items: center; min-height: 84px; color: var(--ink); background: #FFFFFF; border: 2px solid var(--ink); box-shadow: 0 4px 0 var(--ink); margin-bottom: 4px; transition: transform .08s, box-shadow .08s, background .1s; }
-  .g-side svg { width: 38px; height: 38px; }
+  .g-win { --grass: 290; width: min(820px, 100%); }
+  .g-drive { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0; }
+  .g-side { display: grid; place-items: center; width: min(100%, 150px); height: 78px; color: var(--ink); background: #FFFFFF; border: 2px solid var(--ink); box-shadow: 0 4px 0 var(--ink); margin-bottom: 4px; transition: transform .08s, box-shadow .08s, background .1s; }
+  .g-side.right { justify-self: end; }
+  .g-side svg { width: 30px; height: 30px; }
   .g-side.on { background: var(--gold); transform: translateY(4px); box-shadow: 0 0 0 var(--ink); }
 }
 @media (max-width: 560px), (min-width: 641px) and (max-width: 1200px) and (max-aspect-ratio: 3/5) and (pointer: coarse) {
-  .game { padding: 12px; }
-  .g-win { --rest: 290px; }
-  .g-body { padding: 10px; gap: 12px; }
+  .game { padding: 6px 11px 12px 5px; } /* the window's 3D edge takes 6px on the right and below */
+  .g-win { --rest: 214px; --grass: 290; }
+  /* the track fills the window from side to side */
+  .g-body { padding: 0; gap: 12px; }
+  .g-screen { aspect-ratio: 1.26; border-width: 0 0 2px; }
+  .g-deck { padding: 0 12px 12px; }
+  .g-panel { flex-wrap: nowrap; gap: 14px; padding: 0; }
+  .g-text { flex: 1; }
+  .g-btns { flex-direction: column; }
   .g-title { font-size: 12px; }
   .g-hud { gap: 9px; margin-right: 12px; }
   .g-time { font-size: 16px; }
@@ -711,10 +721,15 @@ body[data-page="visuals"] main { height: calc(100vh - var(--top)); height: calc(
 }
 /* a phone held sideways: the strip sits beside the track */
 @media (max-height: 460px) {
-  .game { padding: 6px; }
-  .g-win { --rest: 78px; }
+  .game { padding: 4px 10px 10px 4px; }
+  .g-win { --rest: 56px; --grass: 290; width: min(720px, 100%); }
   .g-bar { padding: 3px 8px 3px 12px; }
-  .g-body { grid-template-columns: minmax(0, 1fr) 236px; padding: 8px; gap: 12px; }
+  .g-body { grid-template-columns: minmax(0, 1fr) 220px; padding: 0; gap: 0; }
+  .g-screen { border-width: 0 2px 0 0; }
+  .g-deck { padding: 0 12px; }
+  .g-panel { flex-direction: column; align-items: flex-start; justify-content: center; gap: 14px; padding: 0; }
+  .g-text { flex: none; }
+  .g-btns { flex-flow: row wrap; }
 }
 
 /* ==========================================================================
