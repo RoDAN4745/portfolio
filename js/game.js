@@ -9,7 +9,7 @@ window.MiniGP = (() => {
 
   /* ---------- the numbers that decide how it feels ---------- */
   const ROAD = 176;        // width of the road
-  const WALL = 156;        // how far from the middle of the road the tyre wall is
+  const LIMIT = 156;       // how far from the middle of the road the car can get; nothing is drawn there
   const TOP = 660;         // top speed on a straight
   const PULL = 1.2;        // how hard it speeds up
   const TURN = 3;          // how quickly the car turns
@@ -87,7 +87,7 @@ window.MiniGP = (() => {
   function newCar() {
     const p = track.pts[0], h = p.h;
     return { x: p.x - Math.cos(h) * START_BACK, y: p.y - Math.sin(h) * START_BACK, h, way: h, v: 0, steer: 0,
-      i: track.n - Math.round(START_BACK / track.gap), lap: -1, along: -START_BACK / track.gap, off: false, wall: false, t: 0, done: false };
+      i: track.n - Math.round(START_BACK / track.gap), lap: -1, along: -START_BACK / track.gap, off: false, t: 0, done: false };
   }
 
   // moves the car on by one step; turn is -1 (left), 0 or 1 (right)
@@ -115,11 +115,12 @@ window.MiniGP = (() => {
     const p = pts[bi], dx = c.x - p.x, dy = c.y - p.y;
     const ahead = dx * Math.cos(p.h) + dy * Math.sin(p.h), dist = Math.sqrt(best);
     c.off = dist > ROAD / 2 + 6;
-    c.wall = dist > WALL;
-    if (c.wall) { // the tyre wall stops the car sideways and turns its nose back along the road
-      c.x = p.x + dx / dist * WALL; c.y = p.y + dy / dist * WALL;
-      c.v = Math.min(c.v, 200);
-      const back = wrap(p.h - c.h) * dt * 3; c.h += back; c.way += back * 2;
+    // there is no wall: the further out on the grass, the more it slows the car and turns it back along the road
+    const deep = clamp((dist - ROAD / 2 - 6) / (LIMIT - ROAD / 2 - 6), 0, 1);
+    if (deep) {
+      if (c.v > 200) c.v += (200 - c.v) * dt * 9 * deep;
+      c.h += wrap(p.h - c.h) * dt * 4 * deep; c.way += wrap(p.h - c.way) * dt * 14 * deep;
+      if (dist > LIMIT) { c.x = p.x + dx / dist * LIMIT; c.y = p.y + dy / dist * LIMIT; }
     }
     c.wrong = Math.cos(c.way - p.h) < -.3 && c.v > 40;
 
@@ -167,13 +168,9 @@ window.MiniGP = (() => {
   const tile = document.createElement('canvas'); tile.width = tile.height = 56;
   { const t = tile.getContext('2d'); t.fillStyle = COL.paper; t.fillRect(0, 0, 56, 56); t.fillStyle = COL.dot; t.beginPath(); t.arc(28, 28, 4, 0, 7); t.fill(); }
 
-  // everything that never moves: the tyre wall, the paper, kerbs, road and the start line
+  // everything that never moves: the paper, kerbs, road and the start line
   function drawTrack(g) {
     g.lineJoin = 'round'; g.lineCap = 'butt';
-    // the tyre wall around the outside
-    g.lineWidth = WALL * 2 + 44; g.strokeStyle = COL.ink; g.stroke(shapes.road);
-    g.setLineDash([26, 26]); g.lineWidth = WALL * 2 + 40; g.strokeStyle = COL.gold; g.stroke(shapes.road); g.setLineDash([]);
-    g.lineWidth = WALL * 2 + 18; g.strokeStyle = COL.grass; g.stroke(shapes.road);
     // the middle: plain dotted paper
     g.save(); g.clip(shapes.road);
     g.fillStyle = g.createPattern(tile, 'repeat'); g.fillRect(0, 0, 640 * SIZE, 480 * SIZE);
@@ -221,7 +218,7 @@ window.MiniGP = (() => {
     const timeEl = q('.g-time'), bestEl = q('.g-best'), flash = q('.g-flash'), arrows = { '-1': q('.g-side.left'), 1: q('.g-side.right') };
     const xs = track.pts.map((p) => p.x), ys = track.pts.map((p) => p.y);
     const area = { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
-    const EDGE = WALL * 2 + 64;                        // room around the road for the grass and the tyre wall
+    const EDGE = LIMIT * 2 + 64;                       // room around the road for the grass
     const MIDDLE = [385 * SIZE, 205 * SIZE];           // the empty space inside the track, for the lights and "Go!"
 
     let state = 'idle', raf = 0, last = 0, spare = 0, wait = 0, since = 0, still = false;
