@@ -196,7 +196,7 @@ window.PROJECTS = [
     title: 'UPI payments redesign',
     heading: 'Redesigning Samsung Wallet for everyday UPI payments',
     page: 'product',
-    cover: { src: swal('cover.png'), caption: 'The app lock, the redesigned Home, and Bills & recharges' },
+    cover: { src: swal('cover.png'), caption: 'The app lock and the redesigned Home' },
     intro: 'An unofficial, self-initiated redesign of Samsung Wallet in India that builds on the current app and keeps what already works. Everyday UPI payments move to the home screen, and the app gets a lock.',
     link: '',
     facts: [
