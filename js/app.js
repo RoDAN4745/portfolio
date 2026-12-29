@@ -80,13 +80,20 @@
   }
 
   /* ------------------------------------------------------------------------
-     Timing board: my time, and later the visitor's Mini GP lap time
+     Timing board: my time, and the visitor's best Mini GP lap
      ------------------------------------------------------------------------ */
+  function showYourTime(ms) {
+    if (!ms) return;
+    const el = $('#yourTime');
+    el.textContent = MiniGP.format(ms);
+    el.classList.remove('b-empty');
+    el.setAttribute('aria-label', `Your time: ${MiniGP.format(ms)}. Open the Mini GP game to beat it`);
+  }
   function initTimingBoard() {
     const clock = (zone) => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23', timeZone: zone });
     const myClock = clock(S.timezone);
-    // "Your time" is for the visitor's lap time in the Mini GP game. The game isn't built yet, so the
-    // board says "Set your time" (written in index.html) and only "My time" ticks.
+    // "Your time" is the visitor's best lap in the Mini GP game, or "Set your time" until they have one
+    showYourTime(MiniGP.best());
     const myDate = new Intl.DateTimeFormat('en-US', { timeZone: S.timezone, year: 'numeric', month: 'numeric', day: 'numeric' });
     const tick = () => {
       const now = new Date();
@@ -902,20 +909,35 @@
   /* ------------------------------------------------------------------------
      Mini GP: easter egg. Click anywhere around the billboard and car 5 times
      in a row (no more than 2 seconds between clicks) to open the game window.
-     The game isn't built yet; the window says so, and the WASD keycaps light
-     up when pressed. A "Spam click me!!" box follows the pointer over that area.
+     A "Spam click me!!" box follows the pointer over that area. The game itself
+     is js/game.js; this part opens the window and passes on the steering:
+     A / D, the arrow keys, or holding the left / right side of the screen.
      ------------------------------------------------------------------------ */
   const CLICKS_TO_OPEN = 5;
   const game = (() => {
     const el = $('#game'), win = $('.g-win', el), closeBtn = $('.g-close', el);
     const keys = Object.fromEntries($$('.g-keys kbd', el).map((k) => [k.dataset.k, k]));
+    const mini = MiniGP.mount($('.g-screen', el), { onLap: showYourTime });
     let back = null, openedAt = 0, lastClick = 0;
     const press = (e, on) => {
-      const k = keys[e.key.toLowerCase()];
-      if (k) { e.preventDefault(); k.classList.toggle('on', on); }
+      const side = { a: 'a', arrowleft: 'a', d: 'd', arrowright: 'd' }[e.key.toLowerCase()];
+      if (!side) return;
+      e.preventDefault();
+      keys[side].classList.toggle('on', on);
+      if (on) mini.hold(e.code, side === 'a' ? -1 : 1); else mini.letGo(e.code);
     };
     const onKeyUp = (e) => press(e, false);
-    const release = () => Object.values(keys).forEach((k) => k.classList.remove('on'));
+    const release = () => { Object.values(keys).forEach((k) => k.classList.remove('on')); mini.letGo(); };
+    // fingers (or the mouse): which half of the window is being held
+    const point = (e) => { const r = win.getBoundingClientRect(); mini.hold(e.pointerId, e.clientX < r.left + r.width / 2 ? -1 : 1); };
+    const fingers = new Set();
+    el.addEventListener('pointerdown', (e) => {
+      if (!mini.busy || e.button || e.target.closest('button')) return;
+      e.preventDefault(); fingers.add(e.pointerId); point(e);
+    });
+    window.addEventListener('pointermove', (e) => { if (fingers.has(e.pointerId)) point(e); });
+    ['pointerup', 'pointercancel'].forEach((n) => window.addEventListener(n, (e) => { if (fingers.delete(e.pointerId)) mini.letGo(e.pointerId); }));
+    el.addEventListener('contextmenu', (e) => e.preventDefault()); // a long press shouldn't open a menu
     const api = {
       isOpen: false,
       open() {
@@ -926,7 +948,8 @@
         openedAt = lastClick = performance.now();
         document.addEventListener('keyup', onKeyUp);
         window.addEventListener('blur', release);
-        win.focus({ preventScroll: true }); // Tab then reaches the close button
+        win.focus({ preventScroll: true }); // Tab then reaches the buttons
+        mini.open();
       },
       close() {
         if (!api.isOpen) return;
@@ -935,12 +958,20 @@
         document.removeEventListener('keyup', onKeyUp);
         window.removeEventListener('blur', release);
         release();
+        mini.stop();
         if (back && back.focus) back.focus({ preventScroll: true });
       },
       key(e) {
         if (e.key === 'Escape') api.close();
-        else if (e.key === 'Tab') { e.preventDefault(); closeBtn.focus(); } // the close button is the only control
-        else press(e, true);
+        else if (e.key === 'Tab') { // move between the window's own buttons only
+          e.preventDefault();
+          const all = $$('button', el).filter((b) => b.offsetParent), i = all.indexOf(document.activeElement);
+          all[i < 0 ? (e.shiftKey ? all.length - 1 : 0) : (i + (e.shiftKey ? -1 : 1) + all.length) % all.length].focus();
+        } else if (/^( |Enter)$/.test(e.key)) {
+          if (e.target.closest && e.target.closest('button')) return; // the button handles it
+          e.preventDefault();
+          if (!e.repeat) mini.start();
+        } else press(e, true);
       },
     };
     // Clicking outside the window (or on ✕) closes it, but not while someone is still
@@ -949,8 +980,9 @@
     el.addEventListener('click', (e) => {
       const now = performance.now(), gap = now - lastClick;
       lastClick = now;
-      if (e.target !== el && !closeBtn.contains(e.target)) return;
-      if (now - openedAt < 1000 || gap < 500) return;
+      const onClose = !!e.target.closest('.g-close, .g-done');
+      if (e.target !== el && !onClose) return;
+      if (now - openedAt < 1000 || (gap < 500 && !onClose) || (mini.busy && !onClose)) return;
       api.close();
     });
 
@@ -964,7 +996,7 @@
       car.classList.remove('rev'); void car.offsetWidth; car.classList.add('rev');
       if (clicks >= CLICKS_TO_OPEN) { clicks = 0; hideTip(); api.open(); }
     });
-    // clicking "Set your time" on the timing board opens the game straight away (one click, no spamming)
+    // clicking "Your time" on the timing board opens the game straight away (one click, no spamming)
     $('#yourTime').addEventListener('click', (e) => { e.stopPropagation(); clicks = 0; hideTip(); api.open(); });
     car.addEventListener('animationend', (e) => { if (e.animationName === 'rev') car.classList.remove('rev'); });
 
